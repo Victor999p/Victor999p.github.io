@@ -238,6 +238,1227 @@ OLED 無顯示或亂碼：
       </tags>
   </entry>
   <entry>
+    <title>Vibe coding</title>
+    <url>/posts/6778c1a2.html</url>
+    <content><![CDATA[In this post it will share what i hv learn from the following courseThis course basic covered from 
+Vibe Coding Your First AI Agent with Claude Codehttps://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;
+
+課程簡介： 由擁有 8 年 AI 產品開發經驗嘅 Basia 主講，帶大家從零開始（Vibe code）親手建立一個簡單嘅 AI Agent，藉此深入理解「代理人架構」（Agentic Architecture）嘅實際運作原理。link: https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fvibe-coding-your-first-ai-agent-with-claude-code%3Ftrk%3Dshare_ent_url%26shareId%3DusuTnvH7RBOC8DNl7R9vUg%253D%253D
+
+
+核心概念：定義甚麼是真正的 AI Agent
+現時科技界現狀： 「AI Agent」係現時最熱門、但亦係定義最模糊嘅詞彙。
+聊天機器人（Chatbot）vs 真正的 AI Agent：
+Chatbot： 許多人誤稱為 Agent，但實際上只可以對話（talk），無法獨立採取行動（can’t act on its own）。
+Real Agent： 能夠自行規劃工作（plan its own work）並對過程進行推理與思考（reason about it）。
+
+
+實作範例：銷售潛在客戶開發代理人（Sales Prospecting Agent）本課程將會建構一個銷售 prospect 評分與郵件撰寫嘅 Agent，具體運作流程如下：
+
+設定目標（Goal）：
+
+
+例子：對 Anthropic 進行銷售潛在客戶評分（score Anthropic as a sales prospect），並撰寫一封推廣電郵（draft an outreach e-mail）。
+
+
+自主執行（Autonomous Execution）：
+
+
+輸入目標後，Agent 會接管後續所有工作。
+自行收集並累積足夠嘅數據來對 Lead 進行評分。
+
+
+產出與決策（Outputs &amp; Decision-making）：
+
+
+符合條件： 將分析結果儲存至 Airtable，並自動草擬推廣電郵。
+不符合條件： 當評估後發現 Lead 不符合資格（doesn’t qualify），Agent 會拒絕撰寫電郵。
+
+
+課程核心目的
+學習重點： 本課程並唔係要教你建構 Prospecting Agent 嘅「最佳方法」，而係幫你深入明白代理人架構（Agentic Architecture）實際上係點樣運作。
+
+
+甚麼是 AI Agent？（What is an agent?）
+核心摘要： 本節詳細拆解 AI Agent 嘅定義、與傳統工作流（Workflow）嘅本質區別，以及組成 Agent 嘅四大核心組件（Under the Hood）。
+
+
+概念對比：Workflow vs. Agent可以用「使用 GPS 導航」同「喺陌生城市搵嘢食」來比喻兩者嘅差別：
+
+工作流（Workflow &#x2F; 非 Agent）：如同跟隨 GPS 導航到指定地址
+
+特點： 步驟係預先設定好嘅（fixed steps），完全唔需要中途做決策（例如：左轉 →\rightarrow→ 行 200 米 →\rightarrow→ 到達）。
+
+重點： 即使其中某一步驟呼叫咗 LLM（大語言模型），只要步驟係固定嘅，佢依然只係一個 Workflow。
+
+代理人（Agent）：如同喺陌生城市搵一餐廳食晚餐
+
+特點： 目標固定（食晚餐），但執行步驟會隨情況動態調整（例：Pizza 店爆滿 →\rightarrow→ 改去 Bistro 發現未開門 →\rightarrow→ 最後去熱狗檔）。
+
+重點： 每一步嘅結果都會影響下一步嘅決策，因此無法預先寫死步驟（steps cannot be written in advance）。
+
+
+
+Agent 的四大核心組件（Under the Hood）任何一個完整的 Agent 都由以下 4 個不可或缺嘅部分組成。抽走任何一個，系統就會退化回傳統 Workflow 或普通 Chatbot：
+
+大腦（Brain - LLM）： 負責推理與思考（Reasons）。閱讀目標、制定計劃，並決定下一步採取咩行動。
+工具（Tools）： 讓 Agent 可以與現實世界互動（例如：搜尋網頁、將資料儲存到表格&#x2F;Airtable）。每個工具都有文字描述（Description），「大腦」會先閱讀描述再決定揀邊個工具。
+記憶（Memory）： Agent 喺工作過程中保留同累積嘅資訊（例如：用戶嘅偏好設定，以便下次應用）。
+自主循環（Loop）： 貫穿整個運作嘅自主循環機制（Autonomous Cycle）：
+
+思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）\text{思考（Think）} \rightarrow \text{行動（Act）} \rightarrow \text{觀察結果（Observe）} \rightarrow \text{決定下一步（Decide）}思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）
+
+
+
+不斷重複上述過程，直到達成目標為止。
+
+生活化比喻：組裝 IKEA 傢俬
+
+
+組件
+IKEA 比喻
+實際 Agent 角色
+
+
+
+工具（Tools）
+六角匙（Allen key）、螺絲批
+執行具體操作嘅工具&#x2F;API
+
+
+大腦（Brain）
+根據目前組裝步驟，決定揀邊件工具
+負責思考同決策嘅 LLM
+
+
+記憶（Memory）
+吸取教訓（例如：發現螺絲唔好一開始就扭到最緊）
+跨步驟&#x2F;跨任務保留嘅經驗同偏好
+
+
+循環（Loop）
+睇說明書 →\rightarrow→ 拼合組件 →\rightarrow→ 檢查進度 →\rightarrow→ 重覆
+Think →\rightarrow→ Act →\rightarrow→ Observe 嘅自主循環
+
+
+
+項目設定與建構規劃（Set Up the Project and Plan the Build）
+核心摘要： 本節介紹如何利用 PRD（產品需求文件） 配合 Claude Code 進行項目初期設置（Scaffolding），講解 PRD 撰寫要領、Vercel AI SDK 框架、測試驅動開發（TDD）概念，以及由底至頂（Bottom-Up）嘅開發順序。
+
+
+1. 成功 Vibe Coding 嘅關鍵：PRD（產品需求文件）
+環境與預載檔案： 喺 GitHub Codespaces 中，項目預先載入咗兩個核心檔案：claude.md 及 prd.md。
+PRD 嘅重要性： PRD 係建構項目嘅詳細規格說明。規格越具體，Agent 能自行作出的盲目假設（Assumptions）就越少，呢個係成功進行 Vibe Coding 最重要嘅一環。
+如何撰寫 PRD： 唔需要手動撰寫，可以喺 Claude 嘅 Plan Mode 中進行，讓 Claude 透過訪談（Interview）形式提問，一同 shape 出每一小節。
+預先定義檔案結構（File Structure）： 喺 PRD 中預先命名好每個資料夾同檔案路徑，確保項目結構按人類預期組織，而唔係由 LLM 隨機決定。
+
+
+2. 權限模式與安全設定（Permissions）
+Bypass Mode vs. Default Permissions：
+
+Bypass Mode： 跳過 Claude 嘅命令確認請求，速度快，但適合喺 Codespaces 等 Sandbox（沙盒）環境使用，喺個人 Laptop 上極度危險。
+
+Default Permissions（推薦）： 每個命令執行前均需確認，防止 Claude 誤刪檔案或過度消耗 API credits。
+
+環境變數與 API Keys 安全（.env.example）：
+
+切勿將真實嘅 API Keys 直接寫入專案檔案。
+
+應將 Keys 儲存喺 GitHub Settings →\rightarrow→ Codespaces secrets 中，避免金鑰外洩被他人盜用。
+
+
+
+3. 技術棧與架構解析（Architecture &amp; Framework）Vercel AI SDK（Agent 框架）
+框架比喻： 將 Vercel AI SDK 比喻為一個「預先建好嘅工作坊（Pre-built workshop）」，工作檯同電線已經鋪好。
+功能： 自動處理調用模型（Calling the model）、運行循環（Running the loop）、傳遞工具結果（Passing tool results）等重複性基礎工作，讓開發者專注喺 Agent 本身嘅獨特邏輯。
+
+架構圖比較：Agent（帶 Loop）vs. Workflow（無 Loop）┌─────────────────────────────────────────┐      ┌─────────────────────────────────────────┐│              Agent (帶 Loop)             │      │            Workflow (無 Loop)          ││                                         │      │                                         ││  [ Brain ] ──► 網頁搜尋 ──► 判斷缺漏    │ ───► │  讀取分析 ──► 格式重塑 ──► 儲存至 Airtable││     ▲                │                  │      │                                         ││     └────────────────┘                  │      │  (固定步驟，次序不變，無自主 Loop)       ││  (自主推理，直至獲取足夠數據評分)       │      │                                         │└─────────────────────────────────────────┘      └─────────────────────────────────────────┘
+
+
+第一部分（Agent）： 包含 Loop。Brain 自行決定步驟：搜尋網頁 →\rightarrow→ 閱讀返回結果 →\rightarrow→ 判斷缺少甚麼資料 →\rightarrow→ 繼續搜尋，直到數據足夠為 Lead 評分。產出為自由格式文本（Free-form text）。
+第二部分（Workflow）： 冇 Loop，屬固定工作流。讀取 Agent 嘅分析結果，重塑為指定欄位格式並存入 Airtable，步驟同順序每次均相同。
+
+
+4. 測試策略：測試驅動開發（TDD）
+TDD 的朱古力模具比喻：
+模具（Mold） ＝ 測試（Tests）
+朱古力（Chocolate） ＝ 程式碼（Code）
+模具決定形狀，朱古力必須符合模具嘅形狀。TDD 中由測試定義功能，Agent 撰寫程式碼並不斷迭代，直到通過所有測試。
+
+
+5. 模組開發順序（Bottom-Up 開發策略）為了確保每個組件喺完成嘅那一刻都可以獨立進行測試，開發順序遵循由底至頂（Bottom-Up），絕不優先開發依賴未完成組件嘅部分：
+
+工具（Tools）： 最先開發。因工具不依賴其他組件，可獨立構建與測試。
+大腦（Brain）： 單純嘅 LLM 調用，讓其具備思考與回應能力，此時尚未連接工具。
+循環（Loop）： 將 Brain 與 Tools 連接，形成 Loop。Brain 現在可以用 LLM 推理並透過 Tools 採取行動。
+記憶（Memory）： 喺 Loop 至少運行過一次後，先有內容需要記憶，故排喺後面。
+對外推廣（Outreach）： 最後開發。只有喺 Agent 搵到潛在客戶並完成評分後，先能撰寫推廣電郵。
+
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Vibe coding</tag>
+        <tag>Linkin</tag>
+        <tag>Self-learning</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Ai foundation</title>
+    <url>/posts/6778c1a2.html</url>
+    <content><![CDATA[人工智能基礎：機器學習課程簡介In this post it will share what i hv learn from the following courseThis course basic covered from 
+
+課程內容：介紹機器學習嘅基本概念，包括監督學習、非監督學習同強化學習三大技術。
+學習流程：涵蓋機器學習嘅全生命週期，包括數據獲取、數據準備、特徵工程、模型訓練、性能評估同建立機器學習流水線。
+實踐操作：透過實際案例同示範，帶領學員一步步訓練同評估機器學習模型。
+適合對象：適合初學者，尤其係對人工智能、數據分析同機器學習有興趣嘅學生同專業人士。
+
+呢個課程幫助你建立機器學習嘅基礎知識同技能，為未來喺AI同數據領域發展打好基礎。https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fartificial-intelligence-foundations-machine-learning-22345868%3Ftrk%3Dshare_ent_url%26shareId%3DlKdTHwpLQrCBxKXSgdt8xQ%253D%253D
+
+機器學習（Machine Learning）三大常用技術總覽機器學習有幾種唔同嘅學習方式，統稱為技術（Techniques）。最常見嘅三大機器學習技術包括：
+
+監督式學習（Supervised Learning）
+非監督式學習（Unsupervised Learning）
+強化學習（Reinforcement Learning）
+
+
+1. 監督式學習（Supervised Learning）
+定義：利用標註數據（Labeled Data）嚟訓練模型。標註數據包含已知嘅「輸入（Input）」同「輸出（Output）」，等機器學識點樣睇規律，從而在有新數據傳入時預測未來嘅輸出。
+主要應用類別：
+
+A. 迴歸問題（Regression Problems）
+特點：用於預測數字，即數學上嘅連續值（Continuous Value）。
+
+個案研究：預測加州房屋價格（California Home Cost Prediction）
+
+訓練數據包含嘅變數：
+
+經度（Longitude）
+
+緯度（Latitude）
+
+屋齡（Age）
+
+總房間數（Total Rooms）
+
+總睡房數（Total Bedrooms）
+
+人口數量（Population）
+
+住戶數目（Households）
+
+收入中位數（Median Income）
+
+靠近海洋程度（Ocean Proximity）
+
+目標預測值：房屋價格（Cost of the Home）
+
+原理：機器分析上述所有標註數據嚟尋找模式，從而學識預測樓價。
+
+
+B. 分類問題（Classification Problems）
+特點：預測離散回應（Discrete Responses），例如「Yes &#x2F; No」數值。非常適合處理需要打標籤（Tagged）、分類（Categorized）或者切分成特定組別&#x2F;類別（Classes）嘅數據。
+個案研究：花卉識別（Flower Identification）
+例子：多標籤分類（Multi-class Label Classification）。
+原理：訓練模型去識別同標籤圖像中出現嘅花卉品種。
+
+
+2. 非監督式學習（Unsupervised Learning）
+定義：唔會使用標註數據。機器僅憑「輸入數據」本身嚟進行組別劃分或數據解讀。
+常見技術：分群 &#x2F; 聚類（Clustering）
+應用例子：酒店業（Hospitality Industry）
+酒店業常用 Clustering 嚟做客戶細分（Customer Segmentation）。
+目的：方便制定針對性嘅營銷策略，從而提高顧客忠誠度同取得競爭優勢。
+
+
+3. 強化學習（Reinforcement Learning）
+定義：讓機器透過試錯法（Trial and Error）嚟學習。
+
+特點：同監督式、非監督式不同，它不依賴預先定義好嘅數據集，而係喺動態環境（Dynamic Environment）中運作，靠經驗嚟學習。
+
+運作機制（概念）：
+
+類似訓練狗狗：透過正向同負向嘅強化（Positive and Negative Reinforcement），狗狗會學識做啲咩行為可以拿到最多零食&#x2F;獎勵（Rewards）。
+
+典型應用領域：
+
+機器人學（Robotics）：極度依賴強化學習。
+
+棋牌 AI：喺圍棋（Go）同西洋棋（Chess）中擊敗人類頂尖棋手嘅 AI 程序，背後都係靠強化學習運作。
+
+
+
+總結
+監督式學習：用標註數據（Labeled Data）教機器預測。
+非監督式學習：無標註數據，靠數據本身做分群（Grouping）同解讀。
+強化學習：喺動態環境中透過試錯（Trial &amp; Error）同獎勵機制嚟學習。
+
+
+傳統機器學習（Traditional Machine Learning）核心優勢與價值總覽儘管大型語言模型（LLMs）同生成式 AI（Generative AI）備受矚目，傳統機器學習（Traditional Machine Learning）依然係推動實際商業價值嘅穩健引擎。佢快速、可靠、成本低，而且係成個 AI 領域嘅基石。
+
+1. 常見傳統機器學習技術
+迴歸（Regression）
+決策樹（Decision Trees）
+隨機森林（Random Forests）
+分群 &#x2F; 聚類（Clustering）
+
+
+2. 核心商業應用場景傳統機器學習專注於數據驅動嘅洞察，喺以下領域表現尤為出色：
+
+欺詐檢測（Fraud Detection）
+客戶流失預測（Customer Churn Prediction）
+庫存管理（Inventory Management）
+需求預測（Demand Forecasting）
+
+
+3. 傳統機器學習嘅關鍵優勢A. 高效與低成本（Efficiency &amp; Low Cost）
+訓練與部署更快：相較於複雜嘅深度學習系統，簡單模型訓練速度更快，維護成本亦較低。
+表現不遜色：喺好多實際應用中，簡單模型嘅表現完全唔輸畀深度學習，甚至更勝一籌。
+
+B. 高可解釋性（Interpretability &amp; Transparency）
+可解釋預測原因：可以清楚向持份者解釋模型做出特定預測嘅背後邏輯。
+建立信任度：對於極度講求透明度（Transparency）與問責制（Accountability）嘅行業，高可解釋性係建立信心嘅關鍵。
+
+C. 低門檻與高普及性（Accessibility &amp; Scalability）
+硬件需求低：唔需要龐大嘅數據集或者昂貴嘅 GPU，喺一般 Laptop 或 Cloud Notebook 即可完成訓練。
+負責任地擴展：企業毋須投入巨額基礎設施投資，即可喺內部負責且規模化地應用 AI。
+
+
+4. 作為 AI 嘅核心基石（Foundation of AI）傳統機器學習涵蓋咗所有 AI 應用嘅基本流程同原則：
+
+數據收集（Gathering Data）
+數據清理（Cleaning Data）
+模型訓練（Training Models）
+性能評估（Evaluating Performance）
+持續優化（Improving Over Time）
+
+掌握呢啲基礎步驟後，先能夠更好地進階探索深度學習（Deep Learning）同生成式 AI（Generative AI）。
+
+總結生成式 AI 雖然係頭條焦點（Headline Act），但傳統機器學習先係支撐整個 AI 發展嘅脊樑（Backbone）。佢至今依然係將數據轉化為實際行動中最實用、最實惠且最值得信賴嘅方式。
+
+機器學習生命週期（Machine Learning Lifecycle）解析正如軟件工程師會遵循 SDLC（軟件開發生命週期，Software Development Lifecycle） 同 Agile 敏捷開發嚟提升效率同品質，開發機器學習系統亦有一套標準嘅機器學習生命週期（Machine Learning Lifecycle）。
+這是一個迭代循環（Iterative Process），主要分為四大核心階段：
+
+1. 問題構建與理解（Problem Formation &amp; Understanding）
+業務價值評估：探索現有商業流程，識別機器學習可以在哪裡創造價值。並非所有問題都適合或需要用機器學習嚟解決。
+倫理考量（Ethics）：評估使用機器學習是否為一個符合倫理道德嘅解決方案。
+定義輸入與輸出：明確界定系統嘅 Input（輸入數據）與 Output（預測結果）。
+設定可接受嘅誤差率（Prediction Error Rates）：
+沒有任何模型能做到 100% 準確率。
+必須預先決定商業上可接受嘅誤差範圍、假陽性（False Positives）及假陰性（False Negatives）上限，並設定準確度（Accuracy）指標。
+
+
+2. 數據收集與準備（Data Collection &amp; Preparation）數據係機器學習嘅核心元素，未取得所需數據前，項目無法推進。
+A. 數據來源（Data Sources）
+內部資料庫查詢（Internal Data Store Query）
+客戶直接提供（Client Provided Data）
+開源 &#x2F; 公共數據集（Open Source &#x2F; Public Data Store）
+向第三方購買數據（Third-party Purchased Data）
+
+B. 數據清理與預處理（Data Annotations &amp; Wrangling）原始數據（Raw Data）通常無法直接供機器學習。數據收集與準備係整個生命週期中最耗時嘅階段，包含以下工作：
+
+數據標註（Labeling Data）
+移除不相關特徵（Removing Irrelevant Features）
+剔除異常值（Tossing Outliers）
+數據轉換（Transforming Data）
+填補缺失值（Imputing Missing Values）
+
+C. 數據集切分（Data Splitting）數據處理完成後，需切分為三個子集，確保模型可以在未接觸過的數據上進行驗證與測試：
+
+訓練集（Training Data）~ 80%：用於訓練模型學習模式。
+驗證集（Validation Data）~ 10%：用於微調參數與驗證效能。
+測試集（Testing Data）~ 10%：用於最終評估模型泛化能力。
+
+
+3. 模型訓練與測試（Model Training &amp; Testing）
+演算法選擇：選擇合適嘅機器學習演算法並導入預處理好嘅數據。
+訓練過程（Training Process）：演算法會喺數據上進行多次迭代傳遞（Multiple Passes）以生成模型。
+反覆優化（Iterative Experimentation）：
+透過不斷實驗（Experimenting）、微調（Fine-tuning）與效能評估（Evaluating）。
+直至獲得一個表現良好且符合預期準確率嘅模型。
+
+
+4. 模型部署與維護（Model Deployment &amp; Maintenance）
+上線部署（Deployment）：將訓練好且表現優異嘅模型部署至生產環境（Production）。
+持續監控（Monitoring）：設定監控機制，追蹤模型喺真實環境中嘅整體效能。
+定期重新訓練（Retraining Cadence）：建立定期重新訓練模型嘅機制，以因應新數據與環境轉變。
+
+
+總結機器學習生命週期是一個持續迭代（Iterative）嘅過程，確保開發團隊能夠喺有限時間內，打造出高表現且具實用價值的機器學習模型。
+
+構建機器學習問題（Framing Machine Learning Problems）在開發任何機器學習系統時，問題構建（Problem Framing） 係決定項目最終成功定失敗嘅關鍵第一步。雖然 AI 備受矚目，但機器學習並非萬能解藥；用得唔當，帶嚟嘅害處往往多過好處。
+
+1. 幾時需要（與唔需要）機器學習？❌ 唔需要使用機器學習嘅情況：
+如果問題可以透過簡單規則（Simple Rules）、基礎計算（Computations） 或 預先設定好嘅步驟（Predetermined Steps） 嚟解決，就唔應該用機器學習。
+
+網頁 &#x2F; 業務適合作為 ML 候選方案嘅 4 大特徵：
+需要 預測結果（Predict an outcome）。
+需要 發掘數據中嘅趨勢同模式（Uncover trends &amp; patterns）。
+規則同步驟 無法以傳統代碼寫死（Cannot be coded）。
+數據量龐大，超越人類可以手動處理嘅極限（Too large for humans）。
+
+
+2. 問題構建嘅關鍵步驟（Key Steps in Framing）正確嘅 Problem Framing 可以幫團隊提前評估可行性（Feasibility），並鎖定明確嘅目標：
+A. 定義問題、輸入與輸出（Questions, Inputs &amp; Outputs）
+明確問題：想問模型啲咩問題？
+界定輸入與輸出：需要傳入咩 Input？預期獲得咩 Output？
+驅動演算法選擇（Algorithm Selection）：
+二元分類問題（Binary Classification）：回答「Yes &#x2F; No」問題（例如使用 AWS Linear Learner）。
+數值 &#x2F; 連續值預測（Numeric &#x2F; Continuous Value）：預測具體數字（例如使用開源嘅 XGBoost）。
+
+B. 確認數據與特徵關係（Data &amp; Feature Relevance）
+確認數據存在：初步核實是否有足夠數據訓練模型。
+評估特徵預測力（Predictive Power）：分析各變數（Features）與目標（Target）嘅關聯性。
+例子：預測樓價時，「學區、睡房數量、屋齡」嘅預測力遠高於「成交係星期幾或幾點鐘」。
+喺訓練階段，可以透過新增或移除特徵，觀察其對模型的影響。
+
+C. 整合至現有系統與轉化行動（Application Integration &amp; Action）
+如果預測結果無法轉化為實際行動以幫到客戶，模型就毫無價值。
+例子：串流平台預測某套電影觀看次數將超過 1,000 萬次 ➡️ 系統決定提前快取（Cache）該影片以提升用戶體驗。
+
+D. 預先定義成功指標（Success Metrics）
+必須喺項目初期訂立清晰指標，確保團隊目標一致。
+例子：地產網站利用 ML 幫買家搵樓 ➡️ 成功指標可設定為「全站房屋成交速度提升 20%」。
+
+E. 估算長期成本與維護（Long-term Cost &amp; Maintenance）
+評估模型喺生產環境（Production）運行嘅長期營運成本與維護開支，以便預先編列適當預算。
+
+
+總結機器學習問題構建（Problem Framing）往往被輕視，但它係連結商業需求與技術實踐嘅橋樑。唯有喺初期釐清可行性、目標、指標同成本，才能確保 ML 項目創造真實嘅商業價值。
+
+識別與使用預訓練模型（Identifying Pre-built Models）喺展開機器學習項目時，你主要有兩個選擇：由零開始訓練模型（Train from scratch），或者使用預訓練模型（Pre-trained Model）嚟加快開發週期。
+
+1. 咩係預訓練模型（Pre-trained Model）？預訓練模型係指一個已經喺大型基準數據集（Large Benchmark Data Set）上完成訓練嘅模型，專門用嚟解決與你目標類似嘅問題。
+
+比喻：好比成人在畫布上嘅「按數字填色套裝（Paint by number kits）」，最繁重嘅基礎工作已經幫你做好，你只需要「填空」即可完成作品。
+
+
+2. 使用預訓練模型嘅優點與原因
+解決數據不足問題：取得足夠且高品質嘅數據通常極具挑戰性（特別係對個人或中小型企業）。
+節省時間與成本（Save Time &amp; Money）：毋須投入龐大算力同時間由零訓練。
+高可靠性：所使用嘅模型已經過市場測試與驗證（Tested &amp; Proven）。
+
+
+3. 遷移學習（Transfer Learning）喺處理影像分類（Image Classification）（例如個案研究中嘅花卉識別）等問題時，幾乎都會透過遷移學習（Transfer Learning）嚟調用預訓練模型。
+
+概念與機制：允許你將自己嘅數據「疊加」喺預訓練模型之上，繼承舊模型已學到嘅特徵同能力，再微調出新模型。
+編程比喻：好比 Java 程式語言中嘅繼承（Inheritance）——直接獲取現成功能，實現代碼重用同高效率，毋須重新發明輪子。
+
+
+4. 尋找預訓練模型嘅主要平台與渠道A. Model Zoo（最受歡迎嘅模型目錄）
+特點：收錄咗涵蓋唔同框架（Frameworks）與領域（Domains）嘅預訓練深度學習模型。
+涵蓋領域：電腦視覺（Computer Vision）、自然語言處理（NLP）、語音同音訊處理（Audio &amp; Speech）等。
+開源授權（Apache 2 License）：大部份模型採用 Apache 2 條款，開發者可以自由修改、複製、更新源代碼，並自由分發副本或修改版。
+
+B. AWS Marketplace
+特點：提供可直接部署至 Amazon SageMaker（全託管雲端機器學習平台）嘅 Ready-to-use 模型。
+價格：收費多樣化，部份免費，部份需要一次性付款。
+
+C. Hugging Face
+特點：專注於自然語言處理（NLP），模型不僅能識別文字，仲能理解語境與含義（Meaning &amp; Context）。
+常見應用：情感分析（Sentiment Analysis）、問答系統（Q&amp;A）、語言翻譯（Language Translation）、文本摘要（Text Summarization）等。
+
+
+總結雖然由零開始訓練自訂模型（Custom Model）可以更完美契合特定商業需求，但善用現成嘅預訓練模型同遷移學習，係現今最實用、高效且低成本嘅 AI 開發策略。
+
+訓練自訂模型嘅工具與技術總覽（Tools Used to Train a Model）Githublink: https://github.com/LinkedInLearning/artificial-intelligence-foundations-machine-learning-3067770Go to LiL-HomePrediction.ipynb當市面上搵唔到完全符合需求嘅預訓練模型時，你就需要由零開始訓練自訂模型（Train a Custom Model）。以下係訓練自訂模型所需嘅硬件、編程語言、開發環境、數據庫及框架工具清單：
+
+1. 硬件需求（Hardware Requirements）
+簡單模型：可直接使用一般手提電腦嘅 CPU（中央處理器） 在本地訓練。
+複雜模型（如花卉分類）：由於需要對大型數據集進行多次迭代計算，對運算能力要求極高，必須使用 GPU（圖形處理器）。
+雲端平台：因為筆電無法負荷，開發者通常會轉向使用如 AWS（Amazon Web Services） 等雲端供應商，只要撳一個掣即可獲取所需嘅 GPU 資源。
+決定硬件需求嘅三大因素：要解決的問題、選擇的學習演算法、選定的機器學習框架。
+
+
+2. 編程語言（Programming Language）
+常見選項：R、Python、Java
+首選推薦：Python（本課程使用語言）
+原因：容易學、應用範圍廣（唔單止限於機器學習領域），並擁有高質素嘅機器學習與數據分析庫。
+
+
+3. 開發環境與分析工具（Environment &amp; Analytics Libraries）
+整合開發環境（IDE）：Jupyter Notebook
+
+提供協作式開發環境，方便編寫 Python 數據分析、視覺化及訓練代碼。
+
+數據分析庫（Data Analytics Libraries）：
+
+Pandas：提供穩健嘅數據結構同 N 維矩陣，支援探索性數據分析（EDA），能輕鬆將 CSV、JSON、TSV 等數據文件讀入 Data Frame 進行處理。
+
+NumPy：專門用於數值計算（Numerical Computing），支援機器學習常用嘅多維陣列（Multi-dimensional Arrays）同矩陣（Matrices）。
+
+數據視覺化庫（Data Visualization Libraries）：
+
+Matplotlib &amp; Seaborn：廣泛使用嘅 Python 2D 繪圖庫，只需幾行代碼即可生成生產級質素（Production-quality）嘅圖表，幫助理解數據分佈。
+
+
+
+4. 機器學習框架（Machine Learning Frameworks）框架提供咗包含學習演算法同預定義函數嘅易用庫，幫助簡化模型訓練過程：
+
+常見框架：scikit-learn、TensorFlow、MXNet、PyTorch、Keras 等。
+本課程選擇：scikit-learn（因其簡單易用、文件詳盡並附帶實用嘅排錯步驟）。
+
+獲取數據與加州樓價數據集（Obtaining Data &amp; California Housing Dataset）數據係任何機器學習項目嘅核心要素。獲得數據嘅來源主要有四大渠道：內部資料庫查詢、客戶直接提供、開源 &#x2F; 公共數據集 以及 向第三方購買。
+本節以「預測加州房屋價格」為個案研究，深入拆解數據集特徵、機器學習算法機制，以及如何用 Python 載入數據。
+
+1. 核心機器學習概念回顧
+監督式學習（Supervised Learning）：使用標註數據（Labeled Data）進行訓練。標註數據已包含機器需要學習並預測嘅「目標值（Target Value）」。
+線性迴歸（Linear Regression）：基於監督式學習嘅演算法，主要用於分析獨立變數（Independent Variables &#x2F; Features）與連續性目標數值（Target）之間嘅關係，常用於預測與預報（Forecasting）。
+
+
+2. 加州樓價數據集特徵拆解（Features Analysis）喺呢個數據集中，欄位數據係以「街區（Block）」為單位進行統計。以下係所有特徵欄位（Feature Variables）嘅詳細定義：
+
+
+
+欄位名稱（Column）
+特徵描述（Feature Description）
+
+
+
+Longitude
+經度：房屋位置偏西程度，數值愈高代表愈偏西。
+
+
+Latitude
+緯度：房屋位置偏北程度，數值愈高代表愈偏北。
+
+
+Housing Median Age
+街區內房屋嘅年齡中位數，數值愈低代表建築愈新。
+
+
+Total Rooms
+街區內所有房屋嘅房間總數。
+
+
+Total Bedrooms
+街區內所有房屋嘅睡房總數。
+
+
+Population
+街區內嘅居住總人口數。
+
+
+Households
+街區內嘅總戶數（居住喺同一住宅單位內嘅人群）。
+
+
+Median Income
+街區內住戶嘅收入中位數（單位為：萬美元）。
+
+
+Ocean Proximity
+房屋距離海洋嘅地理位置鄰近程度。
+
+
+Median House Value
+目標變數（Target Variable）：房屋價值中位數。此欄位係整個數據集最重要嘅部分，即機器要學會預測嘅目標。
+
+
+
+3. Python 數據載入代碼流程喺數據探索前，第一步係將 CSV 檔案載入至 Python 環境：
+
+讀取數據：使用 Pandas 嘅 read_csv() 函數讀取原始 CSV 文件。
+存入 Dataframe：將數據載入並儲存在名為 housing_df 嘅 Pandas DataFrame 數據結構中。
+準備數據探索：數據載入後，下一步將利用 Matplotlib 與 Seaborn 繪製 2D 圖表以進行探索性數據分析（EDA）。
+
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Linkin</tag>
+        <tag>Self-learning</tag>
+        <tag>Python</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>What is GIT</title>
+    <url>/posts/5d5e9f89.html</url>
+    <content><![CDATA[Git 係一個分散式版本控制系統（Distributed Version Control System），主要用嚟記錄程式碼嘅修改歷史。喺專業團隊或者企業級開發環境（例如 Big Tech、醫療科技公司、開源項目），用好 Git 唔單止可以防止 code 俾人亂改，仲可以實現多人高效協作、CI&#x2F;CD 自動化測試同埋快速 rollback（版本回溯）。
+
+1. 核心架構：程式碼嘅四個狀態要真正理解 Git，首先要清楚你寫嘅 code 喺邊個位置：
+
+Working Directory（工作區）： 你喺 VS Code 或 IDE 正在直接修改緊嘅本地檔案。
+Staging Area &#x2F; Index（暫存區）： 準備 commit 嘅「草稿區」，用嚟篩選同整理你想打包嘅修改。
+Local Repository（本地倉庫）： 儲存喺你電腦（.git 資料夾）嘅完整版本歷史記錄。
+Remote Repository（遠端倉庫）： 放在 GitHub &#x2F; GitLab &#x2F; Bitbucket 等伺服器，供整個 Team 共用嘅中央庫。
+
++-------------------+       git add       +------------------+     git commit     +-------------------+     git push     +--------------------+| Working Directory | ------------------&gt; |   Staging Area   | -----------------&gt; | Local Repository  | ----------------&gt; | Remote Repository  ||  (修改中嘅檔案)   | &lt;------------------ |    (暫存草稿)    |                    |    (本地歷史)     | &lt;---------------- |  (GitHub/GitLab)   |+-------------------+     git checkout    +------------------+                    +-------------------+     git fetch    +--------------------+
+
+
+2. 日常最常用嘅基礎指令以下 6 個指令涵蓋咗單人開發 80% 以上嘅日常操作：
+# 初始化一個新嘅本地倉庫git init# 檢查目前檔案嘅狀態（睇吓有邊啲 file 改咗未 stage）git status# 將指定檔案加入 Staging Area（或者用 &#x27;.&#x27; 加入全部修改）git add main.py# 將 Staging Area 嘅修改提交到本地歷史，並寫落清晰嘅 Messagegit commit -m &quot;feat: add user authentication endpoint&quot;# 連結本地倉庫去遠端 GitHub 倉庫git remote add origin https://github.com/username/repo.git# 將本地 commit 推上去遠端 main branchgit push -u origin main
+
+
+3. 專業團隊協作流程（Professional Team Workflow）喺正式公司開發中，嚴禁直接 push 任何 code 去 main 或 master branch。團隊普遍會採用 Feature Branch Workflow 配合 Pull Request (PR) &#x2F; Merge Request (MR)：
+Feature Branch 完整標準流程
+同步最新 main branch：
+
+git checkout maingit pull origin main
+
+
+
+建立獨立 Feature Branch： （按任務&#x2F;Bugfix 命名）
+
+git checkout -b feature/user-auth
+
+
+
+開發與小步 Commit： 保持每次 commit 粒度小且目的明確。
+Push 上 Remote：
+
+git push -u origin feature/user-auth
+
+
+
+開 Pull Request (PR)： 喺 GitHub &#x2F; GitLab 提出 PR，請求將你的 feature/user-auth 合併入 main。
+Code Review &amp; CI&#x2F;CD： 同事會 Review 你寫嘅 code，同時自動化測試（CI pipeline）會運行。
+Merge &amp; Cleanup： 通過 Review 同測試後，Merge 入 main 並刪除該 feature branch。
+
+
+4. 業界的最佳實踐（Best Practices）A. 規範化 Commit Message（Conventional Commits）專業團隊通常遵循統一格式，方便生成 Changelog 同閱讀歷史：
+
+feat: add user login API （新功能）
+fix: resolve null pointer crash on signout （修復 Bug）
+docs: update API setup steps in README （修改文件）
+refactor: optimize SQL query performance （重構 code，無功能改變）
+test: add unit tests for signal processing module （新增或修改測試）
+
+B. 設定 .gitignore絕對唔好將編譯出嚟嘅 binary、敏感環境變數（API Key&#x2F;Passwords）、大型 dataset 或套件套件庫 push 上去。喺專案 Root 目錄建立 .gitignore 檔案：
+# 敏感設定檔與 Secrets.env*.pem# 依賴庫（Dependencies）node_modules/venv/__pycache__/# 編譯輸出與 Logdist/build/*.log.DS_Store
+
+
+5. 高級技巧與緊急救援（Advanced &amp; Emergency Tools）解決 Merge Conflicts（衝突處理）當兩位工程師修改咗同一份 file 嘅同一行 code，Merge 時就會發生 Conflict。
+
+執行 git status 找出發生衝突嘅檔案。
+打開檔案，尋找 Git 衝突標記（&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD、=======、&gt;&gt;&gt;&gt;&gt;&gt;&gt;）。
+人工決定保留邊一段 code，並刪除 Git 標記符號。
+儲存檔案後 stage 同 commit：
+
+git add main.pygit commit -m &quot;fix: resolve merge conflict in user router&quot;
+
+
+
+保持 Commit 歷史整潔：Rebase vs Merge
+git merge feature: 保留完整歷史時間軸，會產生一個專門嘅 “Merge commit”，graph 會有分叉同會合。
+git rebase main: 將你 branch 嘅 commit 「重新打底」移到 main 嘅最新 commit 之後，保持 Commit 歷史呈單一直線（Linear History）。
+
+常用「救命」指令
+暫存手頭上寫到一半嘅 code（無須 commit）：
+
+git stash        # 暫存git stash pop    # 提取返出嚟
+
+
+
+撤銷上一次 Commit（但保留改動過嘅 code）：
+
+git reset --soft HEAD~1
+
+
+
+放棄 Working Directory 某個檔案嘅修改：
+
+git restore main.py]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Linkin</tag>
+        <tag>Self-learning</tag>
+        <tag>Python</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Introduction to Computer Programming:A Beginner&#39;s Guide</title>
+    <url>/posts/6778c1a2.html</url>
+    <content><![CDATA[🧠 Overview | 概覽This post summarizes key concepts from the CS1302: Introduction to Computer Programming lecture notes from City University of Hong Kong.本文總結了香港城市大學《CS1302：電腦編程入門》課程筆記的重點內容。
+It covers computer fundamentals, programming concepts, and an introduction to Python. Designed for beginners, it explains everything from hardware basics to why Python is a great starting language.內容涵蓋電腦基本原理、編程概念，以及 Python 語言入門。這是一份為初學者設計的指南，從硬件基礎到為什麼 Python 是理想的入門語言都有詳細說明。
+💻 What is a Computer? | 什麼是電腦？
+A computer is more than an advanced calculator—it’s an electronic device that manipulates data and performs arithmetic operations.電腦不僅僅是高級計算機，它是一種能夠處理資料並執行算術操作的電子設備。
+Unlike ancient tools like the abacus, modern computers are programmable and versatile.與古老的工具如算盤不同，現代電腦具有可編程性和多功能性。
+🧩 Von Neumann Architecture | 馮·諾依曼架構Most computers follow the Von Neumann architecture, which includes:大多數電腦遵循「馮·諾依曼架構」，包括：
+
+Input&#x2F;Output Devices: Read&#x2F;write data to&#x2F;from memory on CPU command.輸入&#x2F;輸出設備：根據 CPU 指令讀取或寫入記憶體資料。
+Examples: Keyboard (input), Monitor (output), Touchscreen (both).例子：鍵盤（輸入）、顯示器（輸出）、觸控螢幕（輸入與輸出）。
+
+
+Central Processing Unit (CPU): The “brain” of the computer.中央處理器（CPU）：電腦的「大腦」。
+Arithmetic and Logic Unit (ALU): Performs binary math operations.算術邏輯單元（ALU）：執行二進位數學運算。
+Control Unit (CU): Directs program execution.控制單元（CU）：指導程式執行流程。
+
+
+Main Memory: Stores data and instructions.主記憶體：儲存資料與指令。
+
+
+🧪 A CPU simulator in the original notes visualizes the fetch-decode-execute cycle.🧪 原教材中的 CPU 模擬器展示了「提取-解碼-執行」循環。
+
+🧠 What’s in a Computer? | 電腦的組成A CPU consists of several main components:一個 CPU 包含以下主要組件：
+
+
+Arithmetic Logic Unit (ALU): Performs arithmetic and logical operations.算術邏輯單元（ALU）：執行算術和邏輯運算。
+Control Unit (CU): Directs processor operations.控制單元（CU）：指導處理器的操作。
+Registers: Small, fast storage locations for temporary data and instructions.暫存器：用於暫時儲存資料和指令的小型高速儲存區。
+
+🗂️ Memory Types | 記憶體類型
+RAM (Random Access Memory): Volatile; holds data during execution.RAM（隨機存取記憶體）：揮發性；執行期間儲存資料。
+Subtypes: SRAM (fast), DRAM (cheap).子類型：SRAM（快速）、DRAM（便宜）。
+
+
+ROM (Read-Only Memory): Non-volatile; stores boot essentials.ROM（唯讀記憶體）：非揮發性；儲存開機所需資料。
+Subtypes: PROM, EPROM, EEPROM.子類型：PROM、EPROM、EEPROM。
+
+
+
+🧑‍💻 What is Programming? | 什麼是編程？Programming is the process of writing instructions for computers to perform tasks.編程是撰寫指令讓電腦執行特定任務的過程。
+It’s like giving step-by-step directions in a language the computer understands.就像用電腦能理解的語言提供逐步指示。
+🔣 Programming Languages | 編程語言Computers use binary (0s and 1s) for data and instructions.電腦使用 二進位（0 和 1） 來表示資料與指令。
+
+Example: Intel CPU addition → 00000011 00000100例子：Intel CPU 加法 → 00000011 00000100
+Why Binary? Reliable for electronic circuits (on&#x2F;off states).為什麼使用二進位？因為電子電路的開&#x2F;關狀態非常可靠。
+
+🕰️ Historical Note | 歷史小知識
+ENIAC (1940s): First electronic computer.ENIAC（1940年代）：第一台電子電腦。
+Used switches and inefficient decimal representation (10 bits &#x3D; 1024 values).使用開關並以低效方式表示十進位數字（10 位元 &#x3D; 1024 種可能）。
+
+
+
+📏 Standards for Representation | 資料表示標準
+ASCII: 8-bit codes for English characters (A &#x3D; 01000001)ASCII：8 位元英文字元編碼（如 ‘A’ &#x3D; 01000001）
+Unicode: Supports global languages (e.g., Chinese, Japanese)Unicode：支援全球語言（如中文、日文）
+Numbers:  
+2’s complement for negatives負數使用二的補數  
+IEEE floating-point for decimals小數使用 IEEE 浮點格式
+
+
+
+🧬 Generations of Programming Languages | 編程語言世代
+
+
+Generation
+Description
+Example
+
+
+
+1st
+Machine Language (binary)
+10101010
+
+
+第一代
+機器語言（二進位）
+10101010
+
+
+2nd
+Assembly Language (mnemonics)
+ADD, SUB
+
+
+第二代
+組合語言（助記符）
+ADD, SUB
+
+
+3rd
+High-Level Languages
+Python, Java, C++
+
+
+第三代
+高階語言（人類可讀）
+Python, Java, C++
+
+
+
+🧠 Assembly is still useful for microprocessors. A simulator demo compares assembly vs. high-level code.🧠 組合語言仍適用於微處理器等高效率場景。教材中有模擬器展示組合語言與高階語言的比較。
+
+🐍 Introduction to Python | Python 語言簡介Python is chosen for its:選擇 Python 的原因：
+
+Expressiveness: Write less, do more.表達力強：少量程式碼即可完成任務。
+Popularity: Rich libraries (math, AI, graphics).廣泛使用：擁有大量函式庫（數學、AI、圖形等）。
+Free &amp; Open-Source: No restrictions.免費且開源：無使用限制。
+Portability: Runs on multiple platforms.可移植性高：跨平台執行無需修改。
+
+🧪 Sample Python Program | Python 範例程式碼import datetime  # library to obtain current yearcohort = input(&quot;In which year did you join CityU? [e.g., 2020]&quot;)year = datetime.datetime.now().year - int(cohort) + 1print(&quot;So you are a year&quot;, year, &quot;student.&quot;)
+
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>常用Python程式碼片段集合</title>
+    <url>/posts/a4367020.html</url>
+    <content><![CDATA[Switch to English Version 🇬🇧
+常用Python程式碼片段集合本文提供了一份精心挑選的常用Python程式碼片段列表，涵蓋基本操作、資料結構、檔案處理等內容。每個片段都附有簡要說明及執行結果，可直接使用或根據您的專案需求進行調整。無論您是初學者還是經驗豐富的開發者，這些範例都將是一個方便的參考。
+1. 你好，世界！經典的“你好，世界！”程式，幫助您開始使用Python。
+print(&quot;你好，世界！&quot;)
+說明：print() 函數將文字輸出到控制台。這通常是測試Python環境設置的第一個程式。
+執行結果：
+你好，世界！
+
+2. 列表操作列表是Python中最通用的資料結構之一。以下是如何創建、添加和遍歷列表的範例。
+# 創建列表fruits = [&quot;蘋果&quot;, &quot;香蕉&quot;, &quot;橙子&quot;]# 添加項fruits.append(&quot;葡萄&quot;)# 遍歷列表for fruit in fruits:    print(f&quot;水果：&#123;fruit&#125;&quot;)
+說明：列表是有序、可變的集合。append() 方法將項添加到列表末尾，for 迴圈用於遍歷每個元素。
+執行結果：
+水果：蘋果水果：香蕉水果：橙子水果：葡萄
+
+
+3. 字典操作字典用於儲存鍵值對。此片段展示如何創建、訪問和更新字典。
+# 創建字典person = &#123;&quot;姓名&quot;: &quot;Alice&quot;, &quot;年齡&quot;: 25, &quot;城市&quot;: &quot;紐約&quot;&#125;# 訪問值print(person[&quot;姓名&quot;])  #輸出：Alice# 更新值person[&quot;年齡&quot;] = 26# 添加新的鍵值對person[&quot;職業&quot;] = &quot;工程師&quot;# 遍歷鍵和值for key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
+
+說明：字典是可變的，支持基於鍵的快速訪問。使用 items() 方法遍歷鍵值對。
+
+4. 檔案讀寫在Python中，讀寫檔案是常見任務。
+# 寫入檔案with open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;你好，這是一個測試檔案！\n&quot;)    file.write(&quot;第二行。&quot;)# 读取文件with open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
+
+說明：with 語句確保檔案使用後正確關閉。&quot;w&quot; 模式用於寫入，&quot;r&quot; 模式用於讀取。
+執行結果：&#96;&#96;&#96;text你好，這是一個測試檔案！第二行。
+---## 5. 列表推導式列表推導式提供了一種簡潔的方式，基於現有可迭代物件創建列表。```python# 創建1到5的平方列表squares = [x**2 for x in range(1, 6)]print(squares)  # 輸出：[1, 4, 9, 16, 25]# 篩選偶數evens = [x for x in range(10) if x % 2 == 0]print(evens)  # 輸出：[0, 2, 4, 6, 8]
+
+說明：列表推導式將迴圈和條件語句合併成一行，提高可讀性和效率。
+執行結果：&#96;&#96;&#96;text[1, 4, 9, 16, 25][0, 2, 4, 6, 8]
+---## 6. 函數定義函數幫助將程式碼組織成可重用的塊。```pythondef calculate_area(length, width):    &quot;&quot;&quot;計算矩形面積。&quot;&quot;&quot;    return length * width# 調用函數area = calculate_area(5, 3)print(f&quot;面積&#123;area&#125;&quot;)  # 輸出：面積：15
+
+說明：def 關鍵字定義函數。文件字串（&quot;&quot;&quot;...&quot;&quot;&quot;）描述函數用途，return 輸出結果。
+執行結果：&#96;&#96;&#96;text
+面積：15---## 7. 異常處理使用 try-except 塊優雅地處理錯誤。```pythontry:    num = int(input(&quot;請輸入一個數字：&quot;))    result = 10 / num    print(f&quot;結果：&#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;錯誤：不能除以零！&quot;)except ValueError:    print(&quot;錯誤：請輸入有效數字！&quot;)
+
+說明：try 塊運行可能引發錯誤的程式碼。except 塊處理特定異常，防止程式崩潰。
+執行結果（假設輸入為 2）：執行結果：&#96;&#96;&#96;text請輸入一個數字：2結果：5.0
+---## 8. 集合操作集合用於儲存唯一項並執行集合操作。```python# 創建集合numbers = &#123;1, 2, 2, 3, 4&#125;  # 自動移除重複項print(numbers)  #輸出：&#123;1, 2, 3, 4&#125;# 集合操作other_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;並集：&#123;union&#125;&quot;)  #輸出：並集：&#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;交集：&#123;intersection&#125;&quot;)  #輸出：交集：&#123;3, 4&#125;
+
+說明：集合自動移除重複項。運算符如 |（並集）和 &amp;（交集）執行集合操作。
+執行結果：
+&#123;1, 2, 3, 4&#125;並集：&#123;1, 2, 3, 4, 5, 6&#125;交集：&#123;3, 4&#125;
+
+
+9. 字串操作Python 提供強大的字串處理工具。
+text = &quot;  你好，Python！  &quot;# 去除空格cleaned = text.strip()print(cleaned)  #輸出：你好，Python！# 分割成單詞words = cleaned.split()print(words)  #輸出：[&#x27;你好，&#x27;, &#x27;Python！&#x27;]# 連接單詞joined = &quot;-&quot;.join(words)print(joined)  #輸出：你好，-Python！
+
+說明：strip()、split() 和 join() 方法使字串處理變得簡單。
+
+10. Lambda 函數Lambda 函數是匿名的單表達式函數，適合快速操作。
+# 定義 lambda 函數square = lambda x: x**2print(square(5))  #輸出：25# 配合 sorted() 使用points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  #輸出：[(3, 1), (1, 2), (2, 3)]
+
+說明：Lambda 函數是常規函數的簡潔替代，常用于 sorted() 或 map() 等函數。
+
+11. 日期處理datetime 模組幫助處理日期和時間。
+from datetime import datetime, timedelta# 當前日期和時間now = datetime.now()print(f&quot;當前時間：&#123;now&#125;&quot;)# 添加3天future = now + timedelta(days=3)print(f&quot;三天後：&#123;future&#125;&quot;)
+
+說明：datetime 模組提供日期和時間操作的類。timedelta 用於日期算術運算。
+執行結果（假設當前時間為 2025-08-30 17:31:05）：
+當前時間：2025-08-30 17:31:05.123456三天後：2025-09-02 17:31:05.123456
+
+
+12. 列表切片切片允許您提取列表（或其他序列）的部分內容。
+numbers = [0, 1, 2, 3, 4, 5]# 獲取前三個元素first_three = numbers[:3]print(first_three)  #輸出：[0, 1, 2]# 獲取每隔一個元素every_second = numbers[::2]print(every_second)  #輸出：[0, 2, 4]
+
+說明：[start:end:step] 語法提取列表的一部分。省略 start 或 end 使用列表的邊界。
+執行結果：
+[0, 1, 2][0, 2, 4]
+
+
+結論這些Python程式碼片段涵蓋了常見任務，展示了Python的簡單性和強大功能。它們可以作為您專案的起點或編碼時的快速參考。Python的可讀性和靈活性使其成為初學者和高級開發者的理想選擇。快樂編碼！
+
+發布於 
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+        <tag>AI generate</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Python Basic</title>
+    <url>/posts/98acdb98.html</url>
+    <content><![CDATA[
+  切换到中文版本 🇨🇳
+
+
+A Collection of Common Python Code SnippetsThis blog post provides a curated list of commonly used Python code snippets, covering basic operations, data structures, file handling, and more. Each snippet includes a brief explanation and is ready to use or adapt for your projects. Whether you’re a beginner or an experienced developer, these examples will serve as a handy reference.
+1. Hello WorldThe classic “Hello, World!” program to get started with Python.
+print(&quot;Hello, World!&quot;)
+
+Explanation: The print() function outputs text to the console. This is often the first program written to test Python’s setup.
+
+2. Working with ListsLists are one of Python’s most versatile data structures. Here’s how to create, append, and iterate over a list.
+# Create a listfruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]# Append an itemfruits.append(&quot;grape&quot;)# Iterate over the listfor fruit in fruits:    print(f&quot;Fruit: &#123;fruit&#125;&quot;)
+
+Explanation: Lists are ordered, mutable collections. The append() method adds an item to the end, and a for loop iterates over each element.
+
+3. Dictionary OperationsDictionaries store key-value pairs. This snippet shows how to create, access, and update a dictionary.
+# Create a dictionaryperson = &#123;&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;city&quot;: &quot;New York&quot;&#125;# Access a valueprint(person[&quot;name&quot;])  # Output: Alice# Update a valueperson[&quot;age&quot;] = 26# Add a new key-value pairperson[&quot;job&quot;] = &quot;Engineer&quot;# Iterate over keys and valuesfor key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
+
+Explanation: Dictionaries are mutable and allow fast key-based access. Use items() to iterate over key-value pairs.
+
+4. File Reading and WritingReading from and writing to files is a common task in Python.
+# Write to a filewith open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;Hello, this is a test file!\n&quot;)    file.write(&quot;Second line.&quot;)# Read from a filewith open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
+
+Explanation: The with statement ensures the file is properly closed after use. Mode &quot;w&quot; is for writing, and &quot;r&quot; is for reading.
+
+5. List ComprehensionList comprehensions provide a concise way to create lists based on existing iterables.
+# Create a list of squares for numbers 1 to 5squares = [x**2 for x in range(1, 6)]print(squares)  # Output: [1, 4, 9, 16, 25]# Filter even numbersevens = [x for x in range(10) if x % 2 == 0]print(evens)  # Output: [0, 2, 4, 6, 8]
+
+Explanation: List comprehensions combine loops and conditionals into a single line, improving readability and efficiency.
+
+6. Function DefinitionFunctions help organize code into reusable blocks.
+def calculate_area(length, width):    &quot;&quot;&quot;Calculate the area of a rectangle.&quot;&quot;&quot;    return length * width# Call the functionarea = calculate_area(5, 3)print(f&quot;Area: &#123;area&#125;&quot;)  # Output: Area: 15
+
+Explanation: The def keyword defines a function. The docstring (&quot;&quot;&quot;...&quot;&quot;&quot;) describes its purpose, and return outputs the result.
+
+7. Exception HandlingHandle errors gracefully with try-except blocks.
+try:    num = int(input(&quot;Enter a number: &quot;))    result = 10 / num    print(f&quot;Result: &#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;Error: Cannot divide by zero!&quot;)except ValueError:    print(&quot;Error: Please enter a valid number!&quot;)
+
+Explanation: The try block runs code that might raise an error. except blocks handle specific exceptions, preventing the program from crashing.
+
+8. Working with SetsSets are useful for storing unique items and performing set operations.
+# Create a setnumbers = &#123;1, 2, 2, 3, 4&#125;  # Duplicates are removedprint(numbers)  # Output: &#123;1, 2, 3, 4&#125;# Set operationsother_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;Union: &#123;union&#125;&quot;)  # Output: Union: &#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;Intersection: &#123;intersection&#125;&quot;)  # Output: Intersection: &#123;3, 4&#125;
+
+Explanation: Sets automatically remove duplicates. Operators like | (union) and &amp; (intersection) perform set operations.
+
+9. String ManipulationPython offers powerful string manipulation tools.
+text = &quot;  Hello, Python!  &quot;# Strip whitespacecleaned = text.strip()print(cleaned)  # Output: Hello, Python!# Split into wordswords = cleaned.split()print(words)  # Output: [&#x27;Hello,&#x27;, &#x27;Python!&#x27;]# Join wordsjoined = &quot;-&quot;.join(words)print(joined)  # Output: Hello,-Python!
+
+Explanation: Methods like strip(), split(), and join() make string processing straightforward.
+
+10. Lambda FunctionsLambda functions are anonymous, single-expression functions for quick operations.
+# Define a lambda functionsquare = lambda x: x**2print(square(5))  # Output: 25# Use with sorted()points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  # Output: [(3, 1), (1, 2), (2, 3)]
+
+Explanation: Lambda functions are concise alternatives to regular functions, often used with functions like sorted() or map().
+
+11. Working with DatesThe datetime module helps handle dates and times.
+from datetime import datetime, timedelta# Current date and timenow = datetime.now()print(f&quot;Current time: &#123;now&#125;&quot;)# Add 3 daysfuture = now + timedelta(days=3)print(f&quot;Three days later: &#123;future&#125;&quot;)
+
+Explanation: The datetime module provides classes for date and time manipulation. timedelta is used for arithmetic with dates.
+
+12. List SlicingSlicing allows you to extract parts of a list (or other sequences).
+numbers = [0, 1, 2, 3, 4, 5]# Get first three elementsfirst_three = numbers[:3]print(first_three)  # Output: [0, 1, 2]# Get every second elementevery_second = numbers[::2]print(every_second)  # Output: [0, 2, 4]
+
+Explanation: The syntax [start:end:step] extracts a portion of a list. Omitting start or end uses the list’s boundaries.
+
+ConclusionThese Python snippets cover common tasks and demonstrate Python’s simplicity and power. Use them as a starting point for your projects or as a quick reference when coding. Python’s readability and flexibility make it ideal for both beginners and advanced developers. Happy coding!
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+        <tag>AI generate</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Test 01</title>
+    <url>/posts/fe3551ce.html</url>
+    <content><![CDATA[Welcome to my blog!This is my first post using Hexo and the Butterfly theme.
+Why I started this blog
+To share my journey of self-improvement
+To document what I learn about technology
+To connect with like-minded people
+
+def hello():    print(&quot;Hello, Hexo + Butterfly !&quot;)
+
+Output:
+Hello, Hexo + Butterfly + Python!
+Stay tuned for more updates!
+test 123
+]]></content>
+      <categories>
+        <category>Test</category>
+      </categories>
+      <tags>
+        <tag>introduction</tag>
+        <tag>first</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Test 02</title>
+    <url>/posts/fe3551ce.html</url>
+    <content><![CDATA[change?
+表格带有对齐格式的表格
+
+
+标题1
+标题2
+标题2
+
+
+
+文本好短
+文本不短也不长
+文本好长文本好长文本好长
+
+
+文本好长文本好长文本好长
+文本好短
+文本不短也不长
+
+
+居左对齐，居中对齐，居右对齐，Markdown 代码:
+
+
+
+
+| 标题1 | 标题2 | 标题2 || :------ | :------: | ------: || 文本好短 | 文本不短也不长 | 文本好长文本好长文本好长 || 文本好长文本好长文本好长 | 文本好短 | 文本不短也不长 |
+
+html写法
+  
+    标题1
+    标题2
+    标题3
+  
+  
+    文本好短
+    文本不短也不长
+    文本好长文本好长文本好长
+  
+  
+    文本好长文本好长文本好长
+    文本好短
+    文本不短也不长
+  
+
+&lt;table&gt;  &lt;tr&gt;    &lt;th&gt;标题1&lt;/th&gt;    &lt;th&gt;标题2&lt;/th&gt;    &lt;th&gt;标题3&lt;/th&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
+
+这种方式，表格上方会留出大量空白
+解决表格上方留出空白的办法1.压缩表格
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;标题1&lt;/th&gt;&lt;th&gt;标题2&lt;/th&gt;&lt;th&gt;标题3&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+2.表格首部和尾部用如下字符串包裹&#123;% raw %&#125; table &#123;% endraw %&#125;
+
+mermaid 文檔https://mermaid.nodejs.cn/syntax/flowchart.html
+
+    flowchart LR
+    c1--&gt;a2
+    subgraph one
+    a1--&gt;a2
+    end
+    subgraph two
+    b1--&gt;b2
+    end
+    subgraph three
+    c1--&gt;c2
+    end
+    one --&gt; two
+    three --&gt; two
+    two --&gt; c2
+  
+
+
+
+    pie
+title Key elements in Product X
+&quot;Calcium&quot; : 42.96
+&quot;Potassium&quot; : 50.05
+&quot;Magnesium&quot; : 10.01
+&quot;Iron&quot; : 5
+  
+&#123;% mermaid %&#125;pietitle Key elements in Product X&quot;Calcium&quot; : 42.96&quot;Potassium&quot; : 50.05&quot;Magnesium&quot; : 10.01&quot;Iron&quot; : 5&#123;% endmermaid %&#125;
+
+
+]]></content>
+      <categories>
+        <category>Test</category>
+      </categories>
+      <tags>
+        <tag>introduction</tag>
+        <tag>first</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>BME4101 Biomedical Instrumentation </title>
+    <url>/posts/259d8d41.html</url>
+    <content><![CDATA[🎯 課程目標與學習成果 (Aims &amp; Outcomes)理解生物醫學儀器嘅原理、應用同設計。
+
+掌握生理訊號特性： 了解 ECG, EEG 等訊號有幾細、幾多雜訊。
+儀器運作原理： 識得點樣設計設備去攞到生理資訊。
+系統評估： 識分精度 (Precision) 同準確度 (Accuracy)。
+
+
+🧰 背景技能與工具 (Skills &amp; Tools)
+軟件： MATLAB 同 Tinkercad。
+MATLAB 用途： 分析時域&#x2F;頻域訊號、畫 Bode plots (波德圖)、用 Simulink 模擬電路。
+
+
+⚙️ 生物醫學儀器基礎 (Fundamentals)定義： 用侵入性 (Invasive) 或非侵入性 (Noninvasive) 嘅方法，去量度人體、器官、細胞甚至分子嘅系統。關鍵要求： 可靠性 (Reliability) 同 安全性 (Safety)。
+
+
+歷史創新亮點
+1950s 前： X-Ray, ECG, 人工腎臟, 心臟起搏器。
+1970s： CT, 人工髖&#x2F;膝關節, 人工耳蝸。
+1980s： MRI, 激光手術, 血氧儀, 機械人輔助手術。
+
+
+🏗️ 基本儀器系統 (Basic System)系統組件表
+
+
+組件
+功能描述
+
+
+
+Measurand (待測量)
+想度嘅物理量 (e.g. 血壓、位移)
+
+
+Sensor (傳感器)
+將待測量轉做電訊號
+
+
+Signal Conditioning
+放大同濾波 (Amplification &amp; Filtering)
+
+
+Actuator &amp; Feedback
+提供控制同重新校準
+
+
+
+🔍 訊號調理與挑戰 (Conditioning &amp; Challenges)例子
+紅外線溫度計： 用 Thermopile 將熱能轉電壓，電壓好細，要放大。
+PPG (光電容積圖)： 度心跳，雜訊極大，一定要濾波。
+
+運作模式 (Modes)
+直接模式 (Direct)： 直接度（通常係侵入性，風險高）。
+間接模式 (Indirect)： 度相關嘅量（例如由呼吸度心輸出量）。
+
+
+📊 儀器特性與評估 (Characteristics)靜態特性 (Static)
+Accuracy (準確度)： 測量值同真值嘅接近程度。
+Precision (精密度)： 重複測量嘅一致性。
+Linearity (線性度)： Input 同 Output 係咪成直線比例。
+
+
+🛠️ 電阻式位移傳感器與電橋 (Wheatstone Bridge)Strain Gauge (應變計)利用電阻改變嚟度位移：R=ρLAR = \frac{\rho L}{A}R=AρL​。
+Wheatstone Bridge 配置對比
+
+
+配置
+靈敏度 (Sensitivity)
+溫度補償
+
+
+
+1 active gauge
+14GVin\frac{1}{4} G V_{in}41​GVin​
+無
+
+
+2 active gauges
+12GVin\frac{1}{2} G V_{in}21​GVin​
+有
+
+
+4 active gauges
+GVinG V_{in}GVin​
+有 (最強)
+
+
+
+⚡ 運算放大器 (Op-Amps)理想 (Ideal) vs 實際 (Practical)
+Open-loop Gain (A)： 理想係 ∞\infty∞，實際約 10510^5105。
+Input Impedance (ZinZ_{in}Zin​)： 理想係 ∞\infty∞，實際 &gt;1MΩ&gt; 1 M\Omega&gt;1MΩ。
+CMRR (共模抑制比)： 反映剔除雜訊（如電網 50Hz）嘅能力。  CMRR (dB)=20log⁡10(AdAcm)\text{CMRR (dB)} = 20 \log_{10} \left( \frac{A_d}{A_{cm}} \right)CMRR (dB)=20log10​(Acm​Ad​​)
+
+
+🔄 訊號濾波 (Filtering)目的： 最大化 SNR (信噪比)。
+
+
+
+Low-pass (LP)： 攞低頻，剔除高頻 Noise。
+Notch Filter： 專門剔除 50&#x2F;60 Hz 嘅電源線干擾。
+
+
+⚡ 生物電位記錄 (ECG&#x2F;EEG&#x2F;EMG)ECG 心電圖訊號
+P wave： 心房去極化。
+QRS complex： 心室去極化（訊號最強）。
+T wave： 心室復極化。
+
+
+🛡️ 生物電位放大器系統 (Amplifier Systems)關鍵要求： 高增益、低雜訊、高輸入阻抗、高 CMRR。
+
+
+
+Instrumentation Amplifier (儀表放大器)： 高 ZinZ_{in}Zin​，Gain 淨係靠一粒 RgainR_{gain}Rgain​ 嚟教。
+Driven Right Leg (DRL) 電路： 主動接地技術，將 Common-mode 雜訊反相打返入右腳，大大提升 SNR。
+
+
+⏱️ 採樣與數碼轉換 (Sampling &amp; ADC)
+Nyquist Theorem： 採樣頻率 fsf_sfs​ 必須 &gt;2×fm&gt; 2 \times f_m&gt;2×fm​，否則會出現 Aliasing (摺疊雜訊)。
+Quantization (量化)： 將連續電壓轉做數碼位元。
+
+
+💉 血壓量度 (Blood Pressure)
+Systolic (SP)： 收縮壓（高壓）。
+Diastolic (DP)： 舒張壓（低壓）。
+MAP (平均動脈壓)： MAP≈DP+13(SP−DP)MAP \approx DP + \frac{1}{3}(SP - DP)MAP≈DP+31​(SP−DP)。
+
+
+💉 血流量度技術 (Blood Flow)超聲波流量計 (Ultrasonic)
+Transit-Time： 度聲波來回時間差。
+Doppler Flowmeter： 利用多普勒效應度血流速度。Δf/f0=2ucos⁡θc\Delta f / f_0 = \frac{2 u \cos \theta}{c}Δf/f0​=c2ucosθ​
+
+
+💡 核心重點總結表
+
+
+主題
+廣東話重點
+
+
+
+Instrumentation
+讀熟個流程：感覺 -&gt; 放大 -&gt; 濾波 -&gt; 顯示。
+
+
+Op-Amps
+考試必計 Inverting 同 Non-inverting Gain。
+
+
+CMRR
+數值愈高，代表部機剔除 50Hz 雜訊愈勁。
+
+
+DRL Circuit
+用嚟減低 Common-mode Noise 嘅神技。
+
+
+Nyquist
+唔好採樣得太慢，唔係會 Aliasing。
+
+
+
+Gemini’s Note: 幫你執返好咗 Front-matter。YAML 最怕喺鍵值對（key: value）入面見到奇怪嘅括號或者冇空格。依家應該可以正常 hexo g 喇！
+]]></content>
+      <categories>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Biomedical Instrumentation</category>
+      </categories>
+      <tags>
+        <tag>CityU</tag>
+        <tag>Biomedical Engineering</tag>
+        <tag>Study Notes</tag>
+        <tag>BME</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Philosophy &amp; Life - A Dialogue</title>
     <url>/posts/edc9a6e4.html</url>
     <content><![CDATA[GE2106 Philosophy &amp; Life: A DialogueSummary: Introduction to Philosophy, Ethics, and Ethical Traditions第一講：哲學、倫理學與倫理傳統導論
@@ -521,8 +1742,8 @@ Objection: If taxed, you can choose to work less; forced labour leaves no choice
 (廣東話：如果你被徵稅，你可以選擇工作少啲嚟少交啲稅；但強迫勞動係完全冇得揀。)
 
 
-Libertarian Reply: True, but the state shouldn’t force that choice. If a thief gives you the choice to steal your 1,000cashor1,000 cash or 1,000cashor1,000 TV, it doesn’t make the theft right.
-(自由意志主義回應：係冇錯，但政府根本唔應該迫你做呢個選擇。好似小偷入屋問你要偷走 1,000電視定1,000 電視定 1,000電視定1,000 現金咁，就算俾你揀，都唔代表偷嘢呢件事係合理。)
+Libertarian Reply: True, but the state shouldn’t force that choice. If a thief gives you the choice to steal your $1,000 cash or $1,000 TV, it doesn’t make the theft right.
+(自由意志主義回應：係冇錯，但政府根本唔應該迫你做呢個選擇。好似小偷入屋問你要偷走 $1,000 電視定 $1,000 現金咁，就算俾你揀，都唔代表偷嘢呢件事係合理。)
 
 
 
@@ -791,7 +2012,7 @@ What is essential vs. what is incidental (甚麼是核心要素，甚麼是次�
 
 3. Teleological Thinking (目的論思維)Key Concepts (核心觀念)
 Telos (目的&#x2F;終極目標): The Greek word for “purpose”, “end”, or “natural goal”. (希臘文，指「目的」、「終點」或「自然目標」。)
-Teleological View of the World (目的論世界觀): Everything in nature has an inherent purpose or final cause. To understand anything, one must understand its telostelostelos. (自然界嘅萬物都有其內在目的。要徹底理解一件事物，必須先明白佢嘅「終極原因」(Final Cause)。)
+Teleological View of the World (目的論世界觀): Everything in nature has an inherent purpose or final cause. To understand anything, one must understand its telos. (自然界嘅萬物都有其內在目的。要徹底理解一件事物，必須先明白佢嘅「終極原因」(Final Cause)。)
 “Nature does nothing in vain” (自然界絕不做無用之功) — e.g., the eye exists specifically for the sake of seeing. (例如：眼睛嘅存在就係為了「看見」。)
 
 graph LR
@@ -836,7 +2057,7 @@ Faculty of Language &#x2F; Logos (語言與理性能力): Used to engage in mora
 Moral Deliberation (道德思辨): Understanding what is just&#x2F;unjust, right&#x2F;wrong. (分辨何謂正義&#x2F;不正義、對與錯。)
 
 
-Conclusion: The polispolispolis is the unique arena where humans exercise logoslogoslogos to deliberate on morality. Therefore, living in a polispolispolis is essential to fully realizing human nature. (城邦係人類運用語言進行道德思辨嘅場所；因此，參與城邦政治係實現人類天性嘅必經之路。)
+Conclusion: The polis is the unique arena where humans exercise logos to deliberate on morality. Therefore, living in a polis is essential to fully realizing human nature. (城邦係人類運用語言進行道德思辨嘅場所；因此，參與城邦政治係實現人類天性嘅必經之路。)
 
 
 “The man who is isolated — who is unable to share in the benefits of political associations, or has no need to share because he is already self-sufficient — is not part of the polis, and must therefore be either a beast or a god.”
@@ -845,7 +2066,7 @@ Conclusion: The polispolispolis is the unique arena where humans exercise logosl
 
 5. Eudaimonia &amp; Phronesis (幸福與實踐智慧)Eudaimonia (幸福 &#x2F; 人類繁榮)
 Etymology (字源): From Greek eu (good) + daimon (spirit). Literally “good spirit”. (希臘文，字面意思係「良好嘅精神狀態」。)
-Definition: Human flourishing; the highest human good (Summum BonumSummum\ BonumSummum Bonum). (人類嘅繁榮或至善。)
+Definition: Human flourishing; the highest human good (&#x3D;&#x3D;Summum\ Bonum&#x3D;&#x3D;). (人類嘅繁榮或至善。)
 Nature: 
 It is a way of being &#x2F; living, NOT a fleeting feeling or mental state like utilitarian pleasure. (佢係一種「生活方式&#x2F;存在狀態」，而唔係邊種短暫嘅感覺或公利主義所講嘅快感。)
 Achieved by leading a life of moral and intellectual excellence. (透過過一個具備道德與智慧卓越性嘅生活來實現。)
@@ -896,14 +2117,14 @@ Objection 2: Scientific &amp; Evolutionary Challenge (科學與演化論的挑�
 Critique: Aristotle’s cosmology relies on Natural Teleology (nature has inherent goals). Modern science and Darwinian evolutionary theory show that biological traits adapt through unguided mechanisms (random genetic mutations + natural selection), without an predefined internal purpose. (亞里士多德依賴「自然目的論」。但現代生物學同達爾文演化論表明，物種演化係透過無意識嘅基因突變同自然選擇，並冇預先設定嘅內在目的。)
 
 Objection 3: Questioning Unique Human Purpose (人類獨特性與目的之質疑)
-Critique: Aristotle argues that because moral reasoning (logoslogoslogos) is unique to humans, it must be our primary function&#x2F;purpose. However, humans also uniquely exhibit destructive behaviors (e.g., systemic cruelty). Uniqueness does not automatically imply a normative moral purpose. (亞里士多德認為理性係人類獨有，所以必然係人類嘅終極目的。但人類同樣獨有某些破壞性行為（如系統性殘忍）。特有嘅特徵並不等於道德上嘅終極目的。)
+Critique: Aristotle argues that because moral reasoning (logos) is unique to humans, it must be our primary function&#x2F;purpose. However, humans also uniquely exhibit destructive behaviors (e.g., systemic cruelty). Uniqueness does not automatically imply a normative moral purpose. (亞里士多德認為理性係人類獨有，所以必然係人類嘅終極目的。但人類同樣獨有某些破壞性行為（如系統性殘忍）。特有嘅特徵並不等於道德上嘅終極目的。)
 
 
 8. Summary Checklist (課程內容總結)
  Aristotle’s Context (歷史背景): Ancient Athenian polis structure, citizenship, and social hierarchy.
  Justice as Fit (正義即匹配): Allocation based on essential nature, purpose, and relevant excellence.
  Teleological Thinking (目的論思維): Everything has an internal telostelostelos (final cause).
- Aim of Politics (政治的目的): Cultivating civic virtue and enabling the good life (EudaimoniaEudaimoniaEudaimonia).
+ Aim of Politics (政治的目的): Cultivating civic virtue and enabling the good life (Eudaimonia).
  Eudaimonia &amp; Phronesis (幸福與實踐智慧): Virtue acquired through habituation and contextual practical judgment.
  Slavery Defense &amp; Objections (奴隸制辯護與批判): The limits of “fit”, action-guidance issues, and modern evolutionary critiques.
 
@@ -1415,8 +2636,8 @@ Daoism (道家)
 
 
 Social Ideal (社會理想)
-Structured order, rites (LiLiLi), moral hierarchy
-Natural simplicity, spontaneity (ZiranZiranZiran)
+Structured order, rites (Li), moral hierarchy
+Natural simplicity, spontaneity (Ziran)
 
 
 Governance Style (治理方式)
@@ -1435,7 +2656,7 @@ Small, self-sufficient, isolated communities
 
 
 Stance on Virtue (對道德嘅看法)
-Actively promote Benevolence (RenRenRen) &amp; Righteousness (YiYiYi)
+Actively promote Benevolence (Ren) &amp; Righteousness (Yi)
 Artificial morality creates hypocrisy &amp; division
 
 
@@ -1479,7 +2700,7 @@ EN: Daoism’s retreat into nature and dismissal of conventional moral structure
 
 
 Lecture 8: Legalism (法家) &amp; Summary1. Historical Timeline &amp; Key Thinkers &#x2F; 歷史背景與主要思想家Historical Context &#x2F; 歷史背景
-Era (時代): Warring States Period (453−221 BCE453 - 221\text{ BCE}453−221 BCE) &#x2F; 春秋戰國時期。
+Era (時代): Warring States Period ( 453−221 BCE453 - 221\text{ BCE}453−221 BCE ) &#x2F; 春秋戰國時期。
 Role (角色): Builders of modern bureaucracy and unified state institutions that formed the bedrock of Chinese political systems. (建立近代官僚體系同統一制度，奠定中國傳統政治體制嘅基石。)
 
 Timeline of Early Chinese Political Thinkers &#x2F; 早期中國政治思想家年表timeline
@@ -1505,14 +2726,14 @@ Suppression of rival schools of thought (壓制其他學派思想).
 Encouragement of nuclear families over traditional clans (鼓勵小家庭制，打擊宗族勢力).
 
 
-Historical Irony (歷史悲劇): After Duke Xiao’s death, Shang Yang fled but was denied shelter at an inn because he lacked ID—a law he created himself. He was executed by being torn apart by chariots (車裂/磔刑車裂/磔刑車裂/磔刑). However, Qin retained his system to eventually unify China. (秦孝公死後商鞅逃亡，因冇帶身份證明被客棧拒宿—正正係佢自己訂立嘅法律。最後佢被車裂處死，但秦國保留咗佢嘅制度並最終統一中國。)
+Historical Irony (歷史悲劇): After Duke Xiao’s death, Shang Yang fled but was denied shelter at an inn because he lacked ID—a law he created himself. He was executed by being torn apart by chariots (車裂&#x2F;磔刑). However, Qin retained his system to eventually unify China. (秦孝公死後商鞅逃亡，因冇帶身份證明被客棧拒宿—正正係佢自己訂立嘅法律。最後佢被車裂處死，但秦國保留咗佢嘅制度並最終統一中國。)
 
 2. Han Feizi (韓非子, c. 280–233 BCE)
 Background (背景): Former student of Xunzi (荀子); author of the Han Feizi (韓非子). (荀子嘅學生，著有《韓非子》。)
 Tragic Fate (悲劇終局): Summoned by the King of Qin due to his brilliant texts. His former fellow student Li Si (李斯) felt threatened and framed him, forcing Han Feizi to drink poison in prison. (秦王欣賞佢嘅才華而召見佢，同門師兄弟李斯嫉妒並陷害佢，迫佢喺獄中服毒自殺。)
 Synthesis with Daoism (與道家嘅結合):
 Shared view with Laozi: Human wisdom is limited, and individuals are powerless against the natural order (“The Way” &#x2F; 道). (同老子看法相似：人類智慧微不足道，個人無法違抗自然規律&#x2F;「道」。)
-Legalist twist: Interpreted “The Way” (道道道) as the natural, objective laws of political management needed to regulate large, populous modern states. (法家嘅理解：將「道」視為政治運作嘅客觀自然規律，用嚟管理人口眾多嘅龐大國家。)
+Legalist twist: Interpreted “The Way” (道) as the natural, objective laws of political management needed to regulate large, populous modern states. (法家嘅理解：將「道」視為政治運作嘅客觀自然規律，用嚟管理人口眾多嘅龐大國家。)
 Chapters 20 (Jie Lao 解老) and 21 (Yu Lao 喻老) represent the earliest surviving commentaries on the Daodejing. (《韓非子》中嘅《解老》同《喻老》係現存最早註釋《道德經》嘅篇章。)
 
 
@@ -1520,7 +2741,7 @@ Chapters 20 (Jie Lao 解老) and 21 (Yu Lao 喻老) represent the earliest survi
 
 2. Core Principles of Legalism &#x2F; 法家核心思想與主張The Root Cause of Political Instability &#x2F; 政治問題嘅根源
 Modernity &amp; Complexity (時代變遷與複雜性): Society has grown too large and complex for ancient tribal or ritual governance. (社會規模膨脹，古老嘅禮治無法適應新時代。)
-Population Growth &amp; Scarcity (人口增長與資源稀缺): Larger populations lead to the scarcity of material goods (Scarcity\text{Scarcity}Scarcity), triggering competition and conflict. (人口暴增導致物資短缺，引發人與人之間嘅競爭同衝突。)
+Population Growth &amp; Scarcity (人口增長與資源稀缺): Larger populations lead to the scarcity of material goods ( Scarcity\text{Scarcity}Scarcity ), triggering competition and conflict. (人口暴增導致物資短缺，引發人與人之間嘅競爭同衝突。)
 Critique of Confucian Past (對儒家「復古」嘅批判): Ancient people were not inherently “more virtuous”—they simply lived in times with fewer people and abundant resources. (古代人唔係道德比較高尚，只係當時人少資源多。)
 
 
@@ -1549,9 +2770,9 @@ Scarcity of Virtue (聖賢稀缺): Truly virtuous and selfless people are extrem
 Unrealistic for the Masses (大眾無法掌握): Even scholars debate moral philosophy; ordinary people cannot be expected to comprehend abstract ethical concepts. Governance needs rules applicable to everyone, not an elite few. (連學者都搞唔通抽象嘅道德，一般大眾更難理解。治理國家需要一套人人適用嘅規則。)
 
 
-3. The Ideal Legalist Ruler &amp; Governance &#x2F; 法家理想君主與治理模式The Faceless Ruler (無為而治無為而治無為而治)
+3. The Ideal Legalist Ruler &amp; Governance &#x2F; 法家理想君主與治理模式The Faceless Ruler (無為而治)
 Objective (目標): Build a state with strong agriculture and military power without relying on personal whim. (建立農戰強國，擺脫個人喜好。)
-Impersonal Governance (無個人色彩嘅統治): The ruler rules through Wu Wei (無為無為無為). He does not create policy based on personal wisdom or moral preference, but aligns with the natural laws of political machinery. (君主以「無為」統治，唔靠個人智慧或喜好，而係順應政治機器嘅客觀規律。)
+Impersonal Governance (無個人色彩嘅統治): The ruler rules through Wu Wei (無為). He does not create policy based on personal wisdom or moral preference, but aligns with the natural laws of political machinery. (君主以「無為」統治，唔靠個人智慧或喜好，而係順應政治機器嘅客觀規律。)
 Empty &amp; Still (虛靜): The ruler conceals his inner desires and intentions. If ministers know what the ruler likes, they will fake performances to please him. (君主藏巧於拙、不露聲色。若大臣知道君主喜好，就會投其所好、逢迎造假。)
 
 
@@ -1616,1233 +2837,14 @@ Option C: Traditions contradict each other inherently; we must accept and live w
 
 ]]></content>
       <categories>
-        <category>CityU</category>
-        <category>GE</category>
+        <category>Education</category>
+        <category>GE course</category>
         <category>Philosophy</category>
       </categories>
       <tags>
         <tag>Education</tag>
         <tag>GE course</tag>
         <tag>Philosophy</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Vibe coding</title>
-    <url>/posts/6778c1a2.html</url>
-    <content><![CDATA[In this post it will share what i hv learn from the following courseThis course basic covered from 
-Vibe Coding Your First AI Agent with Claude Codehttps://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;
-
-課程簡介： 由擁有 8 年 AI 產品開發經驗嘅 Basia 主講，帶大家從零開始（Vibe code）親手建立一個簡單嘅 AI Agent，藉此深入理解「代理人架構」（Agentic Architecture）嘅實際運作原理。link: https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fvibe-coding-your-first-ai-agent-with-claude-code%3Ftrk%3Dshare_ent_url%26shareId%3DusuTnvH7RBOC8DNl7R9vUg%253D%253D
-
-
-核心概念：定義甚麼是真正的 AI Agent
-現時科技界現狀： 「AI Agent」係現時最熱門、但亦係定義最模糊嘅詞彙。
-聊天機器人（Chatbot）vs 真正的 AI Agent：
-Chatbot： 許多人誤稱為 Agent，但實際上只可以對話（talk），無法獨立採取行動（can’t act on its own）。
-Real Agent： 能夠自行規劃工作（plan its own work）並對過程進行推理與思考（reason about it）。
-
-
-實作範例：銷售潛在客戶開發代理人（Sales Prospecting Agent）本課程將會建構一個銷售 prospect 評分與郵件撰寫嘅 Agent，具體運作流程如下：
-
-設定目標（Goal）：
-
-
-例子：對 Anthropic 進行銷售潛在客戶評分（score Anthropic as a sales prospect），並撰寫一封推廣電郵（draft an outreach e-mail）。
-
-
-自主執行（Autonomous Execution）：
-
-
-輸入目標後，Agent 會接管後續所有工作。
-自行收集並累積足夠嘅數據來對 Lead 進行評分。
-
-
-產出與決策（Outputs &amp; Decision-making）：
-
-
-符合條件： 將分析結果儲存至 Airtable，並自動草擬推廣電郵。
-不符合條件： 當評估後發現 Lead 不符合資格（doesn’t qualify），Agent 會拒絕撰寫電郵。
-
-
-課程核心目的
-學習重點： 本課程並唔係要教你建構 Prospecting Agent 嘅「最佳方法」，而係幫你深入明白代理人架構（Agentic Architecture）實際上係點樣運作。
-
-
-甚麼是 AI Agent？（What is an agent?）
-核心摘要： 本節詳細拆解 AI Agent 嘅定義、與傳統工作流（Workflow）嘅本質區別，以及組成 Agent 嘅四大核心組件（Under the Hood）。
-
-
-概念對比：Workflow vs. Agent可以用「使用 GPS 導航」同「喺陌生城市搵嘢食」來比喻兩者嘅差別：
-
-工作流（Workflow &#x2F; 非 Agent）：如同跟隨 GPS 導航到指定地址
-
-特點： 步驟係預先設定好嘅（fixed steps），完全唔需要中途做決策（例如：左轉 →\rightarrow→ 行 200 米 →\rightarrow→ 到達）。
-
-重點： 即使其中某一步驟呼叫咗 LLM（大語言模型），只要步驟係固定嘅，佢依然只係一個 Workflow。
-
-代理人（Agent）：如同喺陌生城市搵一餐廳食晚餐
-
-特點： 目標固定（食晚餐），但執行步驟會隨情況動態調整（例：Pizza 店爆滿 →\rightarrow→ 改去 Bistro 發現未開門 →\rightarrow→ 最後去熱狗檔）。
-
-重點： 每一步嘅結果都會影響下一步嘅決策，因此無法預先寫死步驟（steps cannot be written in advance）。
-
-
-
-Agent 的四大核心組件（Under the Hood）任何一個完整的 Agent 都由以下 4 個不可或缺嘅部分組成。抽走任何一個，系統就會退化回傳統 Workflow 或普通 Chatbot：
-
-大腦（Brain - LLM）： 負責推理與思考（Reasons）。閱讀目標、制定計劃，並決定下一步採取咩行動。
-工具（Tools）： 讓 Agent 可以與現實世界互動（例如：搜尋網頁、將資料儲存到表格&#x2F;Airtable）。每個工具都有文字描述（Description），「大腦」會先閱讀描述再決定揀邊個工具。
-記憶（Memory）： Agent 喺工作過程中保留同累積嘅資訊（例如：用戶嘅偏好設定，以便下次應用）。
-自主循環（Loop）： 貫穿整個運作嘅自主循環機制（Autonomous Cycle）：
-
-思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）\text{思考（Think）} \rightarrow \text{行動（Act）} \rightarrow \text{觀察結果（Observe）} \rightarrow \text{決定下一步（Decide）}思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）
-
-
-
-不斷重複上述過程，直到達成目標為止。
-
-生活化比喻：組裝 IKEA 傢俬
-
-
-組件
-IKEA 比喻
-實際 Agent 角色
-
-
-
-工具（Tools）
-六角匙（Allen key）、螺絲批
-執行具體操作嘅工具&#x2F;API
-
-
-大腦（Brain）
-根據目前組裝步驟，決定揀邊件工具
-負責思考同決策嘅 LLM
-
-
-記憶（Memory）
-吸取教訓（例如：發現螺絲唔好一開始就扭到最緊）
-跨步驟&#x2F;跨任務保留嘅經驗同偏好
-
-
-循環（Loop）
-睇說明書 →\rightarrow→ 拼合組件 →\rightarrow→ 檢查進度 →\rightarrow→ 重覆
-Think →\rightarrow→ Act →\rightarrow→ Observe 嘅自主循環
-
-
-
-項目設定與建構規劃（Set Up the Project and Plan the Build）
-核心摘要： 本節介紹如何利用 PRD（產品需求文件） 配合 Claude Code 進行項目初期設置（Scaffolding），講解 PRD 撰寫要領、Vercel AI SDK 框架、測試驅動開發（TDD）概念，以及由底至頂（Bottom-Up）嘅開發順序。
-
-
-1. 成功 Vibe Coding 嘅關鍵：PRD（產品需求文件）
-環境與預載檔案： 喺 GitHub Codespaces 中，項目預先載入咗兩個核心檔案：claude.md 及 prd.md。
-PRD 嘅重要性： PRD 係建構項目嘅詳細規格說明。規格越具體，Agent 能自行作出的盲目假設（Assumptions）就越少，呢個係成功進行 Vibe Coding 最重要嘅一環。
-如何撰寫 PRD： 唔需要手動撰寫，可以喺 Claude 嘅 Plan Mode 中進行，讓 Claude 透過訪談（Interview）形式提問，一同 shape 出每一小節。
-預先定義檔案結構（File Structure）： 喺 PRD 中預先命名好每個資料夾同檔案路徑，確保項目結構按人類預期組織，而唔係由 LLM 隨機決定。
-
-
-2. 權限模式與安全設定（Permissions）
-Bypass Mode vs. Default Permissions：
-
-Bypass Mode： 跳過 Claude 嘅命令確認請求，速度快，但適合喺 Codespaces 等 Sandbox（沙盒）環境使用，喺個人 Laptop 上極度危險。
-
-Default Permissions（推薦）： 每個命令執行前均需確認，防止 Claude 誤刪檔案或過度消耗 API credits。
-
-環境變數與 API Keys 安全（.env.example）：
-
-切勿將真實嘅 API Keys 直接寫入專案檔案。
-
-應將 Keys 儲存喺 GitHub Settings →\rightarrow→ Codespaces secrets 中，避免金鑰外洩被他人盜用。
-
-
-
-3. 技術棧與架構解析（Architecture &amp; Framework）Vercel AI SDK（Agent 框架）
-框架比喻： 將 Vercel AI SDK 比喻為一個「預先建好嘅工作坊（Pre-built workshop）」，工作檯同電線已經鋪好。
-功能： 自動處理調用模型（Calling the model）、運行循環（Running the loop）、傳遞工具結果（Passing tool results）等重複性基礎工作，讓開發者專注喺 Agent 本身嘅獨特邏輯。
-
-架構圖比較：Agent（帶 Loop）vs. Workflow（無 Loop）┌─────────────────────────────────────────┐      ┌─────────────────────────────────────────┐│              Agent (帶 Loop)             │      │            Workflow (無 Loop)          ││                                         │      │                                         ││  [ Brain ] ──► 網頁搜尋 ──► 判斷缺漏    │ ───► │  讀取分析 ──► 格式重塑 ──► 儲存至 Airtable││     ▲                │                  │      │                                         ││     └────────────────┘                  │      │  (固定步驟，次序不變，無自主 Loop)       ││  (自主推理，直至獲取足夠數據評分)       │      │                                         │└─────────────────────────────────────────┘      └─────────────────────────────────────────┘
-
-
-第一部分（Agent）： 包含 Loop。Brain 自行決定步驟：搜尋網頁 →\rightarrow→ 閱讀返回結果 →\rightarrow→ 判斷缺少甚麼資料 →\rightarrow→ 繼續搜尋，直到數據足夠為 Lead 評分。產出為自由格式文本（Free-form text）。
-第二部分（Workflow）： 冇 Loop，屬固定工作流。讀取 Agent 嘅分析結果，重塑為指定欄位格式並存入 Airtable，步驟同順序每次均相同。
-
-
-4. 測試策略：測試驅動開發（TDD）
-TDD 的朱古力模具比喻：
-模具（Mold） ＝ 測試（Tests）
-朱古力（Chocolate） ＝ 程式碼（Code）
-模具決定形狀，朱古力必須符合模具嘅形狀。TDD 中由測試定義功能，Agent 撰寫程式碼並不斷迭代，直到通過所有測試。
-
-
-5. 模組開發順序（Bottom-Up 開發策略）為了確保每個組件喺完成嘅那一刻都可以獨立進行測試，開發順序遵循由底至頂（Bottom-Up），絕不優先開發依賴未完成組件嘅部分：
-
-工具（Tools）： 最先開發。因工具不依賴其他組件，可獨立構建與測試。
-大腦（Brain）： 單純嘅 LLM 調用，讓其具備思考與回應能力，此時尚未連接工具。
-循環（Loop）： 將 Brain 與 Tools 連接，形成 Loop。Brain 現在可以用 LLM 推理並透過 Tools 採取行動。
-記憶（Memory）： 喺 Loop 至少運行過一次後，先有內容需要記憶，故排喺後面。
-對外推廣（Outreach）： 最後開發。只有喺 Agent 搵到潛在客戶並完成評分後，先能撰寫推廣電郵。
-
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Vibe coding</tag>
-        <tag>Linkin</tag>
-        <tag>Self-learning</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>What is GIT</title>
-    <url>/posts/5d5e9f89.html</url>
-    <content><![CDATA[Git 係一個分散式版本控制系統（Distributed Version Control System），主要用嚟記錄程式碼嘅修改歷史。喺專業團隊或者企業級開發環境（例如 Big Tech、醫療科技公司、開源項目），用好 Git 唔單止可以防止 code 俾人亂改，仲可以實現多人高效協作、CI&#x2F;CD 自動化測試同埋快速 rollback（版本回溯）。
-
-1. 核心架構：程式碼嘅四個狀態要真正理解 Git，首先要清楚你寫嘅 code 喺邊個位置：
-
-Working Directory（工作區）： 你喺 VS Code 或 IDE 正在直接修改緊嘅本地檔案。
-Staging Area &#x2F; Index（暫存區）： 準備 commit 嘅「草稿區」，用嚟篩選同整理你想打包嘅修改。
-Local Repository（本地倉庫）： 儲存喺你電腦（.git 資料夾）嘅完整版本歷史記錄。
-Remote Repository（遠端倉庫）： 放在 GitHub &#x2F; GitLab &#x2F; Bitbucket 等伺服器，供整個 Team 共用嘅中央庫。
-
-+-------------------+       git add       +------------------+     git commit     +-------------------+     git push     +--------------------+| Working Directory | ------------------&gt; |   Staging Area   | -----------------&gt; | Local Repository  | ----------------&gt; | Remote Repository  ||  (修改中嘅檔案)   | &lt;------------------ |    (暫存草稿)    |                    |    (本地歷史)     | &lt;---------------- |  (GitHub/GitLab)   |+-------------------+     git checkout    +------------------+                    +-------------------+     git fetch    +--------------------+
-
-
-2. 日常最常用嘅基礎指令以下 6 個指令涵蓋咗單人開發 80% 以上嘅日常操作：
-# 初始化一個新嘅本地倉庫git init# 檢查目前檔案嘅狀態（睇吓有邊啲 file 改咗未 stage）git status# 將指定檔案加入 Staging Area（或者用 &#x27;.&#x27; 加入全部修改）git add main.py# 將 Staging Area 嘅修改提交到本地歷史，並寫落清晰嘅 Messagegit commit -m &quot;feat: add user authentication endpoint&quot;# 連結本地倉庫去遠端 GitHub 倉庫git remote add origin https://github.com/username/repo.git# 將本地 commit 推上去遠端 main branchgit push -u origin main
-
-
-3. 專業團隊協作流程（Professional Team Workflow）喺正式公司開發中，嚴禁直接 push 任何 code 去 main 或 master branch。團隊普遍會採用 Feature Branch Workflow 配合 Pull Request (PR) &#x2F; Merge Request (MR)：
-Feature Branch 完整標準流程
-同步最新 main branch：
-
-git checkout maingit pull origin main
-
-
-
-建立獨立 Feature Branch： （按任務&#x2F;Bugfix 命名）
-
-git checkout -b feature/user-auth
-
-
-
-開發與小步 Commit： 保持每次 commit 粒度小且目的明確。
-Push 上 Remote：
-
-git push -u origin feature/user-auth
-
-
-
-開 Pull Request (PR)： 喺 GitHub &#x2F; GitLab 提出 PR，請求將你的 feature/user-auth 合併入 main。
-Code Review &amp; CI&#x2F;CD： 同事會 Review 你寫嘅 code，同時自動化測試（CI pipeline）會運行。
-Merge &amp; Cleanup： 通過 Review 同測試後，Merge 入 main 並刪除該 feature branch。
-
-
-4. 業界的最佳實踐（Best Practices）A. 規範化 Commit Message（Conventional Commits）專業團隊通常遵循統一格式，方便生成 Changelog 同閱讀歷史：
-
-feat: add user login API （新功能）
-fix: resolve null pointer crash on signout （修復 Bug）
-docs: update API setup steps in README （修改文件）
-refactor: optimize SQL query performance （重構 code，無功能改變）
-test: add unit tests for signal processing module （新增或修改測試）
-
-B. 設定 .gitignore絕對唔好將編譯出嚟嘅 binary、敏感環境變數（API Key&#x2F;Passwords）、大型 dataset 或套件套件庫 push 上去。喺專案 Root 目錄建立 .gitignore 檔案：
-# 敏感設定檔與 Secrets.env*.pem# 依賴庫（Dependencies）node_modules/venv/__pycache__/# 編譯輸出與 Logdist/build/*.log.DS_Store
-
-
-5. 高級技巧與緊急救援（Advanced &amp; Emergency Tools）解決 Merge Conflicts（衝突處理）當兩位工程師修改咗同一份 file 嘅同一行 code，Merge 時就會發生 Conflict。
-
-執行 git status 找出發生衝突嘅檔案。
-打開檔案，尋找 Git 衝突標記（&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD、=======、&gt;&gt;&gt;&gt;&gt;&gt;&gt;）。
-人工決定保留邊一段 code，並刪除 Git 標記符號。
-儲存檔案後 stage 同 commit：
-
-git add main.pygit commit -m &quot;fix: resolve merge conflict in user router&quot;
-
-
-
-保持 Commit 歷史整潔：Rebase vs Merge
-git merge feature: 保留完整歷史時間軸，會產生一個專門嘅 “Merge commit”，graph 會有分叉同會合。
-git rebase main: 將你 branch 嘅 commit 「重新打底」移到 main 嘅最新 commit 之後，保持 Commit 歷史呈單一直線（Linear History）。
-
-常用「救命」指令
-暫存手頭上寫到一半嘅 code（無須 commit）：
-
-git stash        # 暫存git stash pop    # 提取返出嚟
-
-
-
-撤銷上一次 Commit（但保留改動過嘅 code）：
-
-git reset --soft HEAD~1
-
-
-
-放棄 Working Directory 某個檔案嘅修改：
-
-git restore main.py]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Linkin</tag>
-        <tag>Self-learning</tag>
-        <tag>Python</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Introduction to Computer Programming:A Beginner&#39;s Guide</title>
-    <url>/posts/6778c1a2.html</url>
-    <content><![CDATA[🧠 Overview | 概覽This post summarizes key concepts from the CS1302: Introduction to Computer Programming lecture notes from City University of Hong Kong.本文總結了香港城市大學《CS1302：電腦編程入門》課程筆記的重點內容。
-It covers computer fundamentals, programming concepts, and an introduction to Python. Designed for beginners, it explains everything from hardware basics to why Python is a great starting language.內容涵蓋電腦基本原理、編程概念，以及 Python 語言入門。這是一份為初學者設計的指南，從硬件基礎到為什麼 Python 是理想的入門語言都有詳細說明。
-💻 What is a Computer? | 什麼是電腦？
-A computer is more than an advanced calculator—it’s an electronic device that manipulates data and performs arithmetic operations.電腦不僅僅是高級計算機，它是一種能夠處理資料並執行算術操作的電子設備。
-Unlike ancient tools like the abacus, modern computers are programmable and versatile.與古老的工具如算盤不同，現代電腦具有可編程性和多功能性。
-🧩 Von Neumann Architecture | 馮·諾依曼架構Most computers follow the Von Neumann architecture, which includes:大多數電腦遵循「馮·諾依曼架構」，包括：
-
-Input&#x2F;Output Devices: Read&#x2F;write data to&#x2F;from memory on CPU command.輸入&#x2F;輸出設備：根據 CPU 指令讀取或寫入記憶體資料。
-Examples: Keyboard (input), Monitor (output), Touchscreen (both).例子：鍵盤（輸入）、顯示器（輸出）、觸控螢幕（輸入與輸出）。
-
-
-Central Processing Unit (CPU): The “brain” of the computer.中央處理器（CPU）：電腦的「大腦」。
-Arithmetic and Logic Unit (ALU): Performs binary math operations.算術邏輯單元（ALU）：執行二進位數學運算。
-Control Unit (CU): Directs program execution.控制單元（CU）：指導程式執行流程。
-
-
-Main Memory: Stores data and instructions.主記憶體：儲存資料與指令。
-
-
-🧪 A CPU simulator in the original notes visualizes the fetch-decode-execute cycle.🧪 原教材中的 CPU 模擬器展示了「提取-解碼-執行」循環。
-
-🧠 What’s in a Computer? | 電腦的組成A CPU consists of several main components:一個 CPU 包含以下主要組件：
-
-
-Arithmetic Logic Unit (ALU): Performs arithmetic and logical operations.算術邏輯單元（ALU）：執行算術和邏輯運算。
-Control Unit (CU): Directs processor operations.控制單元（CU）：指導處理器的操作。
-Registers: Small, fast storage locations for temporary data and instructions.暫存器：用於暫時儲存資料和指令的小型高速儲存區。
-
-🗂️ Memory Types | 記憶體類型
-RAM (Random Access Memory): Volatile; holds data during execution.RAM（隨機存取記憶體）：揮發性；執行期間儲存資料。
-Subtypes: SRAM (fast), DRAM (cheap).子類型：SRAM（快速）、DRAM（便宜）。
-
-
-ROM (Read-Only Memory): Non-volatile; stores boot essentials.ROM（唯讀記憶體）：非揮發性；儲存開機所需資料。
-Subtypes: PROM, EPROM, EEPROM.子類型：PROM、EPROM、EEPROM。
-
-
-
-🧑‍💻 What is Programming? | 什麼是編程？Programming is the process of writing instructions for computers to perform tasks.編程是撰寫指令讓電腦執行特定任務的過程。
-It’s like giving step-by-step directions in a language the computer understands.就像用電腦能理解的語言提供逐步指示。
-🔣 Programming Languages | 編程語言Computers use binary (0s and 1s) for data and instructions.電腦使用 二進位（0 和 1） 來表示資料與指令。
-
-Example: Intel CPU addition → 00000011 00000100例子：Intel CPU 加法 → 00000011 00000100
-Why Binary? Reliable for electronic circuits (on&#x2F;off states).為什麼使用二進位？因為電子電路的開&#x2F;關狀態非常可靠。
-
-🕰️ Historical Note | 歷史小知識
-ENIAC (1940s): First electronic computer.ENIAC（1940年代）：第一台電子電腦。
-Used switches and inefficient decimal representation (10 bits &#x3D; 1024 values).使用開關並以低效方式表示十進位數字（10 位元 &#x3D; 1024 種可能）。
-
-
-
-📏 Standards for Representation | 資料表示標準
-ASCII: 8-bit codes for English characters (A &#x3D; 01000001)ASCII：8 位元英文字元編碼（如 ‘A’ &#x3D; 01000001）
-Unicode: Supports global languages (e.g., Chinese, Japanese)Unicode：支援全球語言（如中文、日文）
-Numbers:  
-2’s complement for negatives負數使用二的補數  
-IEEE floating-point for decimals小數使用 IEEE 浮點格式
-
-
-
-🧬 Generations of Programming Languages | 編程語言世代
-
-
-Generation
-Description
-Example
-
-
-
-1st
-Machine Language (binary)
-10101010
-
-
-第一代
-機器語言（二進位）
-10101010
-
-
-2nd
-Assembly Language (mnemonics)
-ADD, SUB
-
-
-第二代
-組合語言（助記符）
-ADD, SUB
-
-
-3rd
-High-Level Languages
-Python, Java, C++
-
-
-第三代
-高階語言（人類可讀）
-Python, Java, C++
-
-
-
-🧠 Assembly is still useful for microprocessors. A simulator demo compares assembly vs. high-level code.🧠 組合語言仍適用於微處理器等高效率場景。教材中有模擬器展示組合語言與高階語言的比較。
-
-🐍 Introduction to Python | Python 語言簡介Python is chosen for its:選擇 Python 的原因：
-
-Expressiveness: Write less, do more.表達力強：少量程式碼即可完成任務。
-Popularity: Rich libraries (math, AI, graphics).廣泛使用：擁有大量函式庫（數學、AI、圖形等）。
-Free &amp; Open-Source: No restrictions.免費且開源：無使用限制。
-Portability: Runs on multiple platforms.可移植性高：跨平台執行無需修改。
-
-🧪 Sample Python Program | Python 範例程式碼import datetime  # library to obtain current yearcohort = input(&quot;In which year did you join CityU? [e.g., 2020]&quot;)year = datetime.datetime.now().year - int(cohort) + 1print(&quot;So you are a year&quot;, year, &quot;student.&quot;)
-
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Ai foundation</title>
-    <url>/posts/6778c1a2.html</url>
-    <content><![CDATA[人工智能基礎：機器學習課程簡介In this post it will share what i hv learn from the following courseThis course basic covered from 
-
-課程內容：介紹機器學習嘅基本概念，包括監督學習、非監督學習同強化學習三大技術。
-學習流程：涵蓋機器學習嘅全生命週期，包括數據獲取、數據準備、特徵工程、模型訓練、性能評估同建立機器學習流水線。
-實踐操作：透過實際案例同示範，帶領學員一步步訓練同評估機器學習模型。
-適合對象：適合初學者，尤其係對人工智能、數據分析同機器學習有興趣嘅學生同專業人士。
-
-呢個課程幫助你建立機器學習嘅基礎知識同技能，為未來喺AI同數據領域發展打好基礎。https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fartificial-intelligence-foundations-machine-learning-22345868%3Ftrk%3Dshare_ent_url%26shareId%3DlKdTHwpLQrCBxKXSgdt8xQ%253D%253D
-
-機器學習（Machine Learning）三大常用技術總覽機器學習有幾種唔同嘅學習方式，統稱為技術（Techniques）。最常見嘅三大機器學習技術包括：
-
-監督式學習（Supervised Learning）
-非監督式學習（Unsupervised Learning）
-強化學習（Reinforcement Learning）
-
-
-1. 監督式學習（Supervised Learning）
-定義：利用標註數據（Labeled Data）嚟訓練模型。標註數據包含已知嘅「輸入（Input）」同「輸出（Output）」，等機器學識點樣睇規律，從而在有新數據傳入時預測未來嘅輸出。
-主要應用類別：
-
-A. 迴歸問題（Regression Problems）
-特點：用於預測數字，即數學上嘅連續值（Continuous Value）。
-
-個案研究：預測加州房屋價格（California Home Cost Prediction）
-
-訓練數據包含嘅變數：
-
-經度（Longitude）
-
-緯度（Latitude）
-
-屋齡（Age）
-
-總房間數（Total Rooms）
-
-總睡房數（Total Bedrooms）
-
-人口數量（Population）
-
-住戶數目（Households）
-
-收入中位數（Median Income）
-
-靠近海洋程度（Ocean Proximity）
-
-目標預測值：房屋價格（Cost of the Home）
-
-原理：機器分析上述所有標註數據嚟尋找模式，從而學識預測樓價。
-
-
-B. 分類問題（Classification Problems）
-特點：預測離散回應（Discrete Responses），例如「Yes &#x2F; No」數值。非常適合處理需要打標籤（Tagged）、分類（Categorized）或者切分成特定組別&#x2F;類別（Classes）嘅數據。
-個案研究：花卉識別（Flower Identification）
-例子：多標籤分類（Multi-class Label Classification）。
-原理：訓練模型去識別同標籤圖像中出現嘅花卉品種。
-
-
-2. 非監督式學習（Unsupervised Learning）
-定義：唔會使用標註數據。機器僅憑「輸入數據」本身嚟進行組別劃分或數據解讀。
-常見技術：分群 &#x2F; 聚類（Clustering）
-應用例子：酒店業（Hospitality Industry）
-酒店業常用 Clustering 嚟做客戶細分（Customer Segmentation）。
-目的：方便制定針對性嘅營銷策略，從而提高顧客忠誠度同取得競爭優勢。
-
-
-3. 強化學習（Reinforcement Learning）
-定義：讓機器透過試錯法（Trial and Error）嚟學習。
-
-特點：同監督式、非監督式不同，它不依賴預先定義好嘅數據集，而係喺動態環境（Dynamic Environment）中運作，靠經驗嚟學習。
-
-運作機制（概念）：
-
-類似訓練狗狗：透過正向同負向嘅強化（Positive and Negative Reinforcement），狗狗會學識做啲咩行為可以拿到最多零食&#x2F;獎勵（Rewards）。
-
-典型應用領域：
-
-機器人學（Robotics）：極度依賴強化學習。
-
-棋牌 AI：喺圍棋（Go）同西洋棋（Chess）中擊敗人類頂尖棋手嘅 AI 程序，背後都係靠強化學習運作。
-
-
-
-總結
-監督式學習：用標註數據（Labeled Data）教機器預測。
-非監督式學習：無標註數據，靠數據本身做分群（Grouping）同解讀。
-強化學習：喺動態環境中透過試錯（Trial &amp; Error）同獎勵機制嚟學習。
-
-
-傳統機器學習（Traditional Machine Learning）核心優勢與價值總覽儘管大型語言模型（LLMs）同生成式 AI（Generative AI）備受矚目，傳統機器學習（Traditional Machine Learning）依然係推動實際商業價值嘅穩健引擎。佢快速、可靠、成本低，而且係成個 AI 領域嘅基石。
-
-1. 常見傳統機器學習技術
-迴歸（Regression）
-決策樹（Decision Trees）
-隨機森林（Random Forests）
-分群 &#x2F; 聚類（Clustering）
-
-
-2. 核心商業應用場景傳統機器學習專注於數據驅動嘅洞察，喺以下領域表現尤為出色：
-
-欺詐檢測（Fraud Detection）
-客戶流失預測（Customer Churn Prediction）
-庫存管理（Inventory Management）
-需求預測（Demand Forecasting）
-
-
-3. 傳統機器學習嘅關鍵優勢A. 高效與低成本（Efficiency &amp; Low Cost）
-訓練與部署更快：相較於複雜嘅深度學習系統，簡單模型訓練速度更快，維護成本亦較低。
-表現不遜色：喺好多實際應用中，簡單模型嘅表現完全唔輸畀深度學習，甚至更勝一籌。
-
-B. 高可解釋性（Interpretability &amp; Transparency）
-可解釋預測原因：可以清楚向持份者解釋模型做出特定預測嘅背後邏輯。
-建立信任度：對於極度講求透明度（Transparency）與問責制（Accountability）嘅行業，高可解釋性係建立信心嘅關鍵。
-
-C. 低門檻與高普及性（Accessibility &amp; Scalability）
-硬件需求低：唔需要龐大嘅數據集或者昂貴嘅 GPU，喺一般 Laptop 或 Cloud Notebook 即可完成訓練。
-負責任地擴展：企業毋須投入巨額基礎設施投資，即可喺內部負責且規模化地應用 AI。
-
-
-4. 作為 AI 嘅核心基石（Foundation of AI）傳統機器學習涵蓋咗所有 AI 應用嘅基本流程同原則：
-
-數據收集（Gathering Data）
-數據清理（Cleaning Data）
-模型訓練（Training Models）
-性能評估（Evaluating Performance）
-持續優化（Improving Over Time）
-
-掌握呢啲基礎步驟後，先能夠更好地進階探索深度學習（Deep Learning）同生成式 AI（Generative AI）。
-
-總結生成式 AI 雖然係頭條焦點（Headline Act），但傳統機器學習先係支撐整個 AI 發展嘅脊樑（Backbone）。佢至今依然係將數據轉化為實際行動中最實用、最實惠且最值得信賴嘅方式。
-
-機器學習生命週期（Machine Learning Lifecycle）解析正如軟件工程師會遵循 SDLC（軟件開發生命週期，Software Development Lifecycle） 同 Agile 敏捷開發嚟提升效率同品質，開發機器學習系統亦有一套標準嘅機器學習生命週期（Machine Learning Lifecycle）。
-這是一個迭代循環（Iterative Process），主要分為四大核心階段：
-
-1. 問題構建與理解（Problem Formation &amp; Understanding）
-業務價值評估：探索現有商業流程，識別機器學習可以在哪裡創造價值。並非所有問題都適合或需要用機器學習嚟解決。
-倫理考量（Ethics）：評估使用機器學習是否為一個符合倫理道德嘅解決方案。
-定義輸入與輸出：明確界定系統嘅 Input（輸入數據）與 Output（預測結果）。
-設定可接受嘅誤差率（Prediction Error Rates）：
-沒有任何模型能做到 100% 準確率。
-必須預先決定商業上可接受嘅誤差範圍、假陽性（False Positives）及假陰性（False Negatives）上限，並設定準確度（Accuracy）指標。
-
-
-2. 數據收集與準備（Data Collection &amp; Preparation）數據係機器學習嘅核心元素，未取得所需數據前，項目無法推進。
-A. 數據來源（Data Sources）
-內部資料庫查詢（Internal Data Store Query）
-客戶直接提供（Client Provided Data）
-開源 &#x2F; 公共數據集（Open Source &#x2F; Public Data Store）
-向第三方購買數據（Third-party Purchased Data）
-
-B. 數據清理與預處理（Data Annotations &amp; Wrangling）原始數據（Raw Data）通常無法直接供機器學習。數據收集與準備係整個生命週期中最耗時嘅階段，包含以下工作：
-
-數據標註（Labeling Data）
-移除不相關特徵（Removing Irrelevant Features）
-剔除異常值（Tossing Outliers）
-數據轉換（Transforming Data）
-填補缺失值（Imputing Missing Values）
-
-C. 數據集切分（Data Splitting）數據處理完成後，需切分為三個子集，確保模型可以在未接觸過的數據上進行驗證與測試：
-
-訓練集（Training Data）~ 80%：用於訓練模型學習模式。
-驗證集（Validation Data）~ 10%：用於微調參數與驗證效能。
-測試集（Testing Data）~ 10%：用於最終評估模型泛化能力。
-
-
-3. 模型訓練與測試（Model Training &amp; Testing）
-演算法選擇：選擇合適嘅機器學習演算法並導入預處理好嘅數據。
-訓練過程（Training Process）：演算法會喺數據上進行多次迭代傳遞（Multiple Passes）以生成模型。
-反覆優化（Iterative Experimentation）：
-透過不斷實驗（Experimenting）、微調（Fine-tuning）與效能評估（Evaluating）。
-直至獲得一個表現良好且符合預期準確率嘅模型。
-
-
-4. 模型部署與維護（Model Deployment &amp; Maintenance）
-上線部署（Deployment）：將訓練好且表現優異嘅模型部署至生產環境（Production）。
-持續監控（Monitoring）：設定監控機制，追蹤模型喺真實環境中嘅整體效能。
-定期重新訓練（Retraining Cadence）：建立定期重新訓練模型嘅機制，以因應新數據與環境轉變。
-
-
-總結機器學習生命週期是一個持續迭代（Iterative）嘅過程，確保開發團隊能夠喺有限時間內，打造出高表現且具實用價值的機器學習模型。
-
-構建機器學習問題（Framing Machine Learning Problems）在開發任何機器學習系統時，問題構建（Problem Framing） 係決定項目最終成功定失敗嘅關鍵第一步。雖然 AI 備受矚目，但機器學習並非萬能解藥；用得唔當，帶嚟嘅害處往往多過好處。
-
-1. 幾時需要（與唔需要）機器學習？❌ 唔需要使用機器學習嘅情況：
-如果問題可以透過簡單規則（Simple Rules）、基礎計算（Computations） 或 預先設定好嘅步驟（Predetermined Steps） 嚟解決，就唔應該用機器學習。
-
-網頁 &#x2F; 業務適合作為 ML 候選方案嘅 4 大特徵：
-需要 預測結果（Predict an outcome）。
-需要 發掘數據中嘅趨勢同模式（Uncover trends &amp; patterns）。
-規則同步驟 無法以傳統代碼寫死（Cannot be coded）。
-數據量龐大，超越人類可以手動處理嘅極限（Too large for humans）。
-
-
-2. 問題構建嘅關鍵步驟（Key Steps in Framing）正確嘅 Problem Framing 可以幫團隊提前評估可行性（Feasibility），並鎖定明確嘅目標：
-A. 定義問題、輸入與輸出（Questions, Inputs &amp; Outputs）
-明確問題：想問模型啲咩問題？
-界定輸入與輸出：需要傳入咩 Input？預期獲得咩 Output？
-驅動演算法選擇（Algorithm Selection）：
-二元分類問題（Binary Classification）：回答「Yes &#x2F; No」問題（例如使用 AWS Linear Learner）。
-數值 &#x2F; 連續值預測（Numeric &#x2F; Continuous Value）：預測具體數字（例如使用開源嘅 XGBoost）。
-
-B. 確認數據與特徵關係（Data &amp; Feature Relevance）
-確認數據存在：初步核實是否有足夠數據訓練模型。
-評估特徵預測力（Predictive Power）：分析各變數（Features）與目標（Target）嘅關聯性。
-例子：預測樓價時，「學區、睡房數量、屋齡」嘅預測力遠高於「成交係星期幾或幾點鐘」。
-喺訓練階段，可以透過新增或移除特徵，觀察其對模型的影響。
-
-C. 整合至現有系統與轉化行動（Application Integration &amp; Action）
-如果預測結果無法轉化為實際行動以幫到客戶，模型就毫無價值。
-例子：串流平台預測某套電影觀看次數將超過 1,000 萬次 ➡️ 系統決定提前快取（Cache）該影片以提升用戶體驗。
-
-D. 預先定義成功指標（Success Metrics）
-必須喺項目初期訂立清晰指標，確保團隊目標一致。
-例子：地產網站利用 ML 幫買家搵樓 ➡️ 成功指標可設定為「全站房屋成交速度提升 20%」。
-
-E. 估算長期成本與維護（Long-term Cost &amp; Maintenance）
-評估模型喺生產環境（Production）運行嘅長期營運成本與維護開支，以便預先編列適當預算。
-
-
-總結機器學習問題構建（Problem Framing）往往被輕視，但它係連結商業需求與技術實踐嘅橋樑。唯有喺初期釐清可行性、目標、指標同成本，才能確保 ML 項目創造真實嘅商業價值。
-
-識別與使用預訓練模型（Identifying Pre-built Models）喺展開機器學習項目時，你主要有兩個選擇：由零開始訓練模型（Train from scratch），或者使用預訓練模型（Pre-trained Model）嚟加快開發週期。
-
-1. 咩係預訓練模型（Pre-trained Model）？預訓練模型係指一個已經喺大型基準數據集（Large Benchmark Data Set）上完成訓練嘅模型，專門用嚟解決與你目標類似嘅問題。
-
-比喻：好比成人在畫布上嘅「按數字填色套裝（Paint by number kits）」，最繁重嘅基礎工作已經幫你做好，你只需要「填空」即可完成作品。
-
-
-2. 使用預訓練模型嘅優點與原因
-解決數據不足問題：取得足夠且高品質嘅數據通常極具挑戰性（特別係對個人或中小型企業）。
-節省時間與成本（Save Time &amp; Money）：毋須投入龐大算力同時間由零訓練。
-高可靠性：所使用嘅模型已經過市場測試與驗證（Tested &amp; Proven）。
-
-
-3. 遷移學習（Transfer Learning）喺處理影像分類（Image Classification）（例如個案研究中嘅花卉識別）等問題時，幾乎都會透過遷移學習（Transfer Learning）嚟調用預訓練模型。
-
-概念與機制：允許你將自己嘅數據「疊加」喺預訓練模型之上，繼承舊模型已學到嘅特徵同能力，再微調出新模型。
-編程比喻：好比 Java 程式語言中嘅繼承（Inheritance）——直接獲取現成功能，實現代碼重用同高效率，毋須重新發明輪子。
-
-
-4. 尋找預訓練模型嘅主要平台與渠道A. Model Zoo（最受歡迎嘅模型目錄）
-特點：收錄咗涵蓋唔同框架（Frameworks）與領域（Domains）嘅預訓練深度學習模型。
-涵蓋領域：電腦視覺（Computer Vision）、自然語言處理（NLP）、語音同音訊處理（Audio &amp; Speech）等。
-開源授權（Apache 2 License）：大部份模型採用 Apache 2 條款，開發者可以自由修改、複製、更新源代碼，並自由分發副本或修改版。
-
-B. AWS Marketplace
-特點：提供可直接部署至 Amazon SageMaker（全託管雲端機器學習平台）嘅 Ready-to-use 模型。
-價格：收費多樣化，部份免費，部份需要一次性付款。
-
-C. Hugging Face
-特點：專注於自然語言處理（NLP），模型不僅能識別文字，仲能理解語境與含義（Meaning &amp; Context）。
-常見應用：情感分析（Sentiment Analysis）、問答系統（Q&amp;A）、語言翻譯（Language Translation）、文本摘要（Text Summarization）等。
-
-
-總結雖然由零開始訓練自訂模型（Custom Model）可以更完美契合特定商業需求，但善用現成嘅預訓練模型同遷移學習，係現今最實用、高效且低成本嘅 AI 開發策略。
-
-訓練自訂模型嘅工具與技術總覽（Tools Used to Train a Model）Githublink: https://github.com/LinkedInLearning/artificial-intelligence-foundations-machine-learning-3067770Go to LiL-HomePrediction.ipynb當市面上搵唔到完全符合需求嘅預訓練模型時，你就需要由零開始訓練自訂模型（Train a Custom Model）。以下係訓練自訂模型所需嘅硬件、編程語言、開發環境、數據庫及框架工具清單：
-
-1. 硬件需求（Hardware Requirements）
-簡單模型：可直接使用一般手提電腦嘅 CPU（中央處理器） 在本地訓練。
-複雜模型（如花卉分類）：由於需要對大型數據集進行多次迭代計算，對運算能力要求極高，必須使用 GPU（圖形處理器）。
-雲端平台：因為筆電無法負荷，開發者通常會轉向使用如 AWS（Amazon Web Services） 等雲端供應商，只要撳一個掣即可獲取所需嘅 GPU 資源。
-決定硬件需求嘅三大因素：要解決的問題、選擇的學習演算法、選定的機器學習框架。
-
-
-2. 編程語言（Programming Language）
-常見選項：R、Python、Java
-首選推薦：Python（本課程使用語言）
-原因：容易學、應用範圍廣（唔單止限於機器學習領域），並擁有高質素嘅機器學習與數據分析庫。
-
-
-3. 開發環境與分析工具（Environment &amp; Analytics Libraries）
-整合開發環境（IDE）：Jupyter Notebook
-
-提供協作式開發環境，方便編寫 Python 數據分析、視覺化及訓練代碼。
-
-數據分析庫（Data Analytics Libraries）：
-
-Pandas：提供穩健嘅數據結構同 N 維矩陣，支援探索性數據分析（EDA），能輕鬆將 CSV、JSON、TSV 等數據文件讀入 Data Frame 進行處理。
-
-NumPy：專門用於數值計算（Numerical Computing），支援機器學習常用嘅多維陣列（Multi-dimensional Arrays）同矩陣（Matrices）。
-
-數據視覺化庫（Data Visualization Libraries）：
-
-Matplotlib &amp; Seaborn：廣泛使用嘅 Python 2D 繪圖庫，只需幾行代碼即可生成生產級質素（Production-quality）嘅圖表，幫助理解數據分佈。
-
-
-
-4. 機器學習框架（Machine Learning Frameworks）框架提供咗包含學習演算法同預定義函數嘅易用庫，幫助簡化模型訓練過程：
-
-常見框架：scikit-learn、TensorFlow、MXNet、PyTorch、Keras 等。
-本課程選擇：scikit-learn（因其簡單易用、文件詳盡並附帶實用嘅排錯步驟）。
-
-獲取數據與加州樓價數據集（Obtaining Data &amp; California Housing Dataset）數據係任何機器學習項目嘅核心要素。獲得數據嘅來源主要有四大渠道：內部資料庫查詢、客戶直接提供、開源 &#x2F; 公共數據集 以及 向第三方購買。
-本節以「預測加州房屋價格」為個案研究，深入拆解數據集特徵、機器學習算法機制，以及如何用 Python 載入數據。
-
-1. 核心機器學習概念回顧
-監督式學習（Supervised Learning）：使用標註數據（Labeled Data）進行訓練。標註數據已包含機器需要學習並預測嘅「目標值（Target Value）」。
-線性迴歸（Linear Regression）：基於監督式學習嘅演算法，主要用於分析獨立變數（Independent Variables &#x2F; Features）與連續性目標數值（Target）之間嘅關係，常用於預測與預報（Forecasting）。
-
-
-2. 加州樓價數據集特徵拆解（Features Analysis）喺呢個數據集中，欄位數據係以「街區（Block）」為單位進行統計。以下係所有特徵欄位（Feature Variables）嘅詳細定義：
-
-
-
-欄位名稱（Column）
-特徵描述（Feature Description）
-
-
-
-Longitude
-經度：房屋位置偏西程度，數值愈高代表愈偏西。
-
-
-Latitude
-緯度：房屋位置偏北程度，數值愈高代表愈偏北。
-
-
-Housing Median Age
-街區內房屋嘅年齡中位數，數值愈低代表建築愈新。
-
-
-Total Rooms
-街區內所有房屋嘅房間總數。
-
-
-Total Bedrooms
-街區內所有房屋嘅睡房總數。
-
-
-Population
-街區內嘅居住總人口數。
-
-
-Households
-街區內嘅總戶數（居住喺同一住宅單位內嘅人群）。
-
-
-Median Income
-街區內住戶嘅收入中位數（單位為：萬美元）。
-
-
-Ocean Proximity
-房屋距離海洋嘅地理位置鄰近程度。
-
-
-Median House Value
-目標變數（Target Variable）：房屋價值中位數。此欄位係整個數據集最重要嘅部分，即機器要學會預測嘅目標。
-
-
-
-3. Python 數據載入代碼流程喺數據探索前，第一步係將 CSV 檔案載入至 Python 環境：
-
-讀取數據：使用 Pandas 嘅 read_csv() 函數讀取原始 CSV 文件。
-存入 Dataframe：將數據載入並儲存在名為 housing_df 嘅 Pandas DataFrame 數據結構中。
-準備數據探索：數據載入後，下一步將利用 Matplotlib 與 Seaborn 繪製 2D 圖表以進行探索性數據分析（EDA）。
-
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Linkin</tag>
-        <tag>Self-learning</tag>
-        <tag>Python</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>常用Python程式碼片段集合</title>
-    <url>/posts/a4367020.html</url>
-    <content><![CDATA[Switch to English Version 🇬🇧
-常用Python程式碼片段集合本文提供了一份精心挑選的常用Python程式碼片段列表，涵蓋基本操作、資料結構、檔案處理等內容。每個片段都附有簡要說明及執行結果，可直接使用或根據您的專案需求進行調整。無論您是初學者還是經驗豐富的開發者，這些範例都將是一個方便的參考。
-1. 你好，世界！經典的“你好，世界！”程式，幫助您開始使用Python。
-print(&quot;你好，世界！&quot;)
-說明：print() 函數將文字輸出到控制台。這通常是測試Python環境設置的第一個程式。
-執行結果：
-你好，世界！
-
-2. 列表操作列表是Python中最通用的資料結構之一。以下是如何創建、添加和遍歷列表的範例。
-# 創建列表fruits = [&quot;蘋果&quot;, &quot;香蕉&quot;, &quot;橙子&quot;]# 添加項fruits.append(&quot;葡萄&quot;)# 遍歷列表for fruit in fruits:    print(f&quot;水果：&#123;fruit&#125;&quot;)
-說明：列表是有序、可變的集合。append() 方法將項添加到列表末尾，for 迴圈用於遍歷每個元素。
-執行結果：
-水果：蘋果水果：香蕉水果：橙子水果：葡萄
-
-
-3. 字典操作字典用於儲存鍵值對。此片段展示如何創建、訪問和更新字典。
-# 創建字典person = &#123;&quot;姓名&quot;: &quot;Alice&quot;, &quot;年齡&quot;: 25, &quot;城市&quot;: &quot;紐約&quot;&#125;# 訪問值print(person[&quot;姓名&quot;])  #輸出：Alice# 更新值person[&quot;年齡&quot;] = 26# 添加新的鍵值對person[&quot;職業&quot;] = &quot;工程師&quot;# 遍歷鍵和值for key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
-
-說明：字典是可變的，支持基於鍵的快速訪問。使用 items() 方法遍歷鍵值對。
-
-4. 檔案讀寫在Python中，讀寫檔案是常見任務。
-# 寫入檔案with open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;你好，這是一個測試檔案！\n&quot;)    file.write(&quot;第二行。&quot;)# 读取文件with open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
-
-說明：with 語句確保檔案使用後正確關閉。&quot;w&quot; 模式用於寫入，&quot;r&quot; 模式用於讀取。
-執行結果：&#96;&#96;&#96;text你好，這是一個測試檔案！第二行。
----## 5. 列表推導式列表推導式提供了一種簡潔的方式，基於現有可迭代物件創建列表。```python# 創建1到5的平方列表squares = [x**2 for x in range(1, 6)]print(squares)  # 輸出：[1, 4, 9, 16, 25]# 篩選偶數evens = [x for x in range(10) if x % 2 == 0]print(evens)  # 輸出：[0, 2, 4, 6, 8]
-
-說明：列表推導式將迴圈和條件語句合併成一行，提高可讀性和效率。
-執行結果：&#96;&#96;&#96;text[1, 4, 9, 16, 25][0, 2, 4, 6, 8]
----## 6. 函數定義函數幫助將程式碼組織成可重用的塊。```pythondef calculate_area(length, width):    &quot;&quot;&quot;計算矩形面積。&quot;&quot;&quot;    return length * width# 調用函數area = calculate_area(5, 3)print(f&quot;面積&#123;area&#125;&quot;)  # 輸出：面積：15
-
-說明：def 關鍵字定義函數。文件字串（&quot;&quot;&quot;...&quot;&quot;&quot;）描述函數用途，return 輸出結果。
-執行結果：&#96;&#96;&#96;text
-面積：15---## 7. 異常處理使用 try-except 塊優雅地處理錯誤。```pythontry:    num = int(input(&quot;請輸入一個數字：&quot;))    result = 10 / num    print(f&quot;結果：&#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;錯誤：不能除以零！&quot;)except ValueError:    print(&quot;錯誤：請輸入有效數字！&quot;)
-
-說明：try 塊運行可能引發錯誤的程式碼。except 塊處理特定異常，防止程式崩潰。
-執行結果（假設輸入為 2）：執行結果：&#96;&#96;&#96;text請輸入一個數字：2結果：5.0
----## 8. 集合操作集合用於儲存唯一項並執行集合操作。```python# 創建集合numbers = &#123;1, 2, 2, 3, 4&#125;  # 自動移除重複項print(numbers)  #輸出：&#123;1, 2, 3, 4&#125;# 集合操作other_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;並集：&#123;union&#125;&quot;)  #輸出：並集：&#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;交集：&#123;intersection&#125;&quot;)  #輸出：交集：&#123;3, 4&#125;
-
-說明：集合自動移除重複項。運算符如 |（並集）和 &amp;（交集）執行集合操作。
-執行結果：
-&#123;1, 2, 3, 4&#125;並集：&#123;1, 2, 3, 4, 5, 6&#125;交集：&#123;3, 4&#125;
-
-
-9. 字串操作Python 提供強大的字串處理工具。
-text = &quot;  你好，Python！  &quot;# 去除空格cleaned = text.strip()print(cleaned)  #輸出：你好，Python！# 分割成單詞words = cleaned.split()print(words)  #輸出：[&#x27;你好，&#x27;, &#x27;Python！&#x27;]# 連接單詞joined = &quot;-&quot;.join(words)print(joined)  #輸出：你好，-Python！
-
-說明：strip()、split() 和 join() 方法使字串處理變得簡單。
-
-10. Lambda 函數Lambda 函數是匿名的單表達式函數，適合快速操作。
-# 定義 lambda 函數square = lambda x: x**2print(square(5))  #輸出：25# 配合 sorted() 使用points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  #輸出：[(3, 1), (1, 2), (2, 3)]
-
-說明：Lambda 函數是常規函數的簡潔替代，常用于 sorted() 或 map() 等函數。
-
-11. 日期處理datetime 模組幫助處理日期和時間。
-from datetime import datetime, timedelta# 當前日期和時間now = datetime.now()print(f&quot;當前時間：&#123;now&#125;&quot;)# 添加3天future = now + timedelta(days=3)print(f&quot;三天後：&#123;future&#125;&quot;)
-
-說明：datetime 模組提供日期和時間操作的類。timedelta 用於日期算術運算。
-執行結果（假設當前時間為 2025-08-30 17:31:05）：
-當前時間：2025-08-30 17:31:05.123456三天後：2025-09-02 17:31:05.123456
-
-
-12. 列表切片切片允許您提取列表（或其他序列）的部分內容。
-numbers = [0, 1, 2, 3, 4, 5]# 獲取前三個元素first_three = numbers[:3]print(first_three)  #輸出：[0, 1, 2]# 獲取每隔一個元素every_second = numbers[::2]print(every_second)  #輸出：[0, 2, 4]
-
-說明：[start:end:step] 語法提取列表的一部分。省略 start 或 end 使用列表的邊界。
-執行結果：
-[0, 1, 2][0, 2, 4]
-
-
-結論這些Python程式碼片段涵蓋了常見任務，展示了Python的簡單性和強大功能。它們可以作為您專案的起點或編碼時的快速參考。Python的可讀性和靈活性使其成為初學者和高級開發者的理想選擇。快樂編碼！
-
-發布於 
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-        <tag>AI generate</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Python Basic</title>
-    <url>/posts/98acdb98.html</url>
-    <content><![CDATA[
-  切换到中文版本 🇨🇳
-
-
-A Collection of Common Python Code SnippetsThis blog post provides a curated list of commonly used Python code snippets, covering basic operations, data structures, file handling, and more. Each snippet includes a brief explanation and is ready to use or adapt for your projects. Whether you’re a beginner or an experienced developer, these examples will serve as a handy reference.
-1. Hello WorldThe classic “Hello, World!” program to get started with Python.
-print(&quot;Hello, World!&quot;)
-
-Explanation: The print() function outputs text to the console. This is often the first program written to test Python’s setup.
-
-2. Working with ListsLists are one of Python’s most versatile data structures. Here’s how to create, append, and iterate over a list.
-# Create a listfruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]# Append an itemfruits.append(&quot;grape&quot;)# Iterate over the listfor fruit in fruits:    print(f&quot;Fruit: &#123;fruit&#125;&quot;)
-
-Explanation: Lists are ordered, mutable collections. The append() method adds an item to the end, and a for loop iterates over each element.
-
-3. Dictionary OperationsDictionaries store key-value pairs. This snippet shows how to create, access, and update a dictionary.
-# Create a dictionaryperson = &#123;&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;city&quot;: &quot;New York&quot;&#125;# Access a valueprint(person[&quot;name&quot;])  # Output: Alice# Update a valueperson[&quot;age&quot;] = 26# Add a new key-value pairperson[&quot;job&quot;] = &quot;Engineer&quot;# Iterate over keys and valuesfor key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
-
-Explanation: Dictionaries are mutable and allow fast key-based access. Use items() to iterate over key-value pairs.
-
-4. File Reading and WritingReading from and writing to files is a common task in Python.
-# Write to a filewith open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;Hello, this is a test file!\n&quot;)    file.write(&quot;Second line.&quot;)# Read from a filewith open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
-
-Explanation: The with statement ensures the file is properly closed after use. Mode &quot;w&quot; is for writing, and &quot;r&quot; is for reading.
-
-5. List ComprehensionList comprehensions provide a concise way to create lists based on existing iterables.
-# Create a list of squares for numbers 1 to 5squares = [x**2 for x in range(1, 6)]print(squares)  # Output: [1, 4, 9, 16, 25]# Filter even numbersevens = [x for x in range(10) if x % 2 == 0]print(evens)  # Output: [0, 2, 4, 6, 8]
-
-Explanation: List comprehensions combine loops and conditionals into a single line, improving readability and efficiency.
-
-6. Function DefinitionFunctions help organize code into reusable blocks.
-def calculate_area(length, width):    &quot;&quot;&quot;Calculate the area of a rectangle.&quot;&quot;&quot;    return length * width# Call the functionarea = calculate_area(5, 3)print(f&quot;Area: &#123;area&#125;&quot;)  # Output: Area: 15
-
-Explanation: The def keyword defines a function. The docstring (&quot;&quot;&quot;...&quot;&quot;&quot;) describes its purpose, and return outputs the result.
-
-7. Exception HandlingHandle errors gracefully with try-except blocks.
-try:    num = int(input(&quot;Enter a number: &quot;))    result = 10 / num    print(f&quot;Result: &#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;Error: Cannot divide by zero!&quot;)except ValueError:    print(&quot;Error: Please enter a valid number!&quot;)
-
-Explanation: The try block runs code that might raise an error. except blocks handle specific exceptions, preventing the program from crashing.
-
-8. Working with SetsSets are useful for storing unique items and performing set operations.
-# Create a setnumbers = &#123;1, 2, 2, 3, 4&#125;  # Duplicates are removedprint(numbers)  # Output: &#123;1, 2, 3, 4&#125;# Set operationsother_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;Union: &#123;union&#125;&quot;)  # Output: Union: &#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;Intersection: &#123;intersection&#125;&quot;)  # Output: Intersection: &#123;3, 4&#125;
-
-Explanation: Sets automatically remove duplicates. Operators like | (union) and &amp; (intersection) perform set operations.
-
-9. String ManipulationPython offers powerful string manipulation tools.
-text = &quot;  Hello, Python!  &quot;# Strip whitespacecleaned = text.strip()print(cleaned)  # Output: Hello, Python!# Split into wordswords = cleaned.split()print(words)  # Output: [&#x27;Hello,&#x27;, &#x27;Python!&#x27;]# Join wordsjoined = &quot;-&quot;.join(words)print(joined)  # Output: Hello,-Python!
-
-Explanation: Methods like strip(), split(), and join() make string processing straightforward.
-
-10. Lambda FunctionsLambda functions are anonymous, single-expression functions for quick operations.
-# Define a lambda functionsquare = lambda x: x**2print(square(5))  # Output: 25# Use with sorted()points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  # Output: [(3, 1), (1, 2), (2, 3)]
-
-Explanation: Lambda functions are concise alternatives to regular functions, often used with functions like sorted() or map().
-
-11. Working with DatesThe datetime module helps handle dates and times.
-from datetime import datetime, timedelta# Current date and timenow = datetime.now()print(f&quot;Current time: &#123;now&#125;&quot;)# Add 3 daysfuture = now + timedelta(days=3)print(f&quot;Three days later: &#123;future&#125;&quot;)
-
-Explanation: The datetime module provides classes for date and time manipulation. timedelta is used for arithmetic with dates.
-
-12. List SlicingSlicing allows you to extract parts of a list (or other sequences).
-numbers = [0, 1, 2, 3, 4, 5]# Get first three elementsfirst_three = numbers[:3]print(first_three)  # Output: [0, 1, 2]# Get every second elementevery_second = numbers[::2]print(every_second)  # Output: [0, 2, 4]
-
-Explanation: The syntax [start:end:step] extracts a portion of a list. Omitting start or end uses the list’s boundaries.
-
-ConclusionThese Python snippets cover common tasks and demonstrate Python’s simplicity and power. Use them as a starting point for your projects or as a quick reference when coding. Python’s readability and flexibility make it ideal for both beginners and advanced developers. Happy coding!
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-        <tag>AI generate</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Test 01</title>
-    <url>/posts/fe3551ce.html</url>
-    <content><![CDATA[Welcome to my blog!This is my first post using Hexo and the Butterfly theme.
-Why I started this blog
-To share my journey of self-improvement
-To document what I learn about technology
-To connect with like-minded people
-
-def hello():    print(&quot;Hello, Hexo + Butterfly !&quot;)
-
-Output:
-Hello, Hexo + Butterfly + Python!
-Stay tuned for more updates!
-test 123
-]]></content>
-      <categories>
-        <category>Test</category>
-      </categories>
-      <tags>
-        <tag>introduction</tag>
-        <tag>first</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Test 02</title>
-    <url>/posts/fe3551ce.html</url>
-    <content><![CDATA[change?
-表格带有对齐格式的表格
-
-
-标题1
-标题2
-标题2
-
-
-
-文本好短
-文本不短也不长
-文本好长文本好长文本好长
-
-
-文本好长文本好长文本好长
-文本好短
-文本不短也不长
-
-
-居左对齐，居中对齐，居右对齐，Markdown 代码:
-
-
-
-
-| 标题1 | 标题2 | 标题2 || :------ | :------: | ------: || 文本好短 | 文本不短也不长 | 文本好长文本好长文本好长 || 文本好长文本好长文本好长 | 文本好短 | 文本不短也不长 |
-
-html写法
-  
-    标题1
-    标题2
-    标题3
-  
-  
-    文本好短
-    文本不短也不长
-    文本好长文本好长文本好长
-  
-  
-    文本好长文本好长文本好长
-    文本好短
-    文本不短也不长
-  
-
-&lt;table&gt;  &lt;tr&gt;    &lt;th&gt;标题1&lt;/th&gt;    &lt;th&gt;标题2&lt;/th&gt;    &lt;th&gt;标题3&lt;/th&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
-
-这种方式，表格上方会留出大量空白
-解决表格上方留出空白的办法1.压缩表格
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;标题1&lt;/th&gt;&lt;th&gt;标题2&lt;/th&gt;&lt;th&gt;标题3&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-2.表格首部和尾部用如下字符串包裹&#123;% raw %&#125; table &#123;% endraw %&#125;
-
-mermaid 文檔https://mermaid.nodejs.cn/syntax/flowchart.html
-
-    flowchart LR
-    c1--&gt;a2
-    subgraph one
-    a1--&gt;a2
-    end
-    subgraph two
-    b1--&gt;b2
-    end
-    subgraph three
-    c1--&gt;c2
-    end
-    one --&gt; two
-    three --&gt; two
-    two --&gt; c2
-  
-
-
-
-    pie
-title Key elements in Product X
-&quot;Calcium&quot; : 42.96
-&quot;Potassium&quot; : 50.05
-&quot;Magnesium&quot; : 10.01
-&quot;Iron&quot; : 5
-  
-&#123;% mermaid %&#125;pietitle Key elements in Product X&quot;Calcium&quot; : 42.96&quot;Potassium&quot; : 50.05&quot;Magnesium&quot; : 10.01&quot;Iron&quot; : 5&#123;% endmermaid %&#125;
-]]></content>
-      <categories>
-        <category>Test</category>
-      </categories>
-      <tags>
-        <tag>introduction</tag>
-        <tag>first</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>BME4101 Biomedical Instrumentation </title>
-    <url>/posts/259d8d41.html</url>
-    <content><![CDATA[🎯 課程目標與學習成果 (Aims &amp; Outcomes)理解生物醫學儀器嘅原理、應用同設計。
-
-掌握生理訊號特性： 了解 ECG, EEG 等訊號有幾細、幾多雜訊。
-儀器運作原理： 識得點樣設計設備去攞到生理資訊。
-系統評估： 識分精度 (Precision) 同準確度 (Accuracy)。
-
-
-🧰 背景技能與工具 (Skills &amp; Tools)
-軟件： MATLAB 同 Tinkercad。
-MATLAB 用途： 分析時域&#x2F;頻域訊號、畫 Bode plots (波德圖)、用 Simulink 模擬電路。
-
-
-⚙️ 生物醫學儀器基礎 (Fundamentals)定義： 用侵入性 (Invasive) 或非侵入性 (Noninvasive) 嘅方法，去量度人體、器官、細胞甚至分子嘅系統。關鍵要求： 可靠性 (Reliability) 同 安全性 (Safety)。
-
-
-歷史創新亮點
-1950s 前： X-Ray, ECG, 人工腎臟, 心臟起搏器。
-1970s： CT, 人工髖&#x2F;膝關節, 人工耳蝸。
-1980s： MRI, 激光手術, 血氧儀, 機械人輔助手術。
-
-
-🏗️ 基本儀器系統 (Basic System)系統組件表
-
-
-組件
-功能描述
-
-
-
-Measurand (待測量)
-想度嘅物理量 (e.g. 血壓、位移)
-
-
-Sensor (傳感器)
-將待測量轉做電訊號
-
-
-Signal Conditioning
-放大同濾波 (Amplification &amp; Filtering)
-
-
-Actuator &amp; Feedback
-提供控制同重新校準
-
-
-
-🔍 訊號調理與挑戰 (Conditioning &amp; Challenges)例子
-紅外線溫度計： 用 Thermopile 將熱能轉電壓，電壓好細，要放大。
-PPG (光電容積圖)： 度心跳，雜訊極大，一定要濾波。
-
-運作模式 (Modes)
-直接模式 (Direct)： 直接度（通常係侵入性，風險高）。
-間接模式 (Indirect)： 度相關嘅量（例如由呼吸度心輸出量）。
-
-
-📊 儀器特性與評估 (Characteristics)靜態特性 (Static)
-Accuracy (準確度)： 測量值同真值嘅接近程度。
-Precision (精密度)： 重複測量嘅一致性。
-Linearity (線性度)： Input 同 Output 係咪成直線比例。
-
-
-🛠️ 電阻式位移傳感器與電橋 (Wheatstone Bridge)Strain Gauge (應變計)利用電阻改變嚟度位移：R=ρLAR = \frac{\rho L}{A}R=AρL​。
-Wheatstone Bridge 配置對比
-
-
-配置
-靈敏度 (Sensitivity)
-溫度補償
-
-
-
-1 active gauge
-14GVin\frac{1}{4} G V_{in}41​GVin​
-無
-
-
-2 active gauges
-12GVin\frac{1}{2} G V_{in}21​GVin​
-有
-
-
-4 active gauges
-GVinG V_{in}GVin​
-有 (最強)
-
-
-
-⚡ 運算放大器 (Op-Amps)理想 (Ideal) vs 實際 (Practical)
-Open-loop Gain (A)： 理想係 ∞\infty∞，實際約 10510^5105。
-Input Impedance (ZinZ_{in}Zin​)： 理想係 ∞\infty∞，實際 &gt;1MΩ&gt; 1 M\Omega&gt;1MΩ。
-CMRR (共模抑制比)： 反映剔除雜訊（如電網 50Hz）嘅能力。  CMRR (dB)=20log⁡10(AdAcm)\text{CMRR (dB)} = 20 \log_{10} \left( \frac{A_d}{A_{cm}} \right)CMRR (dB)=20log10​(Acm​Ad​​)
-
-
-🔄 訊號濾波 (Filtering)目的： 最大化 SNR (信噪比)。
-
-
-
-Low-pass (LP)： 攞低頻，剔除高頻 Noise。
-Notch Filter： 專門剔除 50&#x2F;60 Hz 嘅電源線干擾。
-
-
-⚡ 生物電位記錄 (ECG&#x2F;EEG&#x2F;EMG)ECG 心電圖訊號
-P wave： 心房去極化。
-QRS complex： 心室去極化（訊號最強）。
-T wave： 心室復極化。
-
-
-🛡️ 生物電位放大器系統 (Amplifier Systems)關鍵要求： 高增益、低雜訊、高輸入阻抗、高 CMRR。
-
-
-
-Instrumentation Amplifier (儀表放大器)： 高 ZinZ_{in}Zin​，Gain 淨係靠一粒 RgainR_{gain}Rgain​ 嚟教。
-Driven Right Leg (DRL) 電路： 主動接地技術，將 Common-mode 雜訊反相打返入右腳，大大提升 SNR。
-
-
-⏱️ 採樣與數碼轉換 (Sampling &amp; ADC)
-Nyquist Theorem： 採樣頻率 fsf_sfs​ 必須 &gt;2×fm&gt; 2 \times f_m&gt;2×fm​，否則會出現 Aliasing (摺疊雜訊)。
-Quantization (量化)： 將連續電壓轉做數碼位元。
-
-
-💉 血壓量度 (Blood Pressure)
-Systolic (SP)： 收縮壓（高壓）。
-Diastolic (DP)： 舒張壓（低壓）。
-MAP (平均動脈壓)： MAP≈DP+13(SP−DP)MAP \approx DP + \frac{1}{3}(SP - DP)MAP≈DP+31​(SP−DP)。
-
-
-💉 血流量度技術 (Blood Flow)超聲波流量計 (Ultrasonic)
-Transit-Time： 度聲波來回時間差。
-Doppler Flowmeter： 利用多普勒效應度血流速度。Δf/f0=2ucos⁡θc\Delta f / f_0 = \frac{2 u \cos \theta}{c}Δf/f0​=c2ucosθ​
-
-
-💡 核心重點總結表
-
-
-主題
-廣東話重點
-
-
-
-Instrumentation
-讀熟個流程：感覺 -&gt; 放大 -&gt; 濾波 -&gt; 顯示。
-
-
-Op-Amps
-考試必計 Inverting 同 Non-inverting Gain。
-
-
-CMRR
-數值愈高，代表部機剔除 50Hz 雜訊愈勁。
-
-
-DRL Circuit
-用嚟減低 Common-mode Noise 嘅神技。
-
-
-Nyquist
-唔好採樣得太慢，唔係會 Aliasing。
-
-
-
-Gemini’s Note: 幫你執返好咗 Front-matter。YAML 最怕喺鍵值對（key: value）入面見到奇怪嘅括號或者冇空格。依家應該可以正常 hexo g 喇！
-]]></content>
-      <categories>
-        <category>Education</category>
-        <category>Biomedical Engineering</category>
-        <category>Biomedical Instrumentation</category>
-      </categories>
-      <tags>
-        <tag>CityU</tag>
-        <tag>Biomedical Engineering</tag>
-        <tag>Study Notes</tag>
-        <tag>BME</tag>
       </tags>
   </entry>
   <entry>
@@ -2974,7 +2976,7 @@ Deep Learning (最強 AI)
 ]]></content>
       <categories>
         <category>Education</category>
-        <category>Biomedical_Engineering</category>
+        <category>Biomedical Engineering</category>
         <category>Bioinformatics</category>
       </categories>
       <tags>
@@ -2982,75 +2984,6 @@ Deep Learning (最強 AI)
         <tag>Algorithms</tag>
         <tag>CS4465</tag>
         <tag>Study_Notes</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>CS4426 - DNA Motif Analysis &amp; Prediction Pipeline</title>
-    <url>/posts/399f1187.html</url>
-    <content><![CDATA[DNA Motif Analysis &amp; Prediction PipelineDeveloped with Gemini AI for Bioinformatics Research
-This project provides a multi-stage pipeline for processing genomic data, training a classification model to distinguish between positive promoters and negative sequences (viral&#x2F;junk), and predicting motifs in unknown DNA sequences.
-🛠️ Environment SetupBefore running the scripts, ensure you are using VS Code and have a Python virtual environment activated.
-1. Create and Activate Virtual Environment# Create the environmentpython -m venv venv# Activate it (Windows).\venv\Scripts\activate# Activate it (Mac/Linux)source venv/bin/activate
-
-2. Install DependenciesRun the following command to install the necessary bioinformatics and machine learning libraries:
-pip install biopython pandas numpy matplotlib scikit-learn requests
-
-
-📂 Project Structure &amp; WorkflowThe pipeline must be executed in numerical order. Ensure your directory contains the following folders: positive_library, negative_library, negative, DNA_file_holder, and analysis_results.
-Phase 1: Data Preparation00_neg_junk_prep.py
-
-Purpose: Generates a “noise” or junk DNA library.
-Path Requirement: Uses positive_library\hg38_e4bBD_01.fasta as a reference to generate matching negative control data.
-Output: negative_library\true_junk.fasta
-
-00_neg_viral_prep.py
-
-Purpose: Processes raw viral sequences.
-Path Requirement: Place your 3 HERVK FASTA files into the negative/ folder.
-Output: negative_library\viral_HERVK_01.fasta
-
-Phase 2: Model Training01_ai_train.py
-
-Purpose: Trains the AI model using the libraries prepared in Phase 1.
-Input Files: * positive_library/hg38_e4bBD_01.fasta
-negative_library/viral_HERVK_01.fasta
-negative_library/true_junk.fasta
-
-
-
-Phase 3: Data Acquisition (Optional)02_fetch_data.py
-
-Purpose: Fetches non-coding regions of human genes directly from NCBI.
-Configuration: You must edit the script to include your email for NCBI Entrez:  Entrez.email = &quot;your-email@gmail.com&quot;
-Usage: Can be triggered via the terminal to download specific genomic regions.
-
-Phase 4: Prediction &amp; Analysis03_predict_dna.py
-
-Purpose: Predicts potential motifs in a target FASTA file.
-Input: You will be prompted for a path (e.g., DNA_file_holder\upstream_ACE2.fasta).
-Output: Generates analysis_results\top_spam_candidates.fasta.
-
-04_structural_check.py
-
-Purpose: Performs structural validation on the candidates found by the prediction script.
-Note: This reads analysis_results\top_spam_candidates.fasta. If you run a new prediction in step 03, this file is overwritten and refreshed for analysis.
-
-
-🚀 How to Run
-Prepare your raw FASTA files in the positive_library and negative folders.
-Run the 00 scripts to build your training set.
-Run 01_ai_train.py to generate your model.
-Use 03_predict_dna.py followed by 04_structural_check.py to analyze new sequences.
-
-]]></content>
-      <categories>
-        <category>Education</category>
-        <category>Biomedical Engineering</category>
-        <category>Bioinformatics</category>
-      </categories>
-      <tags>
-        <tag>Biomedical Engineering</tag>
-        <tag>Bioinfometics</tag>
       </tags>
   </entry>
   <entry>
@@ -3581,8 +3514,7 @@ FCS (螢光相關光譜法): 觀測單個分子進入觀測區時產生的螢光
 廣東話解釋 (Cantonese Summary)
 「睇住一粒分子行街」：呢課講緊點樣觀測「單一分子」。主要用到 FCS 技術。原理好簡單：一隻藥如果黐住咗個大目標 (Protein)，佢就會變重咗，喺水入面「行路」(Diffusion) 就會變慢。我哋觀察佢行得幾快，就知佢結合得好唔好。
 
-1. 布朗運動與擴散 (Motion in Solution)引用課件： 2026SemB_8_SM+techniques_lecture_slides.pdf
-在液體中，分子永遠不會靜止：
+1. 布朗運動與擴散 (Motion in Solution)在液體中，分子永遠不會靜止：
 
 布朗運動 (Brownian Motion)：由於不斷受到溶劑分子（如水）的隨機撞擊，粒子產生連續且隨機的抖動。
 隨機行走模型 (Random Walk Model)：用來描述單個粒子運動路徑的數學模型。
@@ -3684,8 +3616,9 @@ Q5: FCS and BindingQuestion: How does Fluorescence Correlation Spectroscopy (FCS
 
 ]]></content>
       <categories>
-        <category>Study Notes</category>
-        <category>University</category>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Technology for Drug Discovery</category>
       </categories>
       <tags>
         <tag>Biomedical Engineering</tag>
@@ -3734,7 +3667,7 @@ Membrane Potential: | 膜電位
 Resting potential established by ion gradients. | 靜息電位由離子梯度建立。
 
 Nernst potential for ions calculated by: | 離子的能斯特電位計算如下：
-E=fracRTzFlnfrac[X]out[X]in E = \\frac{RT}{zF} \\ln \\frac{[X]_{out}}{[X]_{in}} E=fracRTzFlnfrac[X]out​[X]in​
+E=RTzFln⁡[X]out[X]in E = \frac{RT}{zF} \ln \frac{[X]_{out}}{[X]_{in}} E=zFRT​ln[X]in​[X]out​​
 
 Constants:
 
@@ -3779,7 +3712,8 @@ Cl⁻
 
 
 Resting Membrane Potential:
-[ V_m &#x3D; \frac{g_{Na} E_{Na} + g_K E_K + g_L E_L}{g_{Na} + g_K + g_L} ]
+Vm=gNaENa+gKEK+gLELgNa+gK+gL V_m = \frac{g_{Na} E_{Na} + g_K E_K + g_L E_L}{g_{Na} + g_K + g_L} Vm​=gNa​+gK​+gL​gNa​ENa​+gK​EK​+gL​EL​​
+
 
 Example values:
 
@@ -3807,7 +3741,7 @@ Cl⁻
 
 
 
-Calculated (V_m \approx -81, mV)
+Calculated ( Vm≈−81V_m \approx -81Vm​≈−81, mV)
 
 
 
@@ -3815,19 +3749,21 @@ Calculated (V_m \approx -81, mV)
 Passive Membrane Model | 被動膜模型
 Membrane as RC Circuit: | 膜作為RC電路：
 
-Capacitance (C_m) | 電容 (C_m)
-Resistance (R_m) | 電阻 (R_m)
-Input current (I_{in}) | 輸入電流 (I_{in})
+Capacitance (CmC_mCm​) | 電容 (CmC_mCm​)
+Resistance (RmR_mRm​) | 電阻 (RmR_mRm​)
+Input current (IinI_{in}Iin​) | 輸入電流 (IinI_{in}Iin​)
 
 
 Differential Equation: | 微分方程：
-taufracdVmdt=−Vm+IinRm,quadtau=RmCm \\tau \\frac{dV_m}{dt} = -V_m + I_{in} R_m, \\quad \\tau = R_m C_m taufracdVm​dt=−Vm​+Iin​Rm​,quadtau=Rm​Cm​
+τdVmdt=−Vm+IinRm,τ=RmCm 
+  \tau \frac{dV_m}{dt} = -V_m + I_{in} R_m, \quad \tau = R_m C_m 
+  τdtdVm​​=−Vm​+Iin​Rm​,τ=Rm​Cm​
 
 Solution for step current:
-Vm(t)=IinRmleft(1−e−t/tauright) V_m(t) = I_{in} R_m \\left(1 - e^{-t/\\tau}\\right) Vm​(t)=Iin​Rm​left(1−e−t/tauright)
+Vm(t)=IinRm(1−e−t/τ) V_m(t) = I_{in} R_m \left(1 - e^{-t/\tau}\right) Vm​(t)=Iin​Rm​(1−e−t/τ)
 
 Discharge (no input current):
-Vm(t)=Vm(t0)e−(t−t0)/tau V_m(t) = V_m(t_0) e^{-(t - t_0)/\\tau} Vm​(t)=Vm​(t0​)e−(t−t0​)/tau
+Vm(t)=Vm(t0)e−(t−t0)/τ V_m(t) = V_m(t_0) e^{-(t - t_0)/\tau} Vm​(t)=Vm​(t0​)e−(t−t0​)/τ
 
 Hodgkin-Huxley Model | 霍奇金-赫胥黎模型
 Assumptions: | 假設：
@@ -3837,18 +3773,18 @@ Ion channels have voltage- and time-dependent conductances. | 離子通道具有
 
 
 Currents: | 電流：
-I=CmfracdVdt+gNa(V−ENa)+gK(V−EK)+gL(V−EL) I = C_m \\frac{dV}{dt} + g_{Na} (V - E_{Na}) + g_K (V - E_K) + g_L (V - E_L) I=Cm​fracdVdt+gNa​(V−ENa​)+gK​(V−EK​)+gL​(V−EL​)
+I=CmdVdt+gNa(V−ENa)+gK(V−EK)+gL(V−EL) I = C_m \frac{dV}{dt} + g_{Na} (V - E_{Na}) + g_K (V - E_K) + g_L (V - E_L) I=Cm​dtdV​+gNa​(V−ENa​)+gK​(V−EK​)+gL​(V−EL​)
 
 Conductance gating variables: | 電導閘變數：
 
-Potassium: (g_K &#x3D; \bar{g}_K n^4), where (n) is the probability of a gate being open. | 鉀：(g_K &#x3D; \bar{g}_K n^4)，其中 (n) 是閘開啟的概率。
-Sodium: (g_{Na} &#x3D; \bar{g}_{Na} m^3 h), with activation (m) and inactivation (h). | 鈉：(g_{Na} &#x3D; \bar{g}_{Na} m^3 h)，具有激活 (m) 和失活 (h)。
+Potassium: (gK=gˉKn4g_K = \bar{g}_K n^4gK​=gˉ​K​n4), where (n) is the probability of a gate being open. | 鉀：(gK=gˉKn4g_K = \bar{g}_K n^4gK​=gˉ​K​n4)，其中 (n) 是閘開啟的概率。
+Sodium: (gNa=gˉNam3hg_{Na} = \bar{g}_{Na} m^3 hgNa​=gˉ​Na​m3h), with activation (m) and inactivation (h). | 鈉：(gNa=gˉNam3hg_{Na} = \bar{g}_{Na} m^3 hgNa​=gˉ​Na​m3h)，具有激活 (m) 和失活 (h)。
 
 
 Gating kinetics: | 閘動力學：
-fracdndt=alphan(1−n)−betann \\frac{dn}{dt} = \\alpha_n (1 - n) - \\beta_n n fracdndt=alphan​(1−n)−betan​n
+dndt=αn(1−n)−βnn \frac{dn}{dt} = \alpha_n (1 - n) - \beta_n n dtdn​=αn​(1−n)−βn​n
 
-Similar equations for (m) and (h) with voltage-dependent (\alpha) and (\beta). | (m) 和 (h) 的類似方程，具有電壓依賴的 (\alpha) 和 (\beta)。
+Similar equations for (m) and (h) with voltage-dependent (α\alphaα) and (β\betaβ). | (m) 和 (h) 的類似方程，具有電壓依賴的 (α\alphaα) 和 (β\betaβ)。
 
 Action Potential: | 動作電位：
 
@@ -3862,18 +3798,18 @@ Neural Conduction and Cable Theory
 Signal attenuation in dendrites and axons due to membrane leak and axial resistance. | 信號在樹突和軸突中的衰減由於膜漏和軸向阻力。
 
 Cable equation:
-lambda2fracpartial2psipartialx2=taufracpartialpsipartialt+psi \\lambda^2 \\frac{\\partial^2 \\psi}{\\partial x^2} = \\tau \\frac{\\partial \\psi}{\\partial t} + \\psi lambda2fracpartial2psipartialx2=taufracpartialpsipartialt+psi
+λ2∂2ψ∂x2=τ∂ψ∂t+ψ \lambda^2 \frac{\partial^2 \psi}{\partial x^2} = \tau \frac{\partial \psi}{\partial t} + \psi λ2∂x2∂2ψ​=τ∂t∂ψ​+ψ
 
-where (\psi &#x3D; V_i - V_o), (\lambda) is space constant, (\tau) is time constant. | 其中 (\psi &#x3D; V_i - V_o)， (\lambda) 是空間常數， (\tau) 是時間常數。
+where (ψ=Vi−Vo\psi = V_i - V_oψ=Vi​−Vo​), (λ\lambdaλ) is space constant, (τ\tauτ) is time constant. | 其中 (ψ=Vi−Vo\psi = V_i - V_oψ=Vi​−Vo​)， (λ\lambdaλ) 是空間常數， (τ\tauτ) 是時間常數。
 
 Space constant: | 空間常數：
-lambda=sqrtfracrmri+roapproxsqrtfracrmri \\lambda = \\sqrt{\\frac{r_m}{r_i + r_o}} \\approx \\sqrt{\\frac{r_m}{r_i}} lambda=sqrtfracrm​ri​+ro​approxsqrtfracrm​ri​
+λ=rmri+ro≈rmri \lambda = \sqrt{\frac{r_m}{r_i + r_o}} \approx \sqrt{\frac{r_m}{r_i}} λ=ri​+ro​rm​​​≈ri​rm​​​
 
 Myelination: | 髓鞘化：
 
-Increases membrane resistance (R_m), decreases capacitance (C_m). | 增加膜阻力 (R_m)，減少電容 (C_m)。
+Increases membrane resistance (RmR_mRm​), decreases capacitance (CmC_mCm​). | 增加膜阻力 (RmR_mRm​)，減少電容 (CmC_mCm​)。
 
-Increases (\lambda), improving conduction velocity. | 增加 (\lambda)，改善傳導速度。
+Increases (λ\lambdaλ), improving conduction velocity. | 增加 (λ\lambdaλ)，改善傳導速度。
 
 Saltatory conduction via Nodes of Ranvier. | 通過Ranvier結的跳躍傳導。
 
@@ -3905,7 +3841,7 @@ Blood flow: ~20% cardiac output (~1 L&#x2F;min). | 血流量：約20%心輸出�
 Kidney receives massive blood flow despite small mass (~0.5% body weight). | 腎臟儘管質量小（約0.5%體重），但接收大量血流量。
 
 
-Conservation of MasstextArterialFlow=textVenousFlow+textUrineOutput \\text{Arterial Flow} = \\text{Venous Flow} + \\text{Urine Output} textArterialFlow=textVenousFlow+textUrineOutput
+Conservation of MassArterial Flow=Venous Flow+Urine Output \text{Arterial Flow} = \text{Venous Flow} + \text{Urine Output} Arterial Flow=Venous Flow+Urine Output
 
 Filtration and Selectivity
 Filters ~180 L plasma&#x2F;day (~60x plasma volume). | 每天過濾約180升血漿（約60倍血漿體積）。
@@ -3969,222 +3905,258 @@ Sympathetic nervous system modulates renal blood flow. | 交感神經系統調�
 
 
 Renal Clearance and Filtration
-Clearance: volume of plasma cleared of a substance per unit time.
+Clearance: volume of plasma cleared of a substance per unit time. | 清除率：單位時間內血漿中某一物質被清除的體積。
 
-Mass balance equation:
-Px,acdotRPFa=Px,vcdotRPFv+UxcdotdotV P_{x,a} \\cdot RPF_a = P_{x,v} \\cdot RPF_v + U_x \\cdot \\dot{V} Px,a​cdotRPFa​=Px,v​cdotRPFv​+Ux​cdotdotV
+Mass balance equation: | 質量平衡方程式：
+Px,a⋅RPFa=Px,v⋅RPFv+Ux⋅V˙P_{x,a} \cdot RPF_a = P_{x,v} \cdot RPF_v + U_x \cdot \dot{V}Px,a​⋅RPFa​=Px,v​⋅RPFv​+Ux​⋅V˙
 
-For substances 100% cleared (e.g., PAH), clearance equals renal plasma flow (RPF).
 
-Inulin clearance measures glomerular filtration rate (GFR).
+For substances 100% cleared (e.g., PAH), clearance equals renal plasma flow (RPF). | 對於 100% 被清除的物質（例如 PAH），清除率等於腎血漿流量 (RPF)。
 
-Fractional excretion (FE):
-FEx=fracUxcdotdotVPxcdotGFR=fracCxGFR FE_x = \\frac{U_x \\cdot \\dot{V}}{P_x \\cdot GFR} = \\frac{C_x}{GFR} FEx​=fracUx​cdotdotVPx​cdotGFR=fracCx​GFR
+Inulin clearance measures glomerular filtration rate (GFR). | 菊糖清除率用於測量腎絲球過濾率 (GFR)。
+
+Fractional excretion (FE): | 排泄分數 (FE)：
+FEx=Ux⋅V˙Px⋅GFR=CxGFRFE_x = \frac{U_x \cdot \dot{V}}{P_x \cdot GFR} = \frac{C_x}{GFR}FEx​=Px​⋅GFRUx​⋅V˙​=GFRCx​​
 
 Glomerular Filtration
-Driven by net Starling forces:
-PUF=(PGC−PBS)−(piGC−piBS) P_{UF} = (P_{GC} - P_{BS}) - (\\pi_{GC} - \\pi_{BS}) PUF​=(PGC​−PBS​)−(piGC​−piBS​)
+Driven by net Starling forces: | 受淨史達林力驅動：
+PUF=(PGC−PBS)−(πGC−πBS)P_{UF} = (P_{GC} - P_{BS}) - (\pi_{GC} - \pi_{BS})PUF​=(PGC​−PBS​)−(πGC​−πBS​)
 
-GFR proportional to ultrafiltration coefficient (K_f) and (P_{UF}).
 
-Autoregulation maintains constant glomerular hydrostatic pressure despite changes in arterial pressure.
+GFR proportional to ultrafiltration coefficient (KfK_fKf​) and (PUFP_{UF}PUF​). | 腎絲球過濾率與超濾係數 (KfK_fKf​) 及 (PUFP_{UF}PUF​) 成正比。
 
-Afferent arteriole constriction decreases GFR; efferent arteriole constriction increases GFR.
+Autoregulation maintains constant glomerular hydrostatic pressure despite changes in arterial pressure. | 自我調節機能在動脈壓變化時仍可維持腎絲球靜水壓恆定。
+
+Afferent arteriole constriction decreases GFR; efferent arteriole constriction increases GFR. | 輸入小動脈收縮會降低 GFR；輸出小動脈收縮會增加 GFR。
 
 
 Urine Concentration Mechanism
-Countercurrent multiplier in Loop of Henle creates hyperosmotic medullary gradient.
-Differential permeability of tubule segments:
-Proximal straight tubule (PST): permeable to water and NaCl.
-Thin descending limb (tDLH): permeable to water, low NaCl permeability.
-Thin ascending limb (tALH): low water permeability, permeable to NaCl.
-Thick ascending limb (TAL): low water permeability, actively pumps NaCl out.
+Countercurrent multiplier in Loop of Henle creates hyperosmotic medullary gradient. | 亨利氏環中的逆流倍增機制建立了高滲透壓的髓質梯度。
 
+Differential permeability of tubule segments: | 小管各段具備不同的通透性：
 
-Collecting ducts pass through hyperosmotic medulla; permeability regulated by arginine vasopressin (AVP&#x2F;ADH).
-Surfactant reduces surface tension in alveoli, increasing lung compliance.
+Proximal straight tubule (PST): permeable to water and NaCl. | 近端直小管 (PST)：對水和氯化鈉具通透性。
+
+Thin descending limb (tDLH): permeable to water, low NaCl permeability. | 薄下行肢 (tDLH)：對水具通透性，氯化鈉通透性低。
+
+Thin ascending limb (tALH): low water permeability, permeable to NaCl. | 薄上行肢 (tALH)：水通透性低，對氯化鈉具通透性。
+
+Thick ascending limb (TAL): low water permeability, actively pumps NaCl out. | 厚上行肢 (TAL)：水通透性低，主動將氯化鈉泵出。
+
+Collecting ducts pass through hyperosmotic medulla; permeability regulated by arginine vasopressin (AVP&#x2F;ADH). | 集合管穿過高滲透壓髓質；其通透性受精氨酸加壓素 (AVP&#x2F;ADH) 調控。
+
+Surfactant reduces surface tension in alveoli, increasing lung compliance. | 界面活性劑可降低肺泡表面張力，增加肺順應性。
+
 
 
 ❤️ Cardiovascular PhysiologyMajor Functions
-Respiration: transport O₂ and CO₂.
-Nutrition: supply nutrients.
-Excretion: remove metabolic waste.
-Hydration maintenance.
-Temperature regulation.
-Hormone delivery.
-Immune protection.
+Respiration: transport O₂ and CO₂. | 呼吸：運輸氧氣與二氧化碳。
+Nutrition: supply nutrients. | 營養：供應養分。
+Excretion: remove metabolic waste. | 排泄：清除代謝廢物。
+Hydration maintenance. | 水分維持。
+Temperature regulation. | 體溫調節。
+Hormone delivery. | 激素遞送。
+Immune protection. | 免疫保護。
 
 Anatomy
-Heart: two pumps in series.
-Right heart: pumps deoxygenated blood to lungs.
-Left heart: pumps oxygenated blood to body.
+Heart: two pumps in series. | 心臟：串聯的兩個泵。
 
+Right heart: pumps deoxygenated blood to lungs. | 右心：將缺氧血泵至肺部。
 
-Four chambers: atria (priming pumps), ventricles (high pressure pumps).
-Valves prevent backflow: tricuspid, pulmonary, mitral, aortic.
-Blood vessels: arteries, arterioles, capillaries, venules, veins.
+Left heart: pumps oxygenated blood to body. | 左心：將含氧血泵至全身。
+
+Four chambers: atria (priming pumps), ventricles (high pressure pumps). | 四個心腔：心房（充盈泵）、心室（高壓泵）。
+
+Valves prevent backflow: tricuspid, pulmonary, mitral, aortic. | 瓣膜可防止血液倒流：三尖瓣、肺動脈瓣、二尖瓣、主動脈瓣。
+
+Blood vessels: arteries, arterioles, capillaries, venules, veins. | 血管：動脈、小動脈、微血管、小靜脈、靜脈。
+
 
 Hemodynamics
-Blood flow modeled as laminar flow in rigid tubes.
+Blood flow modeled as laminar flow in rigid tubes. | 血液流動被模擬為剛性管內的層流。
 
-Flow rate (Q &#x3D; V \times A).
+Flow rate (Q=V×AQ = V \times AQ=V×A).
 
-Bernoulli’s equation relates pressure and velocity.
+Bernoulli’s equation relates pressure and velocity. | 白努利方程式關聯了壓力和流速。
 
-Vascular resistance:
-R=frac8muLpia4 R = \\frac{8 \\mu L}{\\pi a^4} R=frac8muLpia4
-
-Compliance measures vessel stretchability:
-Cu=frac2pir3Eh C_u = \\frac{2 \\pi r^3}{E h} Cu​=frac2pir3Eh
-
-where (E) is Young’s modulus, (h) wall thickness.
+Vascular resistance: | 血管阻力：
+R=8μLπa4R = \frac{8 \mu L}{\pi a^4}R=πa48μL​
 
 
+Compliance measures vessel stretchability: | 順應性用於衡量血管的可伸展性：
+Cu=2πr3EhC_u = \frac{2 \pi r^3}{E h}Cu​=Eh2πr3​
+
+where (E) is Young’s modulus, (h) wall thickness. | 其中 (E) 為楊氏模量，(h) 為壁厚。
 Cardiac Electrophysiology
-Pacemaker cells: SA node (~60 bpm), AV node (~40 bpm), Purkinje fibers (~20 bpm).
-Myocytes electrically coupled via gap junctions.
-Cardiac action potential phases:
-Phase 0: rapid Na⁺ influx (depolarization).
-Phase 1: Na⁺ channel inactivation, transient K⁺ current.
-Phase 2: Ca²⁺ influx plateau.
-Phase 3: K⁺ efflux (repolarization).
-Phase 4: resting potential.
+Pacemaker cells: SA node (60 bpm), AV node (40 bpm), Purkinje fibers (20 bpm). | 起搏細胞：竇房結 (60 bpm)、房室結 (40 bpm)、普金氏纖維 (20 bpm)。
 
+Myocytes electrically coupled via gap junctions. | 心肌細胞透過縫隙連接進行電耦聯。
 
-ECG measures electrical activity via limb and precordial leads.
-Einthoven’s triangle defines limb leads I, II, III.
-Augmented unipolar leads (aVR, aVL, aVF) and precordial leads (V1-V6) provide spatial information.
+Cardiac action potential phases: | 心臟動作電位各階段：
+
+Phase 0: rapid Na⁺ influx (depolarization). | 第 0 相：快速鈉離子內流（去極化）。
+
+Phase 1: Na⁺ channel inactivation, transient K⁺ current. | 第 1 相：鈉通道失活、暫時性鉀離子電流。
+
+Phase 2: Ca²⁺ influx plateau. | 第 2 相：鈣離子內流平原期。
+
+Phase 3: K⁺ efflux (repolarization). | 第 3 相：鉀離子外流（再極化）。
+
+Phase 4: resting potential. | 第 4 相：靜止電位。
+
+ECG measures electrical activity via limb and precordial leads. | 心電圖透過肢體導極與胸導極測量電活動。
+
+Einthoven’s triangle defines limb leads I, II, III. | 愛因特芬三角形定義了肢體導極 I、II、III。
+
+Augmented unipolar leads (aVR, aVL, aVF) and precordial leads (V1-V6) provide spatial information. | 加壓單極導極（aVR、aVL、aVF）與胸導極（V1-V6）提供空間資訊。
+
 
 Cardiac Cycle
-Four phases:
-Filling (inflow): AV valves open, ventricles fill.
-Isovolumic contraction: valves closed, pressure rises.
-Ejection (outflow): semilunar valves open, blood ejected.
-Isovolumic relaxation: valves closed, ventricles relax.
+Four phases: | 四個階段：
 
 
-Stroke volume (SV) &#x3D; End diastolic volume (EDV) - End systolic volume (ESV).
-Cardiac output (CO) &#x3D; SV × heart rate (f).
-Pressure-volume (PV) loops illustrate cardiac function.
-Starling’s law: increased preload increases SV and CO.
-Afterload increase reduces SV.
+Filling (inflow): AV valves open, ventricles fill. | 1. 充盈（流入）：房室瓣打開，心室充盈。
+Isovolumic contraction: valves closed, pressure rises. | 2. 等容收縮：瓣膜關閉，壓力上升。
+Ejection (outflow): semilunar valves open, blood ejected. | 3. 射血（流出）：半月瓣打開，血液射出。
+Isovolumic relaxation: valves closed, ventricles relax. | 4. 等容舒張：瓣膜關閉，心室舒張。
+
+
+Stroke volume (SV) &#x3D; End diastolic volume (EDV) - End systolic volume (ESV). | 中風體積 (SV) &#x3D; 舒張末期容積 (EDV) - 收縮末期容積 (ESV)。
+Cardiac output (CO) &#x3D; SV × heart rate (f). | 心輸出量 (CO) &#x3D; SV × 心率 (f)。
+Pressure-volume (PV) loops illustrate cardiac function. | 壓力-容積 (PV) 迴路說明心臟功能。
+Starling’s law: increased preload increases SV and CO. | 史達林定律：前負荷增加會增加 SV 和 CO。
+Afterload increase reduces SV. | 後負荷增加會減少 SV。
 
 Cardiac Muscle Mechanics
-Sarcomere: basic contractile unit.
-Force-length relationship:
-Active tension peaks at optimal sarcomere length (~2.0 µm).
-Passive tension increases with stretch.
+Sarcomere: basic contractile unit. | 肌小節：基本收縮單位。
 
+Force-length relationship: | 張力-長度關係：
 
-Cardiac muscle has more passive tension than skeletal muscle.
-Compliance changes between diastole (high compliance) and systole (low compliance).
+Active tension peaks at optimal sarcomere length (2.0 µm). | 主動張力在最佳肌小節長度 (2.0 µm) 時達到頂峰。
+
+Passive tension increases with stretch. | 被動張力隨伸展而增加。
+
+Cardiac muscle has more passive tension than skeletal muscle. | 心肌比骨骼肌具有更多的被動張力。
+
+Compliance changes between diastole (high compliance) and systole (low compliance). | 順應性在舒張期（高順應性）與收縮期（低順應性）之間變化。
+
 
 Cardiac Output Model
-Two-state spring model for ventricle compliance.
+Two-state spring model for ventricle compliance. | 用於心室順應性的兩態彈簧模型。
 
-CO depends on preload (P_f), afterload (P_a), contractility, and heart rate.
+CO depends on preload (P_f), afterload (P_a), contractility, and heart rate. | CO 取決於前負荷 (P_f)、後負荷 (P_a)、收縮力與心率。
 
-Combined heart and peripheral circulation model predicts CO and venous return.
+Combined heart and peripheral circulation model predicts CO and venous return. | 結合心臟與周邊循環的模型可預測 CO 與靜脈回流。
 
-Mean systemic pressure (P_{ms}) is intrinsic to vascular system.
+Mean systemic pressure (P_{ms}) is intrinsic to vascular system. | 平均體循環壓 (P_{ms}) 是血管系統固有的。
 
-Venous return:
-Q=fracPms−PRARv+fracCaCa+CvRa Q = \\frac{P_{ms} - P_{RA}}{R_v + \\frac{C_a}{C_a + C_v} R_a} Q=fracPms​−PRA​Rv​+fracCa​Ca​+Cv​Ra​
+Venous return: | 靜脈回流：
+Q=Pms−PRARv+CaCa+CvRaQ = \frac{P_{ms} - P_{RA}}{R_v + \frac{C_a}{C_a + C_v} R_a}Q=Rv​+Ca​+Cv​Ca​​Ra​Pms​−PRA​​
 
-Cardiac output and venous return curves intersect at operating point.
+
+Cardiac output and venous return curves intersect at operating point. | 心輸出量與靜脈回流曲線相交於工作點。
 
 
 
 🌬 Respiratory PhysiologyAnatomy and Function
-Components: lungs, right heart, pulmonary circulation.
-Functional unit: alveolus (~300 µm diameter).
-Total alveolar surface area ~85 m².
-Gas exchange: O₂ uptake, CO₂ removal.
-Secondary functions: pH regulation, blood reserve, filtration.
+Components: lungs, right heart, pulmonary circulation. | 組件：肺臟、右心、肺循環。
+Functional unit: alveolus (~300 µm diameter). | 功能單位：肺泡（直徑約 300 µm）。
+Total alveolar surface area ~85 m². | 總肺泡表面積約 85 m²。
+Gas exchange: O₂ uptake, CO₂ removal. | 氣體交換：攝取氧氣、移除二氧化碳。
+Secondary functions: pH regulation, blood reserve, filtration. | 次要功能：酸鹼調節、血液儲備、過濾。
 
 Ventilation
-Tidal volume ~500 ml, ~15 breaths&#x2F;min → 7.5 L&#x2F;min total ventilation.
-Dead space ~150 ml (conducting airways without alveoli).
-Alveolar ventilation ~5.25 L&#x2F;min.
-Spirometry measures lung volumes and capacities.
-Helium dilution technique measures residual volume (RV) or functional residual capacity (FRC).
-Dead space volume calculated using CO₂ concentration differences.
+Tidal volume ~500 ml, ~15 breaths&#x2F;min → 7.5 L&#x2F;min total ventilation. | 潮氣容積約 500 ml，約 15 次&#x2F;分 → 總換氣量 7.5 L&#x2F;min。
+Dead space ~150 ml (conducting airways without alveoli). | 無效腔約 150 ml（無肺泡的傳導氣道）。
+Alveolar ventilation ~5.25 L&#x2F;min. | 肺泡換氣量約 5.25 L&#x2F;min。
+Spirometry measures lung volumes and capacities. | 肺量計法測量肺容積與肺容量。
+Helium dilution technique measures residual volume (RV) or functional residual capacity (FRC). | 氦稀釋技術測量殘氣量 (RV) 或功能餘氣量 (FRC)。
+Dead space volume calculated using CO₂ concentration differences. | 利用二氧化碳濃度差計算無效腔容積。
 
 Lung Mechanics
-Surface tension at alveolar air-liquid interface creates pressure barrier:
-DeltaP=frac2sigmar \\Delta P = \\frac{2 \\sigma}{r} DeltaP=frac2sigmar
+Surface tension at alveolar air-liquid interface creates pressure barrier: | 肺泡氣液介面的表面張力產生了壓力屏障：
+ΔP=2σr\Delta P = \frac{2 \sigma}{r}ΔP=r2σ​
 
-Water surface tension ~72 dynes&#x2F;cm; surfactant reduces to ~1 dyne&#x2F;cm.
 
-Surfactant increases lung compliance, reduces work of breathing.
+Water surface tension ~72 dynes&#x2F;cm; surfactant reduces to ~1 dyne&#x2F;cm. | 水的表面張力約 72 dynes&#x2F;cm；界面活性劑可將其降至約 1 dyne&#x2F;cm。
 
-Compliance affected by diseases (edema, pneumonia, emphysema).
+Surfactant increases lung compliance, reduces work of breathing. | 界面活性劑增加肺順應性，減少呼吸功。
+
+Compliance affected by diseases (edema, pneumonia, emphysema). | 順應性受疾病影響（水腫, 肺炎, 肺氣腫）。
 
 
 Airflow Dynamics
-Airflow can be laminar or turbulent.
-Reynolds number determines flow type; laminar if &lt;2000.
-Upper airways have turbulent flow, generating sound.
-Resistance depends on airway generation and cross-sectional area.
+Airflow can be laminar or turbulent. | 氣流可以是層流或紊流。
+Reynolds number determines flow type; laminar if &lt;2000. | 雷諾數決定流動類型；小於 2000 時為層流。
+Upper airways have turbulent flow, generating sound. | 上呼吸道具有紊流，會產生聲音。
+Resistance depends on airway generation and cross-sectional area. | 阻力取決於氣道世代與截面積。
 
 Ventilation Model
-Lung modeled as RC circuit:
+Lung modeled as RC circuit: | 肺被模擬為 RC 電路：
 
-Resistance (R) to airflow.
-Compliance (C) of lung volume.
+Resistance (R) to airflow. | 對氣流的阻力 (R)。
 
+Compliance (C) of lung volume. | 肺容積的順應性 (C)。
 
 Lung volume (V_l(t)) follows:
-Vl(t)=CPD(1−e−t/tau),quadtau=RC V_l(t) = C P_D (1 - e^{-t/\\tau}), \\quad \\tau = R C Vl​(t)=CPD​(1−e−t/tau),quadtau=RC
 
-Asthma increases (R), increasing (\tau), reducing ventilation efficiency.
+Vl(t)=CPD(1e−t/τ),τ=RCV_l(t) = C P_D (1e^{-t/\tau}), \quad \tau = R CVl​(t)=CPD​(1e−t/τ),τ=RC
+
+
+Asthma increases (R), increasing (τ\tauτ), reducing ventilation efficiency. | 氣喘會增加 (R)，增加 (τ\tauτ)，降低換氣效率。
 
 
 Gas Transport and Diffusion
-Governed by Fick’s Law:
-fracpartialNpartialt=−ADalphafracpartialPpartialx \\frac{\\partial N}{\\partial t} = - A D \\alpha \\frac{\\partial P}{\\partial x} fracpartialNpartialt=−ADalphafracpartialPpartialx
+Governed by Fick’s Law: | 受菲克定律支配：
+∂N∂t=−ADα∂P∂x\frac{\partial N}{\partial t} = - A D \alpha \frac{\partial P}{\partial x}∂t∂N​=−ADα∂x∂P​
 
-Partial pressure (P) relates to concentration (c) by solubility (\alpha):
-c=alphaP c = \\alpha P c=alphaP
 
-Diffusion time constant:
-tau=fracx22D \\tau = \\frac{x^2}{2D} tau=fracx22D
+Partial pressure (P) relates to concentration (c) by solubility (α\alphaα): | 分壓 (P) 透過溶解度 (α\alphaα) 與濃度 (c) 相關聯：
+c=αPc = \alpha Pc=αP
 
-Typical (\tau \approx 4, ms), transit time ~1 s → sufficient for gas exchange.
+
+Diffusion time constant: | 擴散時間常數：
+τ=x22D\tau = \frac{x^2}{2D}τ=2Dx2​
+
+
+Typical (τ≈4,ms\tau \approx 4, msτ≈4,ms), transit time ~1 s → sufficient for gas exchange. | 典型 (τ≈4,ms\tau \approx 4, msτ≈4,ms)，通過時間約 1 s → 足以進行氣體交換。
 
 
 Hemoglobin and Oxygen Transport
-Hemoglobin (Hb) increases O₂ carrying capacity ~65x plasma alone.
-Hb saturation curve is sigmoidal, cooperative binding.
-Oxygen loading kinetics slower due to Hb binding, but transit time sufficient.
-Transport modeled as two resistances in series: diffusion and Hb binding.
+Hemoglobin (Hb) increases O₂ carrying capacity ~65x plasma alone. | 血紅素 (Hb) 使氧氣攜帶能力比單獨血漿增加約 65 倍。
+Hb saturation curve is sigmoidal, cooperative binding. | 血紅素飽和曲線呈 S 形，具協同結合性。
+Oxygen loading kinetics slower due to Hb binding, but transit time sufficient. | 由於血紅素結合，氧氣負載動力學較慢，但通過時間充足。
+Transport modeled as two resistances in series: diffusion and Hb binding. | 運輸被模擬為串聯的兩個阻力：擴散與血紅素結合。
 
 Lung Perfusion
-Pulmonary circulation is low pressure.
-Blood flow varies by lung zone due to hydrostatic pressure gradients.
-Four zones defined by relative pressures of alveolar, arterial, and venous pressures.
-Perfusion heterogeneity affects gas exchange efficiency.
+Pulmonary circulation is low pressure. | 肺循環為低壓。
+Blood flow varies by lung zone due to hydrostatic pressure gradients. | 由於靜水壓梯度，血流量隨肺部區域而異。
+Four zones defined by relative pressures of alveolar, arterial, and venous pressures. | 由肺泡壓、動脈壓和靜脈壓的相對壓力定義了四個區域。
+Perfusion heterogeneity affects gas exchange efficiency. | 灌流異質性會影響氣體交換效率。
 
 Ventilation-Perfusion (V&#x2F;Q) Matching
-Normal V&#x2F;Q ratio ~1.
+Normal V&#x2F;Q ratio 1. | 正常通氣-血流比值 (V&#x2F;Q) 約為 1。
 
-V&#x2F;Q mismatch leads to hypoxia or hypercapnia.
+V&#x2F;Q mismatch leads to hypoxia or hypercapnia. | 通氣-血流不匹配會導致缺氧或高碳酸血症。
 
-Alveolar and arterial partial pressures depend on V&#x2F;Q ratio:
-PA,O2=fracPV,O2+PI,O2fracdotVAQ1+fracdotVAQ,quadPA,CO2=fracPV,CO21+fracdotVAQ P_{A,O_2} = \\frac{P_{V,O_2} + P_{I,O_2} \\frac{\\dot{V}_A}{Q}}{1 + \\frac{\\dot{V}_A}{Q}}, \\quad P_{A,CO_2} = \\frac{P_{V,CO_2}}{1 + \\frac{\\dot{V}_A}{Q}} PA,O2​​=fracPV,O2​​+PI,O2​​fracdotVA​Q1+fracdotVA​Q,quadPA,CO2​​=fracPV,CO2​​1+fracdotVA​Q
+Alveolar and arterial partial pressures depend on V&#x2F;Q ratio: | 肺泡與動脈分壓取決於 V&#x2F;Q 比值：
+PA,O2=PV,O2+PI,O2V˙AQ1+V˙AQ,PA,CO2=PV,CO21+V˙AQ
+  P_{A,O_2} = \frac{P_{V,O_2} + P_{I,O_2} \frac{\dot{V}_A}{Q}}{1 + \frac{\dot{V}_A}{Q}}, \quad P_{A,CO_2} = \frac{P_{V,CO_2}}{1 + \frac{\dot{V}_A}{Q}}
+  PA,O2​​=1+QV˙A​​PV,O2​​+PI,O2​​QV˙A​​​,PA,CO2​​=1+QV˙A​​PV,CO2​​​
 
-Exercise increases ventilation and perfusion to meet metabolic demands.
 
-CO₂ ventilation tightly regulated to maintain acid-base balance.
+Exercise increases ventilation and perfusion to meet metabolic demands. | 運動會增加通氣與灌流以滿足代謝需求。
+
+CO₂ ventilation tightly regulated to maintain acid-base balance. | 二氧化碳通氣受到嚴格調控以維持酸鹼平衡。
 
 
 
 Summary
-The course integrates quantitative and biological perspectives on human physiology.
-Mathematical models describe electrical activity in neurons, renal filtration and clearance, cardiovascular dynamics, and respiratory gas exchange.
-Understanding these models aids in interpreting physiological function and pathophysiology.
-Emphasis on engineering principles such as circuit analogies, diffusion laws, and fluid dynamics.
-Clinical relevance highlighted through ECG interpretation, renal clearance tests, and respiratory function assessments.
+The course integrates quantitative and biological perspectives on human physiology. | 本課程整合了人體生理學的定量與生物學視角。
+Mathematical models describe electrical activity in neurons, renal filtration and clearance, cardiovascular dynamics, and respiratory gas exchange. | 數學模型描述了神經元電活動、腎臟過濾與清除、心血管動力學及呼吸氣體交換。
+Understanding these models aids in interpreting physiological function and pathophysiology. | 理解這些模型有助於解釋生理功能與病理生理學。
+Emphasis on engineering principles such as circuit analogies, diffusion laws, and fluid dynamics. | 強調工程學原理，例如電路類比、擴散定律與流體動力學。
+Clinical relevance highlighted through ECG interpretation, renal clearance tests, and respiratory function assessments. | 透過心電圖判讀、腎清除率測試及呼吸功能評估，突顯其臨床相關性。
 
 
 Tables and Key Equations
@@ -4196,51 +4168,51 @@ Key Equation &#x2F; Concept
 
 
 Nernst Potential
-E=fracRTzFlnfrac[X]out[X]inE = \\frac{RT}{zF} \\ln \\frac{[X]_{out}}{[X]_{in}}E=fracRTzFlnfrac[X]out​[X]in​
+E=RTzFln⁡[X]out[X]inE = \frac{RT}{zF} \ln \frac{[X]_{out}}{[X]_{in}}E=zFRT​ln[X]in​[X]out​​
 
 
 Passive Membrane Model
-taufracdVmdt=−Vm+IinRm\\tau \\frac{dV_m}{dt} = -V_m + I_{in} R_mtaufracdVm​dt=−Vm​+Iin​Rm​
+τdVmdt=−Vm+IinRm\tau \frac{dV_m}{dt} = -V_m + I_{in} R_mτdtdVm​​=−Vm​+Iin​Rm​
 
 
 Hodgkin-Huxley Model
-I=CmfracdVdt+gNa(V−ENa)+gK(V−EK)+gL(V−EL)I = C_m \\frac{dV}{dt} + g_{Na} (V - E_{Na}) + g_K (V - E_K) + g_L (V - E_L)I=Cm​fracdVdt+gNa​(V−ENa​)+gK​(V−EK​)+gL​(V−EL​)
+I=CmdVdt+gNa(V−ENa)+gK(V−EK)+gL(V−EL)I = C_m \frac{dV}{dt} + g_{Na} (V - E_{Na}) + g_K (V - E_K) + g_L (V - E_L)I=Cm​dtdV​+gNa​(V−ENa​)+gK​(V−EK​)+gL​(V−EL​)
 
 
 Cable Equation
-lambda2fracpartial2psipartialx2=taufracpartialpsipartialt+psi\\lambda^2 \\frac{\\partial^2 \\psi}{\\partial x^2} = \\tau \\frac{\\partial \\psi}{\\partial t} + \\psilambda2fracpartial2psipartialx2=taufracpartialpsipartialt+psi
+λ2∂2ψ∂x2=τ∂ψ∂t+ψ\lambda^2 \frac{\partial^2 \psi}{\partial x^2} = \tau \frac{\partial \psi}{\partial t} + \psiλ2∂x2∂2ψ​=τ∂t∂ψ​+ψ
 
 
 Renal Clearance
-Cx=fracUxcdotdotVPxC_x = \\frac{U_x \\cdot \\dot{V}}{P_x}Cx​=fracUx​cdotdotVPx​
+Cx=Ux⋅V˙PxC_x = \frac{U_x \cdot \dot{V}}{P_x}Cx​=Px​Ux​⋅V˙​
 
 
 Starling Forces
-(P_{UF} &#x3D; (P_{GC} - P_{BS}) - (\pi_{GC} - \pi_{BS}))
+(PUF=(PGC−PBS)−(πGC−πBS))(P_{UF} = (P_{GC} - P_{BS}) - (\pi_{GC} - \pi_{BS}))(PUF​=(PGC​−PBS​)−(πGC​−πBS​))
 
 
 Poiseuille’s Law
-Q=fracpia48muLDeltaPQ = \\frac{\\pi a^4}{8 \\mu L} \\Delta PQ=fracpia48muLDeltaP
+Q=πa48μLΔPQ = \frac{\pi a^4}{8 \mu L} \Delta PQ=8μLπa4​ΔP
 
 
 Vascular Resistance
-R=frac8muLpia4R = \\frac{8 \\mu L}{\\pi a^4}R=frac8muLpia4
+R=8μLπa4R = \frac{8 \mu L}{\pi a^4}R=πa48μL​
 
 
 Compliance (Vessels)
-Cu=frac2pir3EhC_u = \\frac{2 \\pi r^3}{E h}Cu​=frac2pir3Eh
+Cu=2πr3EhC_u = \frac{2 \pi r^3}{E h}Cu​=Eh2πr3​
 
 
 Lung Volume Dynamics
-Vl(t)=CPD(1−e−t/tau)V_l(t) = C P_D (1 - e^{-t/\\tau})Vl​(t)=CPD​(1−e−t/tau)
+Vl(t)=CPD(1−e−t/τ)V_l(t) = C P_D (1 - e^{-t/\tau})Vl​(t)=CPD​(1−e−t/τ)
 
 
 Fick’s Law (Diffusion)
-fracpartialNpartialt=−ADalphafracpartialPpartialx\\frac{\\partial N}{\\partial t} = - A D \\alpha \\frac{\\partial P}{\\partial x}fracpartialNpartialt=−ADalphafracpartialPpartialx
+∂N∂t=−ADα∂P∂x\frac{\partial N}{\partial t} = - A D \alpha \frac{\partial P}{\partial x}∂t∂N​=−ADα∂x∂P​
 
 
 Ventilation-Perfusion
-PA,O2=fracPV,O2+PI,O2fracdotVAQ1+fracdotVAQ,quadPA,CO2=fracPV,CO21+fracdotVAQP_{A,O_2} = \\frac{P_{V,O_2} + P_{I,O_2} \\frac{\\dot{V}_A}{Q}}{1 + \\frac{\\dot{V}_A}{Q}}, \\quad P_{A,CO_2} = \\frac{P_{V,CO_2}}{1 + \\frac{\\dot{V}_A}{Q}}PA,O2​​=fracPV,O2​​+PI,O2​​fracdotVA​Q1+fracdotVA​Q,quadPA,CO2​​=fracPV,CO2​​1+fracdotVA​Q
+PA,O2=PV,O2+PI,O2V˙AQ1+V˙AQ,PA,CO2=PV,CO21+V˙AQP_{A,O_2} = \frac{P_{V,O_2} + P_{I,O_2} \frac{\dot{V}_A}{Q}}{1 + \frac{\dot{V}_A}{Q}}, \quad P_{A,CO_2} = \frac{P_{V,CO_2}}{1 + \frac{\dot{V}_A}{Q}}PA,O2​​=1+QV˙A​​PV,O2​​+PI,O2​​QV˙A​​​,PA,CO2​​=1+QV˙A​​PV,CO2​​​
 
 
 Cardiac Output Model
@@ -4311,13 +4283,82 @@ References[1] Boron, W. F., &amp; Boulpaep, E. L. (2016). Medical Physiology (3r
 ]]></content>
       <categories>
         <category>Education</category>
-        <category>Biomedical_Engineering</category>
+        <category>Biomedical Engineering</category>
         <category>Quantitative Human Physiology</category>
       </categories>
       <tags>
         <tag>Study_Notes</tag>
         <tag>Quantitative Human Physiology</tag>
         <tag>BME3102</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>CS4426 - DNA Motif Analysis &amp; Prediction Pipeline</title>
+    <url>/posts/399f1187.html</url>
+    <content><![CDATA[DNA Motif Analysis &amp; Prediction PipelineDeveloped with Gemini AI for Bioinformatics Research
+This project provides a multi-stage pipeline for processing genomic data, training a classification model to distinguish between positive promoters and negative sequences (viral&#x2F;junk), and predicting motifs in unknown DNA sequences.
+🛠️ Environment SetupBefore running the scripts, ensure you are using VS Code and have a Python virtual environment activated.
+1. Create and Activate Virtual Environment# Create the environmentpython -m venv venv# Activate it (Windows).\venv\Scripts\activate# Activate it (Mac/Linux)source venv/bin/activate
+
+2. Install DependenciesRun the following command to install the necessary bioinformatics and machine learning libraries:
+pip install biopython pandas numpy matplotlib scikit-learn requests
+
+
+📂 Project Structure &amp; WorkflowThe pipeline must be executed in numerical order. Ensure your directory contains the following folders: positive_library, negative_library, negative, DNA_file_holder, and analysis_results.
+Phase 1: Data Preparation00_neg_junk_prep.py
+
+Purpose: Generates a “noise” or junk DNA library.
+Path Requirement: Uses positive_library\hg38_e4bBD_01.fasta as a reference to generate matching negative control data.
+Output: negative_library\true_junk.fasta
+
+00_neg_viral_prep.py
+
+Purpose: Processes raw viral sequences.
+Path Requirement: Place your 3 HERVK FASTA files into the negative/ folder.
+Output: negative_library\viral_HERVK_01.fasta
+
+Phase 2: Model Training01_ai_train.py
+
+Purpose: Trains the AI model using the libraries prepared in Phase 1.
+Input Files: * positive_library/hg38_e4bBD_01.fasta
+negative_library/viral_HERVK_01.fasta
+negative_library/true_junk.fasta
+
+
+
+Phase 3: Data Acquisition (Optional)02_fetch_data.py
+
+Purpose: Fetches non-coding regions of human genes directly from NCBI.
+Configuration: You must edit the script to include your email for NCBI Entrez:  Entrez.email = &quot;your-email@gmail.com&quot;
+Usage: Can be triggered via the terminal to download specific genomic regions.
+
+Phase 4: Prediction &amp; Analysis03_predict_dna.py
+
+Purpose: Predicts potential motifs in a target FASTA file.
+Input: You will be prompted for a path (e.g., DNA_file_holder\upstream_ACE2.fasta).
+Output: Generates analysis_results\top_spam_candidates.fasta.
+
+04_structural_check.py
+
+Purpose: Performs structural validation on the candidates found by the prediction script.
+Note: This reads analysis_results\top_spam_candidates.fasta. If you run a new prediction in step 03, this file is overwritten and refreshed for analysis.
+
+
+🚀 How to Run
+Prepare your raw FASTA files in the positive_library and negative folders.
+Run the 00 scripts to build your training set.
+Run 01_ai_train.py to generate your model.
+Use 03_predict_dna.py followed by 04_structural_check.py to analyze new sequences.
+
+]]></content>
+      <categories>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Bioinformatics</category>
+      </categories>
+      <tags>
+        <tag>Biomedical Engineering</tag>
+        <tag>Bioinfometics</tag>
       </tags>
   </entry>
   <entry>
@@ -9808,6 +9849,960 @@ Reprogram factors (OSCK), chimeric, risks (tumors)
       </tags>
   </entry>
   <entry>
+    <title>BME 2104 Tissue Engineering – 3</title>
+    <url>/posts/e7d9343d.html</url>
+    <content><![CDATA[BME 2104 Tissue Engineering – 3Exam Overview
+Top 8 topics that appear every year: Morphogenesis, Embryonic Development Stages, Germ Layers and Tissue Origins, Epithelial-Mesenchymal Transition, Blood Vessel Development, Branching Morphogenesis, Cell Adhesion Molecules, Extracellular Matrix Components
+Colour code: 🔴 Memorise | 🟢 Understand | 🔵 Apply
+每年必考 8 大重點：Morphogenesis、胚胎早期發育、Gastrulation 同三胚層、EMT、血管生成、Branching Morphogenesis、細胞黏附分子、細胞外基質 ECM  
+顏色標記：🔴 死記 | 🟢 明白原理 | 🔵 要會應用同畫圖
+
+Topic 1 – Morphogenesis 形態發生Big Picture形態發生就係由受精卵變成有形有體嘅過程，係大自然百萬年演化出嚟嘅最佳「修補藍圖」，組織工程學要抄佢功課先至做到真正修復。
+Must-Know Facts（記晒呢12粒）
+字源：Morphology（形態）+ Generation（生成）🔴
+定義：Pattern formation + Body plan + 左右對稱（mirror-image bilateral symmetry）→ 成人形態🔴
+點解同組織工程有關？因為自然修補機制係經過百萬年優化，抄佢最穩陣🔵
+要考慮嘅四樣嘢（OIGM）：
+Origin 細胞來源
+Interaction 細胞同ECM&#x2F;鄰居互動
+Growth factors 生長因子
+Mechanisms 點樣令未分化細胞變專門細胞🔴
+
+
+
+Mnemonics（廣東話記憶法）O-I-G-M → 「愛（O）姨（I）姑（G）媽（M）」＝Origin-Interaction-Growth factors-Mechanisms
+Topic 2 – Embryonic Development Stages 胚胎早期發育Big Picture受精卵 → 卵裂 → 桑椹胚 → 囊胚 → 著床 → 原腸形成（三胚層出現）
+Must-Know Facts
+Zygote 受精卵 → Cleavage 卵裂（唔長大，只係分多粒細細胞，仍然全能 totipotent）🔴
+Morula 桑椹胚（8-cell開始壓實 compaction）
+Blastocyst 囊胚：外層 Trophectoderm（變胎盤），內層 Inner cell mass（變嬰兒）
+Gastrulation 原腸形成：出現 Primitive streak 原條 + Node（最前嘅 organizer）
+Human 特有：平面盤狀（planar）+ 羊膜腔 + 卵黃囊
+
+順序記憶（廣東話）「精（Zygote）→裂（Cleavage）→桑（Morula）→囊（Blastocyst）→條（Primitive streak）→三層」
+Topic 3 – Germ Layers 三胚層來源表（死記表）
+
+
+胚層
+主要組織（廣東話記憶）
+
+
+
+Ectoderm 外胚層
+皮膚、頭髮、神經系統、眼角膜、牙釉質
+
+
+Mesoderm 中胚層
+所有肌肉、骨、軟骨、血管、心臟、腎、皮膚真皮層
+
+
+Endoderm 內胚層
+消化道、肺襯裏、肝、胰、甲狀腺、膀胱
+
+
+記憶法：外中內 → 「外神經、中肌肉、內腸肺」
+Topic 4 – Epithelial-Mesenchymal Transition (EMT) 上皮-間質轉化Big Picture上皮細胞（成張貼實）↔ 間質細胞（四處走）嘅轉變，係所有組織塑形嘅核心機制
+
+
+
+特點
+Epithelial 上皮
+Mesenchymal 間質
+
+
+
+形態
+鋪石樣（cobblestone）
+紡錘形、會爬
+
+
+極性
+有頂-底極性
+無極性
+
+
+黏附
+緊黏（E-cadherin）
+鬆散（N-cadherin）
+
+
+行為
+保護、屏障
+遷移、入侵
+
+
+5大變化（考試最愛問）：  
+
+細胞分裂方向改變  
+細胞形狀變  
+細胞遷移  
+生長&#x2F;死亡  
+分泌改變
+
+Topic 5 – Blood Vessel Development 血管發育Big Picture第三週因為擴散唔夠用，要自己起血管網
+
+
+
+方式
+Vasculogenesis 原位血管發生
+Angiogenesis 血管新生
+
+
+
+發生位置
+無血管區直接起
+由已有血管長枝
+
+
+代表時間
+早期胚胎
+之後生長&#x2F;傷口癒合
+
+
+考試陷阱
+初生血管網＝Vasculogenesis
+之後分支＝Angiogenesis
+
+
+Lumen 形成兩大模型：  
+
+Cell hollowing（細胞自己挖空）  
+Cord hollowing（細胞排隊再拆黏附）← 近年證據多數支持呢個
+
+Topic 6 – Branching Morphogenesis 分支形態發生（肺&#x2F;腎常見）Big PictureFGF10 誘導 + Shh&#x2F;BMP4 抑制 → 形成分支最新解釋：Turing 反應-擴散模型（activator BMP-2 + inhibitor MGP）
+三種肺分支模式：
+
+Domain branching（低抑制物消耗）
+Orthogonal branching（高抑制物消耗）
+Planar branching（邊界效應）
+
+Topic 7 – Left-Right Asymmetry 左右不對稱Big Picture點解心臟喺左邊？唔係純粹隨機！
+兩大機制：
+
+Node 纖毛左掃流 → 形態素梯度
+單細胞手性（chirality）← 連雙胞胎都可能相反，證明好早期已有
+
+Topic 8 – Cell Adhesion Molecules 細胞黏附分子（死記表）
+
+
+分子
+主要功能
+例子
+需唔需要 Calcium
+
+
+
+Cadherins
+細胞-細胞（同型）
+E-cadherin（上皮）
+要
+
+
+Integrins
+細胞-基質（雙向信號）
+αvβ3
+唔要
+
+
+Selectins
+白血球滾動
+P&#x2F;E&#x2F;L-selectin
+要
+
+
+Ig-CAMs
+細胞-細胞（異型都得）
+N-CAM
+唔要
+
+
+Topic 9 – Extracellular Matrix (ECM) 細胞外基質死記成分表
+Collagen I（強度，最多）
+Elastin（彈性，肺&#x2F;血管&#x2F;皮膚）
+Laminin（基底膜網絡，維持幹細胞）
+Fibronectin（黏integrin，兩種：血漿型&#x2F;細胞型）
+Type IV Collagen（基底膜專用，形成網）
+
+基底膜 vs 基底板：Basement membrane：Basal lamina（60-120nm）+ Type VI collagen + 網狀纖維 &#x3D; Basement membrane
+Active Recall Bank（20條快問快答，遮住答案試背）
+Morphogenesis 中文？ → 形態發生  
+三胚層順序？ → 外-中-內  
+肌肉同血管嚟自邊層？ → 中胚層  
+EMT 5大變化？ → 分裂方向、形狀、遷移、生死、分泌  
+Vasculogenesis 同 Angiogenesis 分別？ → 原位 vs 由已有血管生  
+Lumen 形成主流模型？ → Cord hollowing  
+Branching 嘅 activator 同 inhibitor？ → BMP-2 + MGP  
+左右不對稱最早期機制？ → 單細胞手性 chirality  
+E-cadherin 屬邊類黏附分子？ → Cadherin  
+Integrin 係咪要 Calcium？ → 唔要…（其餘同上）
+
+15-Minute Mock Exam（中英對照）
+用三句話解釋點解組織工程要學 Morphogenesis。  
+
+因為自然嘅修補機制係經過百萬年演化出嚟最優化，組織工程抄佢功課先做到真正再生。
+
+
+由受精卵到三胚層嘅正確順序係咩？  
+
+Zygote → Cleavage → Morula → Blastocyst → Primitive streak → Gastrulation → 三胚層
+
+
+腎同血管嚟自邊個胚層？  
+
+中胚層 Mesoderm
+
+
+
+One-Page Cheat Sheet（中英對照）
+
+
+英文關鍵詞
+中文
+考試必記一句
+
+
+
+Morphogenesis
+形態發生
+自然修補藍圖
+
+
+Gastrulation
+原腸形成
+出現 primitive streak + 3層
+
+
+Ectoderm
+外胚層
+皮膚＋神經
+
+
+Mesoderm
+中胚層
+肌肉＋骨＋血管
+
+
+Endoderm
+內胚層
+腸肺肝胰
+
+
+EMT
+上皮-間質轉化
+細胞變「爬」模式
+
+
+Vasculogenesis
+原位血管發生
+早期胚胎
+
+
+Angiogenesis
+血管新生
+之後分支
+
+
+Cadherin
+鈣黏蛋白
+細胞-細胞，要Ca²⁺
+
+
+Integrin
+整聯蛋白
+細胞-基質，雙向信號
+
+
+English Version BelowTopic 1 – MorphogenesisBig Picture (1 sentence + mind map in text)Morphogenesis is the developmental process shaping pattern formation, body plan, and symmetry in organisms, crucial for tissue engineering to mimic natural repair.Mind map: Morphogenesis → Definition (Morphology + Generation) → Cascade (Pattern Formation → Body Plan → Bilateral Symmetry → Adult Form) → Importance (Natural Selection → Optimal Function → Tissue Repair Mechanisms)
+Must-Know Facts (max 12 bullet points)
+Derived from “morphology” and “generation” 🔴
+Involves pattern formation, body plan establishment, and mirror-image symmetry in musculoskeletal structures 🔴
+Key for tissue engineering as it incorporates natural repair mechanisms for damaged tissues 🟢
+Considers cell origins for organ formation 🟢
+Focuses on cell-environment interactions (ECM and neighboring cells) 🔵
+Involves growth factors and their interrelationships in organ formation 🟢
+Examines mechanisms inducing undifferentiated precursors to organ-specific cells 🔵
+Result of natural selection over millions of years for optimal adaptation 🟢
+Essential for repairing non-self-repairing tissues 🔵
+Human embryo adopts planar morphology during gastrulation 🟢
+Primitive streak forms via delamination of mesodermal cells 🔴
+Nodal signaling creates morphogenic gradients 🟢
+
+Key Formulas &#x2F; Diagrams (use code blocks)Morphogenic Gradient (Nodal Signaling):High Nodal at Node --&gt; Decreasing Concentration with DistanceEpiblast (proximal) --&gt; Node Localization --&gt; Gradient Formation
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Aspect
+Epithelial Cells (X)
+Mesenchymal Cells (Y)
+
+
+
+Arrangement
+In sheets&#x2F;tubes, tightly connected
+Unconnected, independent units
+
+
+Function
+Protection, shape maintenance
+Migration, individual operation
+
+
+Polarity
+Apical-basal polarity
+Lack of polarity
+
+
+Adhesion
+Strong cell-cell (cadherins)
+Loose, via cadherins&#x2F;ECM
+
+
+Common Mistakes &amp; Examiner Traps
+Confusing morphogenesis with simple cell division; trap: Questions asking to differentiate from cleavage (morphogenesis involves pattern and symmetry, not just mass increase)
+Overlooking importance in tissue engineering; mistake: Assuming it’s only embryonic, ignore repair applications
+Misidentifying morphogenic gradients as uniform; trap: Diagrams without distance-dependent concentration
+
+Mnemonics &#x2F; Memory Hooks
+MORPH: Millions Of Years Refine Patterns Holistically (for natural selection importance)
+Things to Consider: O-I-G-M (Origin of cells, Interaction with environment, Growth factors, Mechanisms of specialization)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)What is morphogenesis and why is it important in tissue engineering?  
+
+Morphogenesis is the developmental cascade of pattern formation, body plan establishment, and bilateral symmetry culminating in adult form; it’s vital as tissue formation results from natural selection for optimal function, aiding incorporation of repair mechanisms in engineering non-self-repairing tissues.
+
+Explain nodal signaling in embryonic disk.  
+
+Nodal (BMP4 family) is expressed proximally in epiblast, localizes to node, creating a descending gradient where highest levels are at node, decreasing with distance to form morphogenic gradient.
+
+Topic 2 – Embryonic Development StagesBig Picture (1 sentence + mind map in text)Embryonic development progresses from zygote to gastrulation, establishing germ layers for organ formation.Mind map: Zygote → Cleavage (Blastomeres → Morula) → Compaction → Blastocyst (Trophectoderm + Inner Cell Mass) → Gastrulation (Primitive Streak → Germ Layers: Ectoderm&#x2F;Mesoderm&#x2F;Endoderm)
+Must-Know Facts (max 12 bullet points)
+Zygote: Fertilized oocyte 🔴
+Cleavage: Divisions without growth, increases cell number, blastomeres totipotent 🟢
+Morula: 8-cell stage, first differentiation, compaction 🔴
+Blastocyst: Forms prior to implantation, inner cell mass becomes epiblast 🟢
+Gastrulation: Establishes 3 germ layers (ectoderm, endoderm, mesoderm) 🔵
+Human embryo: Planar morphology, amniotic cavity, yolk sac 🔴
+Primitive endoderm proliferates to form yolk sac 🟢
+Extraembryonic membranes: Amnion (fluid environment), yolk sac (RBC formation) 🟢
+Implantation in uterine wall after blastocyst stage 🔴
+First differentiation at morula stage 🔵
+Trophectoderm mediates implantation and placenta formation 🟢
+Umbilical cord connects embryo to placenta 🔴
+
+Key Formulas &#x2F; Diagrams (use code blocks)Embryonic Stages Timeline:Fertilization --&gt; Zygote --&gt; 1st/2nd Division --&gt; Morula (16 cells) --&gt; Blastocyst --&gt; ImplantationGastrulation: Epiblast --&gt; Primitive Streak --&gt; Germ Layers
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Stage
+Pre-Gastrulation (X)
+Gastrulation (Y)
+
+
+
+Structure
+Zygote to blastocyst, spherical
+Planar disk, primitive streak
+
+
+Differentiation
+Totipotent to pluripotent
+3 germ layers established
+
+
+Key Event
+Cleavage, compaction
+Specification of ecto&#x2F;endo&#x2F;meso
+
+
+Outcome
+Implantation prep
+Adult organ precursors
+
+
+Common Mistakes &amp; Examiner Traps
+Mixing morula and blastocyst; trap: Questions on cell potency (morula blastomeres totipotent, blastocyst pluripotent)
+Forgetting extraembryonic roles; mistake: Assuming all structures embryonic
+Incorrect sequence; trap: Timeline diagrams with wrong order
+
+Mnemonics &#x2F; Memory Hooks
+Z-C-M-B-G: Zygote-Cleavage-Morula-Blastocyst-Gastrulation
+Germ Layers: Every Monday Evening (Ectoderm-Mesoderm-Endoderm)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)Describe cleavage and its outcome.  
+
+Cleavage: Zygote divisions without growth, producing totipotent blastomeres; increases cell number without mass, leading to morula.
+
+What occurs during gastrulation?  
+
+Subsequent steps establish proper structure for 3 germ layers (ectoderm, endoderm, mesoderm) via primitive streak formation.
+
+Topic 3 – Germ Layers and Tissue OriginsBig Picture (1 sentence + mind map in text)Germ layers (ectoderm, mesoderm, endoderm) originate during gastrulation and give rise to specific tissues and organs.Mind map: Gastrulation → Ectoderm (Skin&#x2F;Nervous System) → Mesoderm (Muscles&#x2F;Connective Tissue) → Endoderm (Digestive&#x2F;Respiratory Organs)
+Must-Know Facts (max 12 bullet points)
+Ectoderm: Skin epidermis, hair, nails, sweat glands, nervous system, retina, lens, cornea, inner ear 🔴
+Mesoderm: All muscles, dermis, connective tissue, bone, cartilage, blood vessels, kidneys, reproductive organs 🟢
+Endoderm: Lining of digestive tract, trachea, bronchi, lungs, liver, pancreas, thyroid, parathyroid, thymus, urinary bladder 🔴
+Origin from primitive streak and node during gastrulation 🟢
+Node as organizing center 🔵
+Morphogenic gradient via Nodal signaling 🟢
+Primitive streak thickens ectoderm midline via mesoderm delamination 🔴
+Three definitive germ layers construct adult organism 🟢
+Trophoblast contiguous with ectoderm as trophectoderm 🔴
+Yolk sac from primitive endoderm 🟢
+Amniotic cavity between epiblast and trophoblast 🔴
+Human development video illustrates stages 🟢
+
+Key Formulas &#x2F; Diagrams (use code blocks)Germ Layers Origins:Ectoderm --&gt; Neural/SkinMesoderm --&gt; Musculo-Skeletal/VascularEndoderm --&gt; Internal Linings/Glands
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Germ Layer
+Ectoderm (X)
+Endoderm (Y)
+
+
+
+Origin
+Outer layer
+Inner layer
+
+
+Tissues
+Skin, nerves, eyes
+Digestive tract, lungs, glands
+
+
+Examples
+Brain, spinal cord
+Liver, pancreas
+
+
+Function
+Protection, sensation
+Absorption, secretion
+
+
+Common Mistakes &amp; Examiner Traps
+Misassigning tissues; trap: Kidney from endoderm (actually mesoderm)
+Confusing primitive vs definitive layers; mistake: Primitive endoderm as definitive
+Ignoring mesoderm’s broad role; trap: Questions on blood vessels (mesoderm)
+
+Mnemonics &#x2F; Memory Hooks
+Ecto: External (Skin&#x2F;Eyes&#x2F;Nerves)
+Meso: Middle (Muscles&#x2F;Bones&#x2F;Blood)
+Endo: Internal (Guts&#x2F;Glands&#x2F;Lungs)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)List tissues from mesoderm.  
+
+All muscles, dermis of skin, connective tissue, bone, cartilage, blood vessels, kidneys, reproductive organs.
+
+What is the role of the node in germ layer formation?  
+
+Anterior-most tip of primitive streak, functions as organizing center for morphogenic gradients.
+
+Topic 4 – Epithelial-Mesenchymal Transition (EMT)Big Picture (1 sentence + mind map in text)EMT&#x2F;MET involves cellular changes in division, shape, migration, growth, and secretion for tissue morphogenesis.Mind map: EMT → Loss of Cell-Cell Adhesion → Gain Cell-ECM Adhesion → Polarity Change → Motility&#x2F;Invasion → Examples (Condensation&#x2F;Shape Change)
+Must-Know Facts (max 12 bullet points)
+Epithelial: Sheets&#x2F;tubes, tightly connected, polarity 🔴
+Mesenchymal: Unconnected, independent, no polarity 🟢
+EMT accompanies morphogenesis with changes in division direction&#x2F;number 🔵
+Cell shape changes (e.g., cobblestone to acini in MCF-10A) 🟢
+Cell migration&#x2F;movement 🔴
+Cell growth&#x2F;death 🟢
+Secretion changes 🔵
+Example: Vascular mesenchymal cell aggregation (condensation) 🔴
+MCF-10A on Matrigel forms acini 🟢
+Lumen formation via cell death in acini 🔴
+Polarity dependent on cadherins 🟢
+Occurs in wound healing for alignment 🔵
+
+Key Formulas &#x2F; Diagrams (use code blocks)EMT Process:Epithelial (Polar, Tight) --&gt; Transition (Shape/Migration Changes) --&gt; Mesenchymal (Loose, Mobile)Reverse: MET
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Process
+EMT (X)
+MET (Y)
+
+
+
+Change
+Epithelial to mesenchymal
+Mesenchymal to epithelial
+
+
+Adhesion
+Lose cell-cell, gain cell-ECM
+Gain cell-cell, lose cell-ECM
+
+
+Polarity
+Lose apical-basal
+Gain apical-basal
+
+
+Example
+Wound healing invasion
+Tissue stabilization
+
+
+Common Mistakes &amp; Examiner Traps
+Confusing EMT with apoptosis; trap: Lumen formation questions (via death, not just hollowing)
+Overlooking examples; mistake: Assuming all cells undergo EMT equally
+Misidentifying polarity role; trap: Cadherin dependency in alignment
+
+Mnemonics &#x2F; Memory Hooks
+EMT: Every Migration Transforms (Division&#x2F;Shape&#x2F;Movement&#x2F;Growth&#x2F;Secretion)
+5 Changes: Di-Sha-Mi-Gro-Se (Direction&#x2F;Shape&#x2F;Migration&#x2F;Growth&#x2F;Secretion)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)Describe EMT changes.  
+
+
+Direction&#x2F;number of divisions; 2. Shape changes; 3. Movement&#x2F;migration; 4. Growth&#x2F;death; 5. Membrane&#x2F;secretion changes.
+
+
+Explain MCF-10A example.  
+
+At confluence, cobblestone; in 3D Matrigel, proliferate to clusters then acini with polarized outer layer and inner cell death for lumen.
+
+Topic 5 – Blood Vessel DevelopmentBig Picture (1 sentence + mind map in text)Blood vessels form via vasculogenesis and angiogenesis to meet embryonic needs by third week.Mind map: Vasculogenesis (In Situ Endothelial Formation → Network → Stabilization) → Angiogenesis (Sprouting from Existing) → Structure (Adventitia&#x2F;Media&#x2F;Intima) → Lumen (Hollowing&#x2F;Cord)
+Must-Know Facts (max 12 bullet points)
+Starts by third gestational week due to diffusion limits 🔴
+Two processes: Vasculogenesis (in situ in non-vascularized tissue) 🟢
+Angiogenesis (new vessels from existing) 🔵
+Vessel walls: Adventitia, media, intima (capillaries thin endothelium) 🟢
+Linked to heart development 🔴
+Initial network: Veins&#x2F;arteries + plexus 🟢
+Growth factors stabilize walls, recruit pericytes&#x2F;SMCs 🔵
+Blood flow essential for proper development 🔴
+Endothelial tube on fibronectin lines (30μm wide) 🟢
+Lumen models: Cell hollowing (vacuoles coalesce) or cord hollowing (shape changes) 🔴
+Cord hollowing more feasible for vasculogenesis 🟢
+Luminal cell death alternative mechanism 🔵
+
+Key Formulas &#x2F; Diagrams (use code blocks)Vessel Formation:Vasculogenesis --&gt; Endothelial Cells --&gt; Tube --&gt; Mural Cells (Pericytes/SMCs)Lumen: Intracellular Vacuoles --&gt; Coalesce --&gt; Interconnect
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Process
+Vasculogenesis (X)
+Angiogenesis (Y)
+
+
+
+Location
+Non-vascularized tissue
+From existing vessels
+
+
+Mechanism
+In situ endothelial formation
+Sprouting&#x2F;branching
+
+
+Stage
+Early embryo, linked to heart
+Later growth&#x2F;remodeling
+
+
+Outcome
+Initial network (veins&#x2F;arteries&#x2F;plexus)
+Expanded vasculature
+
+
+Common Mistakes &amp; Examiner Traps
+Confusing vasculogenesis with angiogenesis; trap: Initial vs expansion questions
+Ignoring flow role; mistake: Assuming vessels develop without hemodynamics
+Wrong lumen model; trap: Assuming only hollowing (evidence for cord)
+
+Mnemonics &#x2F; Memory Hooks
+V-A: Vasculogenesis (Virgin Areas) vs Angiogenesis (Add to Existing)
+Lumen: Hollow Cords Vacate (Hollowing&#x2F;Cord&#x2F;Vacuoles)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)Differentiate vasculogenesis and angiogenesis.  
+
+Vasculogenesis: In situ endothelial formation in non-vascularized tissue, initial network; Angiogenesis: New endothelium from existing vessels.
+
+Describe lumen formation models.  
+
+Cell hollowing: Vacuoles coalesce and interconnect; Cord hollowing: Packed cells change shape, break junctions for extracellular lumen.
+
+Topic 6 – Branching MorphogenesisBig Picture (1 sentence + mind map in text)Branching morphogenesis creates complex structures like lungs via inductive chemicals and inhibitors.Mind map: Traditional Model (FGF10 Induce → Shh&#x2F;BMP4 Inhibit) → Types (Domain&#x2F;Orthogonal&#x2F;Planar) → Reaction-Diffusion (Activator&#x2F;Inhibitor → Patterns)
+Must-Know Facts (max 12 bullet points)
+Traditional: FGF10 inductive, Shh&#x2F;BMP4&#x2F;Sprouty inhibit for branching 🔴
+Lung types: Domain, orthogonal, planar 🟢
+Reaction-diffusion: Turing’s activator-inhibitor system 🔵
+Activator: BMP-2 (postulated); Inhibitor: MGP 🟢
+Equations involve diffusion, reaction, chemotaxis 🔴
+Applications: Pigment distribution, hair follicles 🟢
+Domain branching: Low inhibitor consumption 🔵
+Orthogonal: High consumption 🔴
+Planar: With boundary effect 🟢
+Simulation matches lung anatomy 🔵
+Alan Turing: Mathematical biology pioneer 🔴
+System: Pair activator-inhibitor with cells 🟢
+
+Key Formulas &#x2F; Diagrams (use code blocks)Reaction-Diffusion Equations:∂u/∂t = D_u ∇²u + γ (nu² / (1 + ku² v) - u + c)∂v/∂t = D_v ∇²v + γ (nu² - v + e)∂n/∂t = D_n ∇²n - ∇ · (χ n ∇u) + r n (1 - n / k_n) + [u / (1 + u)] n
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Type
+Domain Branching (X)
+Orthogonal Branching (Y)
+
+
+
+Inhibitor Consumption
+Low
+High
+
+
+Morphology
+Along surface
+Perpendicular rotation
+
+
+Simulation
+Matches early lung
+Matches mid-lung
+
+
+Switch
+N&#x2F;A
+To planar with boundary
+
+
+Common Mistakes &amp; Examiner Traps
+Ignoring Turing’s role; trap: History questions on models
+Misapplying equations; mistake: Forgetting cell term
+Confusing branch types; trap: Lung anatomy diagrams
+
+Mnemonics &#x2F; Memory Hooks
+Branch Types: DOP (Domain-Orthogonal-Planar)
+Turing: Turing’s Universal Reaction Inhibits Natural Growth (for activator-inhibitor)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)Explain traditional branching model.  
+
+FGF10 as inductive chemical; Shh, BMP4, Sprouty inhibit FGF10, leading to localized branching.
+
+Describe reaction-diffusion in branching.  
+
+Activator (BMP-2) and inhibitor (MGP) system with cells; diffusion&#x2F;reaction create patterns like lung branches.
+
+Topic 7 – Left-Right AsymmetryBig Picture (1 sentence + mind map in text)Left-right asymmetry arises from cellular chirality and cilia to establish organ sidedness.Mind map: LR Asymmetry → Cilia (Node Flow → Gradient) → Planar Chirality (Epithelium → Rotation) → Examples (Heart&#x2F;Fiber → Twins&#x2F;Mirror Imaging)
+Must-Know Facts (max 12 bullet points)
+Prominent from microscopic to macroscopic levels 🔴
+Cilia at node generate leftward flow for sidedness 🟢
+Flow sets morphogen gradient or activation 🔵
+Planar cell polarity orients cilia 🔴
+Not solely cilia; early twins show mirror imaging 🟢
+Single cell chirality: BDM induces counter-clockwise torsion 🔵
+Hindgut rotation driven by epithelial planar chirality 🔴
+Vascular mesenchymal cells form chiral structures on patterns 🟢
+Skeletal myogenesis: Chiral orientation before fusion 🔵
+Myotubes on wide grooves show intense contractions 🔴
+Engineering: Actin striation in myotubes 🟢
+Twins: Book-ending defects suggest pre-cilia chirality 🔵
+
+Key Formulas &#x2F; Diagrams (use code blocks)LR Establishment:Node Cilia --&gt; Leftward Flow --&gt; Morphogen Gradient --&gt; AsymmetryCell Chirality: Counter-Clockwise Torsion --&gt; Organ Sidedness
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Mechanism
+Cilia Flow (X)
+Cell Chirality (Y)
+
+
+
+Level
+Multicellular (node)
+Single cell
+
+
+Example
+Embryo-wide asymmetry
+Zygote torsion, hindgut
+
+
+Dependency
+Fluid flow
+Intrinsic polarity
+
+
+Evidence
+Science mag diagrams
+BDM treatment
+
+
+Common Mistakes &amp; Examiner Traps
+Assuming only cilia; trap: Twin questions (not 100% identical)
+Overlooking single cell role; mistake: All asymmetry post-gastrulation
+Confusing torsion direction; trap: BDM timing effects
+
+Mnemonics &#x2F; Memory Hooks
+LR: Leftward Rotation (Cilia flow)
+Chirality: Cells Have Intrinsic Rotation Always Leading Inward (for torsion)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)How do cilia establish LR asymmetry?  
+
+Node cilia generate leftward fluid flow, setting extracellular morphogen gradient or differential activation.
+
+Explain single cell chirality in asymmetry.  
+
+BDM treatment post-fertilization induces counter-clockwise torsion in zygotes, contributing to LR before cilia.
+
+Topic 8 – Cell Adhesion MoleculesBig Picture (1 sentence + mind map in text)Cell adhesion via CAMs like cadherins, integrins, selectins mediates cell-cell&#x2F;matrix interactions for tissue formation.Mind map: Adhesion → Families (Cadherins → Integrins → Selectins → Ig CAMs) → Types (Homotypic&#x2F;Heterotypic) → Functions (Junctions&#x2F;Signaling&#x2F;Rolling)
+Must-Know Facts (max 12 bullet points)
+Four families: Cadherins (Ca-dependent, cell-cell), Ig CAMs (Ca-independent), Integrins (cell-matrix), Selectins (leukocyte rolling) 🔴
+Homotypic: Same molecules; Heterotypic: Different 🟢
+Cadherins: E (epithelial), N (neural), P (placenta); Ca-binding domain 🔵
+Integrins: αβ heterodimers, 18α&#x2F;8β, mechanotransducers, bidirectional signaling 🔴
+Selectins: L (leukocytes), E (ECs), P (platelets&#x2F;ECs); Ca-dependent carbohydrate-binding 🟢
+Focal adhesions: Concentrated sites via integrins 🔵
+In wound healing: Cadherin-dependent polarity 🔴
+Leukocyte rolling: Selectin-mediated transient adhesion 🟢
+Extravasation: Selectin arrest + integrin adhesion 🔵
+Lung-on-chip: Reconstitutes alveolar-capillary interface 🔴
+Inflammation: Neutrophil extravasation via cytokines&#x2F;bacteria 🟢
+Cell-cell vs cell-substrate adhesion crucial for engineering 🔵
+
+Key Formulas &#x2F; Diagrams (use code blocks)Integrin Conformation:Low Affinity (Folded, Clasped Tails) &lt;--&gt; High Affinity (Straight, Separated)Cadherin: Transmembrane --&gt; Extracellular Ca-Binding --&gt; Homotypic Dimer
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Molecule
+Cadherins (X)
+Integrins (Y)
+
+
+
+Binding
+Cell-cell, Ca-dependent
+Cell-matrix, bidirectional
+
+
+Structure
+Transmembrane, homotypic
+αβ heterodimer, tails ~50aa
+
+
+Examples
+E-cadherin (epithelium)
+α1β1 (collagen)
+
+
+Function
+Junctions, polarity
+Focal adhesions, signaling
+
+
+Common Mistakes &amp; Examiner Traps
+Confusing cadherins with integrins; trap: Binding types (cell-cell vs matrix)
+Forgetting Ca role; mistake: Cadherins work without Ca (dimer fails)
+Misunderstanding selectin rolling; trap: Permanent vs transient adhesion
+
+Mnemonics &#x2F; Memory Hooks
+CAM Families: C-I-S-I (Cadherins-Integrins-Selectins-Ig)
+Integrin: Inside-Out, Outside-In (Bidirectional signaling)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)Compare cadherins and integrins.  
+
+Cadherins: Ca-dependent cell-cell adhesion, homotypic, e.g., E-cadherin; Integrins: Cell-matrix, αβ, mechanotransducers, bidirectional.
+
+Describe selectin-mediated rolling.  
+
+Transient adhesion under flow; L-selectin on leukocytes binds PSGL-1 on ECs, leading to arrest then integrin-mediated transmigration.
+
+Topic 9 – Extracellular Matrix (ECM)Big Picture (1 sentence + mind map in text)ECM provides structural support and signaling via proteins, GAGs, and glycoproteins surrounding cells.Mind map: ECM → Components (Proteins → GAGs → Glycoproteins) → Basal Lamina (Sheet 60-120nm) → Types (Collagen&#x2F;Laminin&#x2F;Elastin&#x2F;Fibronectin)
+Must-Know Facts (max 12 bullet points)
+3D network of fibers in hydrated gel 🔴
+Secreted locally by cells, assembles scaffold for attachment&#x2F;proliferation 🟢
+Cells modify via enzymes&#x2F;load 🔵
+Components: Proteins (collagen&#x2F;elastin&#x2F;laminin), GAGs (chondroitin&#x2F;heparin), Proteoglycans (fibrinogen) 🔴
+Basal lamina: 60-120nm sheet, surrounds epithelia, important in repair&#x2F;embryogenesis 🟢
+Basement membrane: Basal lamina + collagen VI + reticular tissue 🔵
+Collagen: Main strength, 25-35% body protein, triple helix (Type I: 2α1+1α2) 🔴
+Type IV: In basal lamina, 7S&#x2F;middle&#x2F;NC1 domains, forms hexamers&#x2F;tetramers 🟢
+Laminin: Networks in basal lamina, binds cells&#x2F;integrins, for stem cell culture 🔵
+Elastin: Elasticity, stretches 5x, interwoven with collagen 🔴
+Fibronectin: Binds integrins&#x2F;collagen&#x2F;fibrin, soluble (plasma) or insoluble (cellular) 🟢
+Wrinkle: Broken elastin replaced by collagen, looser&#x2F;stiffer skin 🔵
+
+Key Formulas &#x2F; Diagrams (use code blocks)Collagen Structure:Polypeptide Chains --&gt; Triple Helix --&gt; Fibrils (Heterotypic, e.g., I+VI)Basal Lamina: Laminin Networks + Type IV Collagen + Proteoglycans
+
+Comparison Table (“X vs Y” in proper Markdown table)
+
+
+Component
+Collagen (X)
+Elastin (Y)
+
+
+
+Function
+Strength, rigidity
+Elasticity, stretch
+
+
+Structure
+Triple helix fibrils
+Hydrophobic, 750aa
+
+
+Location
+Tendons, ligaments
+Lung, vessels, bladder
+
+
+In Aging
+Maintains integrity
+Degradation causes wrinkles
+
+
+Common Mistakes &amp; Examiner Traps
+Confusing basal lamina with basement; trap: Thickness&#x2F;composition (lamina 60-120nm, basement includes collagen layer)
+Misidentifying collagen types; mistake: Type IV as fibrillar (actually network-forming)
+Overlooking fibronectin types; trap: Soluble vs insoluble roles
+
+Mnemonics &#x2F; Memory Hooks
+ECM: Extra Cellular Material (Proteins-GAGs-Glycoproteins)
+Collagen Types: I Fibril, IV Basal (1-Fiber, 4-Foundation)
+
+Past Exam Questions + Model Answers (use &gt; blockquote for answers)What is ECM composition?  
+
+Proteins (collagen, elastin, laminin), GAGs (chondroitin, heparin), glycoproteins&#x2F;proteoglycans (fibronectin, fibrinogen).
+
+Describe Type IV collagen structure.  
+
+Alpha-chains with 7S, triple-helical, NC1 domains; two assemble to NC1 hexamer, four to 7S tetramer.
+
+Active Recall Bank
+What is morphogenesis? _____
+Define cleavage. _____
+Name the 3 germ layers. _____
+What does ectoderm form? _____
+Describe EMT. _____
+Differentiate vasculogenesis from angiogenesis. _____
+What is reaction-diffusion mechanism? _____
+How do cilia contribute to LR asymmetry? _____
+Name 4 CAM families. _____
+What is integrin function? _____
+Define basal lamina. _____
+Main ECM component for strength? _____
+Laminin role in basal lamina? _____
+Elastin vs collagen in skin? _____
+Fibronectin types? _____
+Primitive streak formation? _____
+Nodal signaling gradient? _____
+Example of cell shape change? _____
+Lumen formation models? _____
+Branching types in lung? _____
+
+15-Minute Mock Exam
+Explain the importance of morphogenesis in tissue engineering.  
+
+It’s a process from natural selection for optimal tissue function; incorporating mechanisms aids repair of non-self-repairing tissues.
+
+
+Describe gastrulation process.  
+
+Establishes 3 germ layers (ecto&#x2F;endo&#x2F;meso) via primitive streak in planar embryo with amniotic cavity and yolk sac.
+
+
+Compare epithelial and mesenchymal cells.  
+
+Epithelial: Tightly connected sheets, polar; Mesenchymal: Loose independent units, non-polar.
+
+
+What are the two lumen formation models?  
+
+Cell hollowing (vacuoles coalesce); Cord hollowing (shape changes break junctions).
+
+
+Explain reaction-diffusion in branching.  
+
+Activator-inhibitor pair (e.g., BMP-2&#x2F;MGP) with diffusion&#x2F;reaction creates patterns like branches.
+
+
+How is LR asymmetry established beyond cilia?  
+
+Single cell chirality (torsion) and planar chirality (epithelium rotation) contribute, as seen in twins.
+
+
+Differentiate cadherins and selectins.  
+
+Cadherins: Ca-dependent cell-cell junctions; Selectins: Ca-dependent carbohydrate-binding for leukocyte rolling.
+
+
+What is ECM and its components?  
+
+Non-cellular network for support&#x2F;signaling; proteins (collagen), GAGs, glycoproteins (fibronectin).
+
+
+
+One-Page Cheat Sheet Summary
+
+
+Topic
+Key Points
+
+
+
+Morphogenesis
+Pattern&#x2F;body plan&#x2F;symmetry; Importance: Repair mechanisms
+
+
+Embryonic Stages
+Zygote → Cleavage → Morula → Blastocyst → Gastrulation
+
+
+Germ Layers
+Ecto: Skin&#x2F;nerves; Meso: Muscles&#x2F;bones; Endo: Guts&#x2F;glands
+
+
+EMT
+Epithelial → Mesenchymal: Shape&#x2F;migration changes
+
+
+Blood Vessels
+Vasculogenesis (in situ); Angiogenesis (sprout); Lumen: Hollow&#x2F;cord
+
+
+Branching
+FGF10 induce; Types: Domain&#x2F;Orthogonal&#x2F;Planar; Turing RD
+
+
+LR Asymmetry
+Cilia flow; Cell chirality: Torsion&#x2F;rotation
+
+
+Adhesion
+Cadherins (cell-cell); Integrins (matrix); Selectins (rolling)
+
+
+ECM
+Collagen (strength); Laminin (networks); Elastin (stretch); Fibronectin (binding)
+
+
+]]></content>
+      <categories>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Tissue Engineering</category>
+      </categories>
+      <tags>
+        <tag>Education</tag>
+        <tag>biomedical engineering</tag>
+        <tag>Tissue Engineering</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>BME 2104 Tissue Engineering – 4  </title>
     <url>/posts/a1205bc2.html</url>
     <content><![CDATA[BME 2104 Tissue Engineering – 4Lecture Overview
@@ -13977,960 +14972,6 @@ Active Recall Answers: 1. Gas foaming(+PL), melt molding, freeze-drying 2. Gas f
       <tags>
         <tag>biomedical engineering</tag>
         <tag>Exam Notes</tag>
-        <tag>Tissue Engineering</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>BME 2104 Tissue Engineering – 3</title>
-    <url>/posts/e7d9343d.html</url>
-    <content><![CDATA[BME 2104 Tissue Engineering – 3Exam Overview
-Top 8 topics that appear every year: Morphogenesis, Embryonic Development Stages, Germ Layers and Tissue Origins, Epithelial-Mesenchymal Transition, Blood Vessel Development, Branching Morphogenesis, Cell Adhesion Molecules, Extracellular Matrix Components
-Colour code: 🔴 Memorise | 🟢 Understand | 🔵 Apply
-每年必考 8 大重點：Morphogenesis、胚胎早期發育、Gastrulation 同三胚層、EMT、血管生成、Branching Morphogenesis、細胞黏附分子、細胞外基質 ECM  
-顏色標記：🔴 死記 | 🟢 明白原理 | 🔵 要會應用同畫圖
-
-Topic 1 – Morphogenesis 形態發生Big Picture形態發生就係由受精卵變成有形有體嘅過程，係大自然百萬年演化出嚟嘅最佳「修補藍圖」，組織工程學要抄佢功課先至做到真正修復。
-Must-Know Facts（記晒呢12粒）
-字源：Morphology（形態）+ Generation（生成）🔴
-定義：Pattern formation + Body plan + 左右對稱（mirror-image bilateral symmetry）→ 成人形態🔴
-點解同組織工程有關？因為自然修補機制係經過百萬年優化，抄佢最穩陣🔵
-要考慮嘅四樣嘢（OIGM）：
-Origin 細胞來源
-Interaction 細胞同ECM&#x2F;鄰居互動
-Growth factors 生長因子
-Mechanisms 點樣令未分化細胞變專門細胞🔴
-
-
-
-Mnemonics（廣東話記憶法）O-I-G-M → 「愛（O）姨（I）姑（G）媽（M）」＝Origin-Interaction-Growth factors-Mechanisms
-Topic 2 – Embryonic Development Stages 胚胎早期發育Big Picture受精卵 → 卵裂 → 桑椹胚 → 囊胚 → 著床 → 原腸形成（三胚層出現）
-Must-Know Facts
-Zygote 受精卵 → Cleavage 卵裂（唔長大，只係分多粒細細胞，仍然全能 totipotent）🔴
-Morula 桑椹胚（8-cell開始壓實 compaction）
-Blastocyst 囊胚：外層 Trophectoderm（變胎盤），內層 Inner cell mass（變嬰兒）
-Gastrulation 原腸形成：出現 Primitive streak 原條 + Node（最前嘅 organizer）
-Human 特有：平面盤狀（planar）+ 羊膜腔 + 卵黃囊
-
-順序記憶（廣東話）「精（Zygote）→裂（Cleavage）→桑（Morula）→囊（Blastocyst）→條（Primitive streak）→三層」
-Topic 3 – Germ Layers 三胚層來源表（死記表）
-
-
-胚層
-主要組織（廣東話記憶）
-
-
-
-Ectoderm 外胚層
-皮膚、頭髮、神經系統、眼角膜、牙釉質
-
-
-Mesoderm 中胚層
-所有肌肉、骨、軟骨、血管、心臟、腎、皮膚真皮層
-
-
-Endoderm 內胚層
-消化道、肺襯裏、肝、胰、甲狀腺、膀胱
-
-
-記憶法：外中內 → 「外神經、中肌肉、內腸肺」
-Topic 4 – Epithelial-Mesenchymal Transition (EMT) 上皮-間質轉化Big Picture上皮細胞（成張貼實）↔ 間質細胞（四處走）嘅轉變，係所有組織塑形嘅核心機制
-
-
-
-特點
-Epithelial 上皮
-Mesenchymal 間質
-
-
-
-形態
-鋪石樣（cobblestone）
-紡錘形、會爬
-
-
-極性
-有頂-底極性
-無極性
-
-
-黏附
-緊黏（E-cadherin）
-鬆散（N-cadherin）
-
-
-行為
-保護、屏障
-遷移、入侵
-
-
-5大變化（考試最愛問）：  
-
-細胞分裂方向改變  
-細胞形狀變  
-細胞遷移  
-生長&#x2F;死亡  
-分泌改變
-
-Topic 5 – Blood Vessel Development 血管發育Big Picture第三週因為擴散唔夠用，要自己起血管網
-
-
-
-方式
-Vasculogenesis 原位血管發生
-Angiogenesis 血管新生
-
-
-
-發生位置
-無血管區直接起
-由已有血管長枝
-
-
-代表時間
-早期胚胎
-之後生長&#x2F;傷口癒合
-
-
-考試陷阱
-初生血管網＝Vasculogenesis
-之後分支＝Angiogenesis
-
-
-Lumen 形成兩大模型：  
-
-Cell hollowing（細胞自己挖空）  
-Cord hollowing（細胞排隊再拆黏附）← 近年證據多數支持呢個
-
-Topic 6 – Branching Morphogenesis 分支形態發生（肺&#x2F;腎常見）Big PictureFGF10 誘導 + Shh&#x2F;BMP4 抑制 → 形成分支最新解釋：Turing 反應-擴散模型（activator BMP-2 + inhibitor MGP）
-三種肺分支模式：
-
-Domain branching（低抑制物消耗）
-Orthogonal branching（高抑制物消耗）
-Planar branching（邊界效應）
-
-Topic 7 – Left-Right Asymmetry 左右不對稱Big Picture點解心臟喺左邊？唔係純粹隨機！
-兩大機制：
-
-Node 纖毛左掃流 → 形態素梯度
-單細胞手性（chirality）← 連雙胞胎都可能相反，證明好早期已有
-
-Topic 8 – Cell Adhesion Molecules 細胞黏附分子（死記表）
-
-
-分子
-主要功能
-例子
-需唔需要 Calcium
-
-
-
-Cadherins
-細胞-細胞（同型）
-E-cadherin（上皮）
-要
-
-
-Integrins
-細胞-基質（雙向信號）
-αvβ3
-唔要
-
-
-Selectins
-白血球滾動
-P&#x2F;E&#x2F;L-selectin
-要
-
-
-Ig-CAMs
-細胞-細胞（異型都得）
-N-CAM
-唔要
-
-
-Topic 9 – Extracellular Matrix (ECM) 細胞外基質死記成分表
-Collagen I（強度，最多）
-Elastin（彈性，肺&#x2F;血管&#x2F;皮膚）
-Laminin（基底膜網絡，維持幹細胞）
-Fibronectin（黏integrin，兩種：血漿型&#x2F;細胞型）
-Type IV Collagen（基底膜專用，形成網）
-
-基底膜 vs 基底板：Basement membrane：Basal lamina（60-120nm）+ Type VI collagen + 網狀纖維 &#x3D; Basement membrane
-Active Recall Bank（20條快問快答，遮住答案試背）
-Morphogenesis 中文？ → 形態發生  
-三胚層順序？ → 外-中-內  
-肌肉同血管嚟自邊層？ → 中胚層  
-EMT 5大變化？ → 分裂方向、形狀、遷移、生死、分泌  
-Vasculogenesis 同 Angiogenesis 分別？ → 原位 vs 由已有血管生  
-Lumen 形成主流模型？ → Cord hollowing  
-Branching 嘅 activator 同 inhibitor？ → BMP-2 + MGP  
-左右不對稱最早期機制？ → 單細胞手性 chirality  
-E-cadherin 屬邊類黏附分子？ → Cadherin  
-Integrin 係咪要 Calcium？ → 唔要…（其餘同上）
-
-15-Minute Mock Exam（中英對照）
-用三句話解釋點解組織工程要學 Morphogenesis。  
-
-因為自然嘅修補機制係經過百萬年演化出嚟最優化，組織工程抄佢功課先做到真正再生。
-
-
-由受精卵到三胚層嘅正確順序係咩？  
-
-Zygote → Cleavage → Morula → Blastocyst → Primitive streak → Gastrulation → 三胚層
-
-
-腎同血管嚟自邊個胚層？  
-
-中胚層 Mesoderm
-
-
-
-One-Page Cheat Sheet（中英對照）
-
-
-英文關鍵詞
-中文
-考試必記一句
-
-
-
-Morphogenesis
-形態發生
-自然修補藍圖
-
-
-Gastrulation
-原腸形成
-出現 primitive streak + 3層
-
-
-Ectoderm
-外胚層
-皮膚＋神經
-
-
-Mesoderm
-中胚層
-肌肉＋骨＋血管
-
-
-Endoderm
-內胚層
-腸肺肝胰
-
-
-EMT
-上皮-間質轉化
-細胞變「爬」模式
-
-
-Vasculogenesis
-原位血管發生
-早期胚胎
-
-
-Angiogenesis
-血管新生
-之後分支
-
-
-Cadherin
-鈣黏蛋白
-細胞-細胞，要Ca²⁺
-
-
-Integrin
-整聯蛋白
-細胞-基質，雙向信號
-
-
-English Version BelowTopic 1 – MorphogenesisBig Picture (1 sentence + mind map in text)Morphogenesis is the developmental process shaping pattern formation, body plan, and symmetry in organisms, crucial for tissue engineering to mimic natural repair.Mind map: Morphogenesis → Definition (Morphology + Generation) → Cascade (Pattern Formation → Body Plan → Bilateral Symmetry → Adult Form) → Importance (Natural Selection → Optimal Function → Tissue Repair Mechanisms)
-Must-Know Facts (max 12 bullet points)
-Derived from “morphology” and “generation” 🔴
-Involves pattern formation, body plan establishment, and mirror-image symmetry in musculoskeletal structures 🔴
-Key for tissue engineering as it incorporates natural repair mechanisms for damaged tissues 🟢
-Considers cell origins for organ formation 🟢
-Focuses on cell-environment interactions (ECM and neighboring cells) 🔵
-Involves growth factors and their interrelationships in organ formation 🟢
-Examines mechanisms inducing undifferentiated precursors to organ-specific cells 🔵
-Result of natural selection over millions of years for optimal adaptation 🟢
-Essential for repairing non-self-repairing tissues 🔵
-Human embryo adopts planar morphology during gastrulation 🟢
-Primitive streak forms via delamination of mesodermal cells 🔴
-Nodal signaling creates morphogenic gradients 🟢
-
-Key Formulas &#x2F; Diagrams (use code blocks)Morphogenic Gradient (Nodal Signaling):High Nodal at Node --&gt; Decreasing Concentration with DistanceEpiblast (proximal) --&gt; Node Localization --&gt; Gradient Formation
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Aspect
-Epithelial Cells (X)
-Mesenchymal Cells (Y)
-
-
-
-Arrangement
-In sheets&#x2F;tubes, tightly connected
-Unconnected, independent units
-
-
-Function
-Protection, shape maintenance
-Migration, individual operation
-
-
-Polarity
-Apical-basal polarity
-Lack of polarity
-
-
-Adhesion
-Strong cell-cell (cadherins)
-Loose, via cadherins&#x2F;ECM
-
-
-Common Mistakes &amp; Examiner Traps
-Confusing morphogenesis with simple cell division; trap: Questions asking to differentiate from cleavage (morphogenesis involves pattern and symmetry, not just mass increase)
-Overlooking importance in tissue engineering; mistake: Assuming it’s only embryonic, ignore repair applications
-Misidentifying morphogenic gradients as uniform; trap: Diagrams without distance-dependent concentration
-
-Mnemonics &#x2F; Memory Hooks
-MORPH: Millions Of Years Refine Patterns Holistically (for natural selection importance)
-Things to Consider: O-I-G-M (Origin of cells, Interaction with environment, Growth factors, Mechanisms of specialization)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)What is morphogenesis and why is it important in tissue engineering?  
-
-Morphogenesis is the developmental cascade of pattern formation, body plan establishment, and bilateral symmetry culminating in adult form; it’s vital as tissue formation results from natural selection for optimal function, aiding incorporation of repair mechanisms in engineering non-self-repairing tissues.
-
-Explain nodal signaling in embryonic disk.  
-
-Nodal (BMP4 family) is expressed proximally in epiblast, localizes to node, creating a descending gradient where highest levels are at node, decreasing with distance to form morphogenic gradient.
-
-Topic 2 – Embryonic Development StagesBig Picture (1 sentence + mind map in text)Embryonic development progresses from zygote to gastrulation, establishing germ layers for organ formation.Mind map: Zygote → Cleavage (Blastomeres → Morula) → Compaction → Blastocyst (Trophectoderm + Inner Cell Mass) → Gastrulation (Primitive Streak → Germ Layers: Ectoderm&#x2F;Mesoderm&#x2F;Endoderm)
-Must-Know Facts (max 12 bullet points)
-Zygote: Fertilized oocyte 🔴
-Cleavage: Divisions without growth, increases cell number, blastomeres totipotent 🟢
-Morula: 8-cell stage, first differentiation, compaction 🔴
-Blastocyst: Forms prior to implantation, inner cell mass becomes epiblast 🟢
-Gastrulation: Establishes 3 germ layers (ectoderm, endoderm, mesoderm) 🔵
-Human embryo: Planar morphology, amniotic cavity, yolk sac 🔴
-Primitive endoderm proliferates to form yolk sac 🟢
-Extraembryonic membranes: Amnion (fluid environment), yolk sac (RBC formation) 🟢
-Implantation in uterine wall after blastocyst stage 🔴
-First differentiation at morula stage 🔵
-Trophectoderm mediates implantation and placenta formation 🟢
-Umbilical cord connects embryo to placenta 🔴
-
-Key Formulas &#x2F; Diagrams (use code blocks)Embryonic Stages Timeline:Fertilization --&gt; Zygote --&gt; 1st/2nd Division --&gt; Morula (16 cells) --&gt; Blastocyst --&gt; ImplantationGastrulation: Epiblast --&gt; Primitive Streak --&gt; Germ Layers
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Stage
-Pre-Gastrulation (X)
-Gastrulation (Y)
-
-
-
-Structure
-Zygote to blastocyst, spherical
-Planar disk, primitive streak
-
-
-Differentiation
-Totipotent to pluripotent
-3 germ layers established
-
-
-Key Event
-Cleavage, compaction
-Specification of ecto&#x2F;endo&#x2F;meso
-
-
-Outcome
-Implantation prep
-Adult organ precursors
-
-
-Common Mistakes &amp; Examiner Traps
-Mixing morula and blastocyst; trap: Questions on cell potency (morula blastomeres totipotent, blastocyst pluripotent)
-Forgetting extraembryonic roles; mistake: Assuming all structures embryonic
-Incorrect sequence; trap: Timeline diagrams with wrong order
-
-Mnemonics &#x2F; Memory Hooks
-Z-C-M-B-G: Zygote-Cleavage-Morula-Blastocyst-Gastrulation
-Germ Layers: Every Monday Evening (Ectoderm-Mesoderm-Endoderm)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)Describe cleavage and its outcome.  
-
-Cleavage: Zygote divisions without growth, producing totipotent blastomeres; increases cell number without mass, leading to morula.
-
-What occurs during gastrulation?  
-
-Subsequent steps establish proper structure for 3 germ layers (ectoderm, endoderm, mesoderm) via primitive streak formation.
-
-Topic 3 – Germ Layers and Tissue OriginsBig Picture (1 sentence + mind map in text)Germ layers (ectoderm, mesoderm, endoderm) originate during gastrulation and give rise to specific tissues and organs.Mind map: Gastrulation → Ectoderm (Skin&#x2F;Nervous System) → Mesoderm (Muscles&#x2F;Connective Tissue) → Endoderm (Digestive&#x2F;Respiratory Organs)
-Must-Know Facts (max 12 bullet points)
-Ectoderm: Skin epidermis, hair, nails, sweat glands, nervous system, retina, lens, cornea, inner ear 🔴
-Mesoderm: All muscles, dermis, connective tissue, bone, cartilage, blood vessels, kidneys, reproductive organs 🟢
-Endoderm: Lining of digestive tract, trachea, bronchi, lungs, liver, pancreas, thyroid, parathyroid, thymus, urinary bladder 🔴
-Origin from primitive streak and node during gastrulation 🟢
-Node as organizing center 🔵
-Morphogenic gradient via Nodal signaling 🟢
-Primitive streak thickens ectoderm midline via mesoderm delamination 🔴
-Three definitive germ layers construct adult organism 🟢
-Trophoblast contiguous with ectoderm as trophectoderm 🔴
-Yolk sac from primitive endoderm 🟢
-Amniotic cavity between epiblast and trophoblast 🔴
-Human development video illustrates stages 🟢
-
-Key Formulas &#x2F; Diagrams (use code blocks)Germ Layers Origins:Ectoderm --&gt; Neural/SkinMesoderm --&gt; Musculo-Skeletal/VascularEndoderm --&gt; Internal Linings/Glands
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Germ Layer
-Ectoderm (X)
-Endoderm (Y)
-
-
-
-Origin
-Outer layer
-Inner layer
-
-
-Tissues
-Skin, nerves, eyes
-Digestive tract, lungs, glands
-
-
-Examples
-Brain, spinal cord
-Liver, pancreas
-
-
-Function
-Protection, sensation
-Absorption, secretion
-
-
-Common Mistakes &amp; Examiner Traps
-Misassigning tissues; trap: Kidney from endoderm (actually mesoderm)
-Confusing primitive vs definitive layers; mistake: Primitive endoderm as definitive
-Ignoring mesoderm’s broad role; trap: Questions on blood vessels (mesoderm)
-
-Mnemonics &#x2F; Memory Hooks
-Ecto: External (Skin&#x2F;Eyes&#x2F;Nerves)
-Meso: Middle (Muscles&#x2F;Bones&#x2F;Blood)
-Endo: Internal (Guts&#x2F;Glands&#x2F;Lungs)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)List tissues from mesoderm.  
-
-All muscles, dermis of skin, connective tissue, bone, cartilage, blood vessels, kidneys, reproductive organs.
-
-What is the role of the node in germ layer formation?  
-
-Anterior-most tip of primitive streak, functions as organizing center for morphogenic gradients.
-
-Topic 4 – Epithelial-Mesenchymal Transition (EMT)Big Picture (1 sentence + mind map in text)EMT&#x2F;MET involves cellular changes in division, shape, migration, growth, and secretion for tissue morphogenesis.Mind map: EMT → Loss of Cell-Cell Adhesion → Gain Cell-ECM Adhesion → Polarity Change → Motility&#x2F;Invasion → Examples (Condensation&#x2F;Shape Change)
-Must-Know Facts (max 12 bullet points)
-Epithelial: Sheets&#x2F;tubes, tightly connected, polarity 🔴
-Mesenchymal: Unconnected, independent, no polarity 🟢
-EMT accompanies morphogenesis with changes in division direction&#x2F;number 🔵
-Cell shape changes (e.g., cobblestone to acini in MCF-10A) 🟢
-Cell migration&#x2F;movement 🔴
-Cell growth&#x2F;death 🟢
-Secretion changes 🔵
-Example: Vascular mesenchymal cell aggregation (condensation) 🔴
-MCF-10A on Matrigel forms acini 🟢
-Lumen formation via cell death in acini 🔴
-Polarity dependent on cadherins 🟢
-Occurs in wound healing for alignment 🔵
-
-Key Formulas &#x2F; Diagrams (use code blocks)EMT Process:Epithelial (Polar, Tight) --&gt; Transition (Shape/Migration Changes) --&gt; Mesenchymal (Loose, Mobile)Reverse: MET
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Process
-EMT (X)
-MET (Y)
-
-
-
-Change
-Epithelial to mesenchymal
-Mesenchymal to epithelial
-
-
-Adhesion
-Lose cell-cell, gain cell-ECM
-Gain cell-cell, lose cell-ECM
-
-
-Polarity
-Lose apical-basal
-Gain apical-basal
-
-
-Example
-Wound healing invasion
-Tissue stabilization
-
-
-Common Mistakes &amp; Examiner Traps
-Confusing EMT with apoptosis; trap: Lumen formation questions (via death, not just hollowing)
-Overlooking examples; mistake: Assuming all cells undergo EMT equally
-Misidentifying polarity role; trap: Cadherin dependency in alignment
-
-Mnemonics &#x2F; Memory Hooks
-EMT: Every Migration Transforms (Division&#x2F;Shape&#x2F;Movement&#x2F;Growth&#x2F;Secretion)
-5 Changes: Di-Sha-Mi-Gro-Se (Direction&#x2F;Shape&#x2F;Migration&#x2F;Growth&#x2F;Secretion)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)Describe EMT changes.  
-
-
-Direction&#x2F;number of divisions; 2. Shape changes; 3. Movement&#x2F;migration; 4. Growth&#x2F;death; 5. Membrane&#x2F;secretion changes.
-
-
-Explain MCF-10A example.  
-
-At confluence, cobblestone; in 3D Matrigel, proliferate to clusters then acini with polarized outer layer and inner cell death for lumen.
-
-Topic 5 – Blood Vessel DevelopmentBig Picture (1 sentence + mind map in text)Blood vessels form via vasculogenesis and angiogenesis to meet embryonic needs by third week.Mind map: Vasculogenesis (In Situ Endothelial Formation → Network → Stabilization) → Angiogenesis (Sprouting from Existing) → Structure (Adventitia&#x2F;Media&#x2F;Intima) → Lumen (Hollowing&#x2F;Cord)
-Must-Know Facts (max 12 bullet points)
-Starts by third gestational week due to diffusion limits 🔴
-Two processes: Vasculogenesis (in situ in non-vascularized tissue) 🟢
-Angiogenesis (new vessels from existing) 🔵
-Vessel walls: Adventitia, media, intima (capillaries thin endothelium) 🟢
-Linked to heart development 🔴
-Initial network: Veins&#x2F;arteries + plexus 🟢
-Growth factors stabilize walls, recruit pericytes&#x2F;SMCs 🔵
-Blood flow essential for proper development 🔴
-Endothelial tube on fibronectin lines (30μm wide) 🟢
-Lumen models: Cell hollowing (vacuoles coalesce) or cord hollowing (shape changes) 🔴
-Cord hollowing more feasible for vasculogenesis 🟢
-Luminal cell death alternative mechanism 🔵
-
-Key Formulas &#x2F; Diagrams (use code blocks)Vessel Formation:Vasculogenesis --&gt; Endothelial Cells --&gt; Tube --&gt; Mural Cells (Pericytes/SMCs)Lumen: Intracellular Vacuoles --&gt; Coalesce --&gt; Interconnect
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Process
-Vasculogenesis (X)
-Angiogenesis (Y)
-
-
-
-Location
-Non-vascularized tissue
-From existing vessels
-
-
-Mechanism
-In situ endothelial formation
-Sprouting&#x2F;branching
-
-
-Stage
-Early embryo, linked to heart
-Later growth&#x2F;remodeling
-
-
-Outcome
-Initial network (veins&#x2F;arteries&#x2F;plexus)
-Expanded vasculature
-
-
-Common Mistakes &amp; Examiner Traps
-Confusing vasculogenesis with angiogenesis; trap: Initial vs expansion questions
-Ignoring flow role; mistake: Assuming vessels develop without hemodynamics
-Wrong lumen model; trap: Assuming only hollowing (evidence for cord)
-
-Mnemonics &#x2F; Memory Hooks
-V-A: Vasculogenesis (Virgin Areas) vs Angiogenesis (Add to Existing)
-Lumen: Hollow Cords Vacate (Hollowing&#x2F;Cord&#x2F;Vacuoles)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)Differentiate vasculogenesis and angiogenesis.  
-
-Vasculogenesis: In situ endothelial formation in non-vascularized tissue, initial network; Angiogenesis: New endothelium from existing vessels.
-
-Describe lumen formation models.  
-
-Cell hollowing: Vacuoles coalesce and interconnect; Cord hollowing: Packed cells change shape, break junctions for extracellular lumen.
-
-Topic 6 – Branching MorphogenesisBig Picture (1 sentence + mind map in text)Branching morphogenesis creates complex structures like lungs via inductive chemicals and inhibitors.Mind map: Traditional Model (FGF10 Induce → Shh&#x2F;BMP4 Inhibit) → Types (Domain&#x2F;Orthogonal&#x2F;Planar) → Reaction-Diffusion (Activator&#x2F;Inhibitor → Patterns)
-Must-Know Facts (max 12 bullet points)
-Traditional: FGF10 inductive, Shh&#x2F;BMP4&#x2F;Sprouty inhibit for branching 🔴
-Lung types: Domain, orthogonal, planar 🟢
-Reaction-diffusion: Turing’s activator-inhibitor system 🔵
-Activator: BMP-2 (postulated); Inhibitor: MGP 🟢
-Equations involve diffusion, reaction, chemotaxis 🔴
-Applications: Pigment distribution, hair follicles 🟢
-Domain branching: Low inhibitor consumption 🔵
-Orthogonal: High consumption 🔴
-Planar: With boundary effect 🟢
-Simulation matches lung anatomy 🔵
-Alan Turing: Mathematical biology pioneer 🔴
-System: Pair activator-inhibitor with cells 🟢
-
-Key Formulas &#x2F; Diagrams (use code blocks)Reaction-Diffusion Equations:∂u/∂t = D_u ∇²u + γ (nu² / (1 + ku² v) - u + c)∂v/∂t = D_v ∇²v + γ (nu² - v + e)∂n/∂t = D_n ∇²n - ∇ · (χ n ∇u) + r n (1 - n / k_n) + [u / (1 + u)] n
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Type
-Domain Branching (X)
-Orthogonal Branching (Y)
-
-
-
-Inhibitor Consumption
-Low
-High
-
-
-Morphology
-Along surface
-Perpendicular rotation
-
-
-Simulation
-Matches early lung
-Matches mid-lung
-
-
-Switch
-N&#x2F;A
-To planar with boundary
-
-
-Common Mistakes &amp; Examiner Traps
-Ignoring Turing’s role; trap: History questions on models
-Misapplying equations; mistake: Forgetting cell term
-Confusing branch types; trap: Lung anatomy diagrams
-
-Mnemonics &#x2F; Memory Hooks
-Branch Types: DOP (Domain-Orthogonal-Planar)
-Turing: Turing’s Universal Reaction Inhibits Natural Growth (for activator-inhibitor)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)Explain traditional branching model.  
-
-FGF10 as inductive chemical; Shh, BMP4, Sprouty inhibit FGF10, leading to localized branching.
-
-Describe reaction-diffusion in branching.  
-
-Activator (BMP-2) and inhibitor (MGP) system with cells; diffusion&#x2F;reaction create patterns like lung branches.
-
-Topic 7 – Left-Right AsymmetryBig Picture (1 sentence + mind map in text)Left-right asymmetry arises from cellular chirality and cilia to establish organ sidedness.Mind map: LR Asymmetry → Cilia (Node Flow → Gradient) → Planar Chirality (Epithelium → Rotation) → Examples (Heart&#x2F;Fiber → Twins&#x2F;Mirror Imaging)
-Must-Know Facts (max 12 bullet points)
-Prominent from microscopic to macroscopic levels 🔴
-Cilia at node generate leftward flow for sidedness 🟢
-Flow sets morphogen gradient or activation 🔵
-Planar cell polarity orients cilia 🔴
-Not solely cilia; early twins show mirror imaging 🟢
-Single cell chirality: BDM induces counter-clockwise torsion 🔵
-Hindgut rotation driven by epithelial planar chirality 🔴
-Vascular mesenchymal cells form chiral structures on patterns 🟢
-Skeletal myogenesis: Chiral orientation before fusion 🔵
-Myotubes on wide grooves show intense contractions 🔴
-Engineering: Actin striation in myotubes 🟢
-Twins: Book-ending defects suggest pre-cilia chirality 🔵
-
-Key Formulas &#x2F; Diagrams (use code blocks)LR Establishment:Node Cilia --&gt; Leftward Flow --&gt; Morphogen Gradient --&gt; AsymmetryCell Chirality: Counter-Clockwise Torsion --&gt; Organ Sidedness
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Mechanism
-Cilia Flow (X)
-Cell Chirality (Y)
-
-
-
-Level
-Multicellular (node)
-Single cell
-
-
-Example
-Embryo-wide asymmetry
-Zygote torsion, hindgut
-
-
-Dependency
-Fluid flow
-Intrinsic polarity
-
-
-Evidence
-Science mag diagrams
-BDM treatment
-
-
-Common Mistakes &amp; Examiner Traps
-Assuming only cilia; trap: Twin questions (not 100% identical)
-Overlooking single cell role; mistake: All asymmetry post-gastrulation
-Confusing torsion direction; trap: BDM timing effects
-
-Mnemonics &#x2F; Memory Hooks
-LR: Leftward Rotation (Cilia flow)
-Chirality: Cells Have Intrinsic Rotation Always Leading Inward (for torsion)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)How do cilia establish LR asymmetry?  
-
-Node cilia generate leftward fluid flow, setting extracellular morphogen gradient or differential activation.
-
-Explain single cell chirality in asymmetry.  
-
-BDM treatment post-fertilization induces counter-clockwise torsion in zygotes, contributing to LR before cilia.
-
-Topic 8 – Cell Adhesion MoleculesBig Picture (1 sentence + mind map in text)Cell adhesion via CAMs like cadherins, integrins, selectins mediates cell-cell&#x2F;matrix interactions for tissue formation.Mind map: Adhesion → Families (Cadherins → Integrins → Selectins → Ig CAMs) → Types (Homotypic&#x2F;Heterotypic) → Functions (Junctions&#x2F;Signaling&#x2F;Rolling)
-Must-Know Facts (max 12 bullet points)
-Four families: Cadherins (Ca-dependent, cell-cell), Ig CAMs (Ca-independent), Integrins (cell-matrix), Selectins (leukocyte rolling) 🔴
-Homotypic: Same molecules; Heterotypic: Different 🟢
-Cadherins: E (epithelial), N (neural), P (placenta); Ca-binding domain 🔵
-Integrins: αβ heterodimers, 18α&#x2F;8β, mechanotransducers, bidirectional signaling 🔴
-Selectins: L (leukocytes), E (ECs), P (platelets&#x2F;ECs); Ca-dependent carbohydrate-binding 🟢
-Focal adhesions: Concentrated sites via integrins 🔵
-In wound healing: Cadherin-dependent polarity 🔴
-Leukocyte rolling: Selectin-mediated transient adhesion 🟢
-Extravasation: Selectin arrest + integrin adhesion 🔵
-Lung-on-chip: Reconstitutes alveolar-capillary interface 🔴
-Inflammation: Neutrophil extravasation via cytokines&#x2F;bacteria 🟢
-Cell-cell vs cell-substrate adhesion crucial for engineering 🔵
-
-Key Formulas &#x2F; Diagrams (use code blocks)Integrin Conformation:Low Affinity (Folded, Clasped Tails) &lt;--&gt; High Affinity (Straight, Separated)Cadherin: Transmembrane --&gt; Extracellular Ca-Binding --&gt; Homotypic Dimer
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Molecule
-Cadherins (X)
-Integrins (Y)
-
-
-
-Binding
-Cell-cell, Ca-dependent
-Cell-matrix, bidirectional
-
-
-Structure
-Transmembrane, homotypic
-αβ heterodimer, tails ~50aa
-
-
-Examples
-E-cadherin (epithelium)
-α1β1 (collagen)
-
-
-Function
-Junctions, polarity
-Focal adhesions, signaling
-
-
-Common Mistakes &amp; Examiner Traps
-Confusing cadherins with integrins; trap: Binding types (cell-cell vs matrix)
-Forgetting Ca role; mistake: Cadherins work without Ca (dimer fails)
-Misunderstanding selectin rolling; trap: Permanent vs transient adhesion
-
-Mnemonics &#x2F; Memory Hooks
-CAM Families: C-I-S-I (Cadherins-Integrins-Selectins-Ig)
-Integrin: Inside-Out, Outside-In (Bidirectional signaling)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)Compare cadherins and integrins.  
-
-Cadherins: Ca-dependent cell-cell adhesion, homotypic, e.g., E-cadherin; Integrins: Cell-matrix, αβ, mechanotransducers, bidirectional.
-
-Describe selectin-mediated rolling.  
-
-Transient adhesion under flow; L-selectin on leukocytes binds PSGL-1 on ECs, leading to arrest then integrin-mediated transmigration.
-
-Topic 9 – Extracellular Matrix (ECM)Big Picture (1 sentence + mind map in text)ECM provides structural support and signaling via proteins, GAGs, and glycoproteins surrounding cells.Mind map: ECM → Components (Proteins → GAGs → Glycoproteins) → Basal Lamina (Sheet 60-120nm) → Types (Collagen&#x2F;Laminin&#x2F;Elastin&#x2F;Fibronectin)
-Must-Know Facts (max 12 bullet points)
-3D network of fibers in hydrated gel 🔴
-Secreted locally by cells, assembles scaffold for attachment&#x2F;proliferation 🟢
-Cells modify via enzymes&#x2F;load 🔵
-Components: Proteins (collagen&#x2F;elastin&#x2F;laminin), GAGs (chondroitin&#x2F;heparin), Proteoglycans (fibrinogen) 🔴
-Basal lamina: 60-120nm sheet, surrounds epithelia, important in repair&#x2F;embryogenesis 🟢
-Basement membrane: Basal lamina + collagen VI + reticular tissue 🔵
-Collagen: Main strength, 25-35% body protein, triple helix (Type I: 2α1+1α2) 🔴
-Type IV: In basal lamina, 7S&#x2F;middle&#x2F;NC1 domains, forms hexamers&#x2F;tetramers 🟢
-Laminin: Networks in basal lamina, binds cells&#x2F;integrins, for stem cell culture 🔵
-Elastin: Elasticity, stretches 5x, interwoven with collagen 🔴
-Fibronectin: Binds integrins&#x2F;collagen&#x2F;fibrin, soluble (plasma) or insoluble (cellular) 🟢
-Wrinkle: Broken elastin replaced by collagen, looser&#x2F;stiffer skin 🔵
-
-Key Formulas &#x2F; Diagrams (use code blocks)Collagen Structure:Polypeptide Chains --&gt; Triple Helix --&gt; Fibrils (Heterotypic, e.g., I+VI)Basal Lamina: Laminin Networks + Type IV Collagen + Proteoglycans
-
-Comparison Table (“X vs Y” in proper Markdown table)
-
-
-Component
-Collagen (X)
-Elastin (Y)
-
-
-
-Function
-Strength, rigidity
-Elasticity, stretch
-
-
-Structure
-Triple helix fibrils
-Hydrophobic, 750aa
-
-
-Location
-Tendons, ligaments
-Lung, vessels, bladder
-
-
-In Aging
-Maintains integrity
-Degradation causes wrinkles
-
-
-Common Mistakes &amp; Examiner Traps
-Confusing basal lamina with basement; trap: Thickness&#x2F;composition (lamina 60-120nm, basement includes collagen layer)
-Misidentifying collagen types; mistake: Type IV as fibrillar (actually network-forming)
-Overlooking fibronectin types; trap: Soluble vs insoluble roles
-
-Mnemonics &#x2F; Memory Hooks
-ECM: Extra Cellular Material (Proteins-GAGs-Glycoproteins)
-Collagen Types: I Fibril, IV Basal (1-Fiber, 4-Foundation)
-
-Past Exam Questions + Model Answers (use &gt; blockquote for answers)What is ECM composition?  
-
-Proteins (collagen, elastin, laminin), GAGs (chondroitin, heparin), glycoproteins&#x2F;proteoglycans (fibronectin, fibrinogen).
-
-Describe Type IV collagen structure.  
-
-Alpha-chains with 7S, triple-helical, NC1 domains; two assemble to NC1 hexamer, four to 7S tetramer.
-
-Active Recall Bank
-What is morphogenesis? _____
-Define cleavage. _____
-Name the 3 germ layers. _____
-What does ectoderm form? _____
-Describe EMT. _____
-Differentiate vasculogenesis from angiogenesis. _____
-What is reaction-diffusion mechanism? _____
-How do cilia contribute to LR asymmetry? _____
-Name 4 CAM families. _____
-What is integrin function? _____
-Define basal lamina. _____
-Main ECM component for strength? _____
-Laminin role in basal lamina? _____
-Elastin vs collagen in skin? _____
-Fibronectin types? _____
-Primitive streak formation? _____
-Nodal signaling gradient? _____
-Example of cell shape change? _____
-Lumen formation models? _____
-Branching types in lung? _____
-
-15-Minute Mock Exam
-Explain the importance of morphogenesis in tissue engineering.  
-
-It’s a process from natural selection for optimal tissue function; incorporating mechanisms aids repair of non-self-repairing tissues.
-
-
-Describe gastrulation process.  
-
-Establishes 3 germ layers (ecto&#x2F;endo&#x2F;meso) via primitive streak in planar embryo with amniotic cavity and yolk sac.
-
-
-Compare epithelial and mesenchymal cells.  
-
-Epithelial: Tightly connected sheets, polar; Mesenchymal: Loose independent units, non-polar.
-
-
-What are the two lumen formation models?  
-
-Cell hollowing (vacuoles coalesce); Cord hollowing (shape changes break junctions).
-
-
-Explain reaction-diffusion in branching.  
-
-Activator-inhibitor pair (e.g., BMP-2&#x2F;MGP) with diffusion&#x2F;reaction creates patterns like branches.
-
-
-How is LR asymmetry established beyond cilia?  
-
-Single cell chirality (torsion) and planar chirality (epithelium rotation) contribute, as seen in twins.
-
-
-Differentiate cadherins and selectins.  
-
-Cadherins: Ca-dependent cell-cell junctions; Selectins: Ca-dependent carbohydrate-binding for leukocyte rolling.
-
-
-What is ECM and its components?  
-
-Non-cellular network for support&#x2F;signaling; proteins (collagen), GAGs, glycoproteins (fibronectin).
-
-
-
-One-Page Cheat Sheet Summary
-
-
-Topic
-Key Points
-
-
-
-Morphogenesis
-Pattern&#x2F;body plan&#x2F;symmetry; Importance: Repair mechanisms
-
-
-Embryonic Stages
-Zygote → Cleavage → Morula → Blastocyst → Gastrulation
-
-
-Germ Layers
-Ecto: Skin&#x2F;nerves; Meso: Muscles&#x2F;bones; Endo: Guts&#x2F;glands
-
-
-EMT
-Epithelial → Mesenchymal: Shape&#x2F;migration changes
-
-
-Blood Vessels
-Vasculogenesis (in situ); Angiogenesis (sprout); Lumen: Hollow&#x2F;cord
-
-
-Branching
-FGF10 induce; Types: Domain&#x2F;Orthogonal&#x2F;Planar; Turing RD
-
-
-LR Asymmetry
-Cilia flow; Cell chirality: Torsion&#x2F;rotation
-
-
-Adhesion
-Cadherins (cell-cell); Integrins (matrix); Selectins (rolling)
-
-
-ECM
-Collagen (strength); Laminin (networks); Elastin (stretch); Fibronectin (binding)
-
-
-]]></content>
-      <categories>
-        <category>Education</category>
-        <category>Biomedical Engineering</category>
-        <category>Tissue Engineering</category>
-      </categories>
-      <tags>
-        <tag>Education</tag>
-        <tag>biomedical engineering</tag>
         <tag>Tissue Engineering</tag>
       </tags>
   </entry>
