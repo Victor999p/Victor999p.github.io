@@ -238,173 +238,6 @@ OLED 無顯示或亂碼：
       </tags>
   </entry>
   <entry>
-    <title>Vibe coding</title>
-    <url>/posts/6778c1a2.html</url>
-    <content><![CDATA[In this post it will share what i hv learn from the following courseThis course basic covered from 
-Vibe Coding Your First AI Agent with Claude Codehttps://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;
-
-課程簡介： 由擁有 8 年 AI 產品開發經驗嘅 Basia 主講，帶大家從零開始（Vibe code）親手建立一個簡單嘅 AI Agent，藉此深入理解「代理人架構」（Agentic Architecture）嘅實際運作原理。link: https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fvibe-coding-your-first-ai-agent-with-claude-code%3Ftrk%3Dshare_ent_url%26shareId%3DusuTnvH7RBOC8DNl7R9vUg%253D%253D
-
-
-核心概念：定義甚麼是真正的 AI Agent
-現時科技界現狀： 「AI Agent」係現時最熱門、但亦係定義最模糊嘅詞彙。
-聊天機器人（Chatbot）vs 真正的 AI Agent：
-Chatbot： 許多人誤稱為 Agent，但實際上只可以對話（talk），無法獨立採取行動（can’t act on its own）。
-Real Agent： 能夠自行規劃工作（plan its own work）並對過程進行推理與思考（reason about it）。
-
-
-實作範例：銷售潛在客戶開發代理人（Sales Prospecting Agent）本課程將會建構一個銷售 prospect 評分與郵件撰寫嘅 Agent，具體運作流程如下：
-
-設定目標（Goal）：
-
-
-例子：對 Anthropic 進行銷售潛在客戶評分（score Anthropic as a sales prospect），並撰寫一封推廣電郵（draft an outreach e-mail）。
-
-
-自主執行（Autonomous Execution）：
-
-
-輸入目標後，Agent 會接管後續所有工作。
-自行收集並累積足夠嘅數據來對 Lead 進行評分。
-
-
-產出與決策（Outputs &amp; Decision-making）：
-
-
-符合條件： 將分析結果儲存至 Airtable，並自動草擬推廣電郵。
-不符合條件： 當評估後發現 Lead 不符合資格（doesn’t qualify），Agent 會拒絕撰寫電郵。
-
-
-課程核心目的
-學習重點： 本課程並唔係要教你建構 Prospecting Agent 嘅「最佳方法」，而係幫你深入明白代理人架構（Agentic Architecture）實際上係點樣運作。
-
-
-甚麼是 AI Agent？（What is an agent?）
-核心摘要： 本節詳細拆解 AI Agent 嘅定義、與傳統工作流（Workflow）嘅本質區別，以及組成 Agent 嘅四大核心組件（Under the Hood）。
-
-
-概念對比：Workflow vs. Agent可以用「使用 GPS 導航」同「喺陌生城市搵嘢食」來比喻兩者嘅差別：
-
-工作流（Workflow &#x2F; 非 Agent）：如同跟隨 GPS 導航到指定地址
-
-特點： 步驟係預先設定好嘅（fixed steps），完全唔需要中途做決策（例如：左轉 →\rightarrow→ 行 200 米 →\rightarrow→ 到達）。
-
-重點： 即使其中某一步驟呼叫咗 LLM（大語言模型），只要步驟係固定嘅，佢依然只係一個 Workflow。
-
-代理人（Agent）：如同喺陌生城市搵一餐廳食晚餐
-
-特點： 目標固定（食晚餐），但執行步驟會隨情況動態調整（例：Pizza 店爆滿 →\rightarrow→ 改去 Bistro 發現未開門 →\rightarrow→ 最後去熱狗檔）。
-
-重點： 每一步嘅結果都會影響下一步嘅決策，因此無法預先寫死步驟（steps cannot be written in advance）。
-
-
-
-Agent 的四大核心組件（Under the Hood）任何一個完整的 Agent 都由以下 4 個不可或缺嘅部分組成。抽走任何一個，系統就會退化回傳統 Workflow 或普通 Chatbot：
-
-大腦（Brain - LLM）： 負責推理與思考（Reasons）。閱讀目標、制定計劃，並決定下一步採取咩行動。
-工具（Tools）： 讓 Agent 可以與現實世界互動（例如：搜尋網頁、將資料儲存到表格&#x2F;Airtable）。每個工具都有文字描述（Description），「大腦」會先閱讀描述再決定揀邊個工具。
-記憶（Memory）： Agent 喺工作過程中保留同累積嘅資訊（例如：用戶嘅偏好設定，以便下次應用）。
-自主循環（Loop）： 貫穿整個運作嘅自主循環機制（Autonomous Cycle）：
-
-思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）\text{思考（Think）} \rightarrow \text{行動（Act）} \rightarrow \text{觀察結果（Observe）} \rightarrow \text{決定下一步（Decide）}思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）
-
-
-
-不斷重複上述過程，直到達成目標為止。
-
-生活化比喻：組裝 IKEA 傢俬
-
-
-組件
-IKEA 比喻
-實際 Agent 角色
-
-
-
-工具（Tools）
-六角匙（Allen key）、螺絲批
-執行具體操作嘅工具&#x2F;API
-
-
-大腦（Brain）
-根據目前組裝步驟，決定揀邊件工具
-負責思考同決策嘅 LLM
-
-
-記憶（Memory）
-吸取教訓（例如：發現螺絲唔好一開始就扭到最緊）
-跨步驟&#x2F;跨任務保留嘅經驗同偏好
-
-
-循環（Loop）
-睇說明書 →\rightarrow→ 拼合組件 →\rightarrow→ 檢查進度 →\rightarrow→ 重覆
-Think →\rightarrow→ Act →\rightarrow→ Observe 嘅自主循環
-
-
-
-項目設定與建構規劃（Set Up the Project and Plan the Build）
-核心摘要： 本節介紹如何利用 PRD（產品需求文件） 配合 Claude Code 進行項目初期設置（Scaffolding），講解 PRD 撰寫要領、Vercel AI SDK 框架、測試驅動開發（TDD）概念，以及由底至頂（Bottom-Up）嘅開發順序。
-
-
-1. 成功 Vibe Coding 嘅關鍵：PRD（產品需求文件）
-環境與預載檔案： 喺 GitHub Codespaces 中，項目預先載入咗兩個核心檔案：claude.md 及 prd.md。
-PRD 嘅重要性： PRD 係建構項目嘅詳細規格說明。規格越具體，Agent 能自行作出的盲目假設（Assumptions）就越少，呢個係成功進行 Vibe Coding 最重要嘅一環。
-如何撰寫 PRD： 唔需要手動撰寫，可以喺 Claude 嘅 Plan Mode 中進行，讓 Claude 透過訪談（Interview）形式提問，一同 shape 出每一小節。
-預先定義檔案結構（File Structure）： 喺 PRD 中預先命名好每個資料夾同檔案路徑，確保項目結構按人類預期組織，而唔係由 LLM 隨機決定。
-
-
-2. 權限模式與安全設定（Permissions）
-Bypass Mode vs. Default Permissions：
-
-Bypass Mode： 跳過 Claude 嘅命令確認請求，速度快，但適合喺 Codespaces 等 Sandbox（沙盒）環境使用，喺個人 Laptop 上極度危險。
-
-Default Permissions（推薦）： 每個命令執行前均需確認，防止 Claude 誤刪檔案或過度消耗 API credits。
-
-環境變數與 API Keys 安全（.env.example）：
-
-切勿將真實嘅 API Keys 直接寫入專案檔案。
-
-應將 Keys 儲存喺 GitHub Settings →\rightarrow→ Codespaces secrets 中，避免金鑰外洩被他人盜用。
-
-
-
-3. 技術棧與架構解析（Architecture &amp; Framework）Vercel AI SDK（Agent 框架）
-框架比喻： 將 Vercel AI SDK 比喻為一個「預先建好嘅工作坊（Pre-built workshop）」，工作檯同電線已經鋪好。
-功能： 自動處理調用模型（Calling the model）、運行循環（Running the loop）、傳遞工具結果（Passing tool results）等重複性基礎工作，讓開發者專注喺 Agent 本身嘅獨特邏輯。
-
-架構圖比較：Agent（帶 Loop）vs. Workflow（無 Loop）┌─────────────────────────────────────────┐      ┌─────────────────────────────────────────┐│              Agent (帶 Loop)             │      │            Workflow (無 Loop)          ││                                         │      │                                         ││  [ Brain ] ──► 網頁搜尋 ──► 判斷缺漏    │ ───► │  讀取分析 ──► 格式重塑 ──► 儲存至 Airtable││     ▲                │                  │      │                                         ││     └────────────────┘                  │      │  (固定步驟，次序不變，無自主 Loop)       ││  (自主推理，直至獲取足夠數據評分)       │      │                                         │└─────────────────────────────────────────┘      └─────────────────────────────────────────┘
-
-
-第一部分（Agent）： 包含 Loop。Brain 自行決定步驟：搜尋網頁 →\rightarrow→ 閱讀返回結果 →\rightarrow→ 判斷缺少甚麼資料 →\rightarrow→ 繼續搜尋，直到數據足夠為 Lead 評分。產出為自由格式文本（Free-form text）。
-第二部分（Workflow）： 冇 Loop，屬固定工作流。讀取 Agent 嘅分析結果，重塑為指定欄位格式並存入 Airtable，步驟同順序每次均相同。
-
-
-4. 測試策略：測試驅動開發（TDD）
-TDD 的朱古力模具比喻：
-模具（Mold） ＝ 測試（Tests）
-朱古力（Chocolate） ＝ 程式碼（Code）
-模具決定形狀，朱古力必須符合模具嘅形狀。TDD 中由測試定義功能，Agent 撰寫程式碼並不斷迭代，直到通過所有測試。
-
-
-5. 模組開發順序（Bottom-Up 開發策略）為了確保每個組件喺完成嘅那一刻都可以獨立進行測試，開發順序遵循由底至頂（Bottom-Up），絕不優先開發依賴未完成組件嘅部分：
-
-工具（Tools）： 最先開發。因工具不依賴其他組件，可獨立構建與測試。
-大腦（Brain）： 單純嘅 LLM 調用，讓其具備思考與回應能力，此時尚未連接工具。
-循環（Loop）： 將 Brain 與 Tools 連接，形成 Loop。Brain 現在可以用 LLM 推理並透過 Tools 採取行動。
-記憶（Memory）： 喺 Loop 至少運行過一次後，先有內容需要記憶，故排喺後面。
-對外推廣（Outreach）： 最後開發。只有喺 Agent 搵到潛在客戶並完成評分後，先能撰寫推廣電郵。
-
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Vibe coding</tag>
-        <tag>Linkin</tag>
-        <tag>Self-learning</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Ai foundation</title>
     <url>/posts/6778c1a2.html</url>
     <content><![CDATA[人工智能基礎：機器學習課程簡介In this post it will share what i hv learn from the following courseThis course basic covered from 
@@ -768,9 +601,176 @@ Median House Value
         <category>Programming</category>
       </categories>
       <tags>
+        <tag>Python</tag>
         <tag>Linkin</tag>
         <tag>Self-learning</tag>
-        <tag>Python</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Vibe coding</title>
+    <url>/posts/6778c1a2.html</url>
+    <content><![CDATA[In this post it will share what i hv learn from the following courseThis course basic covered from 
+Vibe Coding Your First AI Agent with Claude Codehttps://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;
+
+課程簡介： 由擁有 8 年 AI 產品開發經驗嘅 Basia 主講，帶大家從零開始（Vibe code）親手建立一個簡單嘅 AI Agent，藉此深入理解「代理人架構」（Agentic Architecture）嘅實際運作原理。link: https://www.linkedin.com/learning-login/share?account=76816450&amp;forceAccount=false&amp;redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fvibe-coding-your-first-ai-agent-with-claude-code%3Ftrk%3Dshare_ent_url%26shareId%3DusuTnvH7RBOC8DNl7R9vUg%253D%253D
+
+
+核心概念：定義甚麼是真正的 AI Agent
+現時科技界現狀： 「AI Agent」係現時最熱門、但亦係定義最模糊嘅詞彙。
+聊天機器人（Chatbot）vs 真正的 AI Agent：
+Chatbot： 許多人誤稱為 Agent，但實際上只可以對話（talk），無法獨立採取行動（can’t act on its own）。
+Real Agent： 能夠自行規劃工作（plan its own work）並對過程進行推理與思考（reason about it）。
+
+
+實作範例：銷售潛在客戶開發代理人（Sales Prospecting Agent）本課程將會建構一個銷售 prospect 評分與郵件撰寫嘅 Agent，具體運作流程如下：
+
+設定目標（Goal）：
+
+
+例子：對 Anthropic 進行銷售潛在客戶評分（score Anthropic as a sales prospect），並撰寫一封推廣電郵（draft an outreach e-mail）。
+
+
+自主執行（Autonomous Execution）：
+
+
+輸入目標後，Agent 會接管後續所有工作。
+自行收集並累積足夠嘅數據來對 Lead 進行評分。
+
+
+產出與決策（Outputs &amp; Decision-making）：
+
+
+符合條件： 將分析結果儲存至 Airtable，並自動草擬推廣電郵。
+不符合條件： 當評估後發現 Lead 不符合資格（doesn’t qualify），Agent 會拒絕撰寫電郵。
+
+
+課程核心目的
+學習重點： 本課程並唔係要教你建構 Prospecting Agent 嘅「最佳方法」，而係幫你深入明白代理人架構（Agentic Architecture）實際上係點樣運作。
+
+
+甚麼是 AI Agent？（What is an agent?）
+核心摘要： 本節詳細拆解 AI Agent 嘅定義、與傳統工作流（Workflow）嘅本質區別，以及組成 Agent 嘅四大核心組件（Under the Hood）。
+
+
+概念對比：Workflow vs. Agent可以用「使用 GPS 導航」同「喺陌生城市搵嘢食」來比喻兩者嘅差別：
+
+工作流（Workflow &#x2F; 非 Agent）：如同跟隨 GPS 導航到指定地址
+
+特點： 步驟係預先設定好嘅（fixed steps），完全唔需要中途做決策（例如：左轉 →\rightarrow→ 行 200 米 →\rightarrow→ 到達）。
+
+重點： 即使其中某一步驟呼叫咗 LLM（大語言模型），只要步驟係固定嘅，佢依然只係一個 Workflow。
+
+代理人（Agent）：如同喺陌生城市搵一餐廳食晚餐
+
+特點： 目標固定（食晚餐），但執行步驟會隨情況動態調整（例：Pizza 店爆滿 →\rightarrow→ 改去 Bistro 發現未開門 →\rightarrow→ 最後去熱狗檔）。
+
+重點： 每一步嘅結果都會影響下一步嘅決策，因此無法預先寫死步驟（steps cannot be written in advance）。
+
+
+
+Agent 的四大核心組件（Under the Hood）任何一個完整的 Agent 都由以下 4 個不可或缺嘅部分組成。抽走任何一個，系統就會退化回傳統 Workflow 或普通 Chatbot：
+
+大腦（Brain - LLM）： 負責推理與思考（Reasons）。閱讀目標、制定計劃，並決定下一步採取咩行動。
+工具（Tools）： 讓 Agent 可以與現實世界互動（例如：搜尋網頁、將資料儲存到表格&#x2F;Airtable）。每個工具都有文字描述（Description），「大腦」會先閱讀描述再決定揀邊個工具。
+記憶（Memory）： Agent 喺工作過程中保留同累積嘅資訊（例如：用戶嘅偏好設定，以便下次應用）。
+自主循環（Loop）： 貫穿整個運作嘅自主循環機制（Autonomous Cycle）：
+
+思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）\text{思考（Think）} \rightarrow \text{行動（Act）} \rightarrow \text{觀察結果（Observe）} \rightarrow \text{決定下一步（Decide）}思考（Think）→行動（Act）→觀察結果（Observe）→決定下一步（Decide）
+
+
+
+不斷重複上述過程，直到達成目標為止。
+
+生活化比喻：組裝 IKEA 傢俬
+
+
+組件
+IKEA 比喻
+實際 Agent 角色
+
+
+
+工具（Tools）
+六角匙（Allen key）、螺絲批
+執行具體操作嘅工具&#x2F;API
+
+
+大腦（Brain）
+根據目前組裝步驟，決定揀邊件工具
+負責思考同決策嘅 LLM
+
+
+記憶（Memory）
+吸取教訓（例如：發現螺絲唔好一開始就扭到最緊）
+跨步驟&#x2F;跨任務保留嘅經驗同偏好
+
+
+循環（Loop）
+睇說明書 →\rightarrow→ 拼合組件 →\rightarrow→ 檢查進度 →\rightarrow→ 重覆
+Think →\rightarrow→ Act →\rightarrow→ Observe 嘅自主循環
+
+
+
+項目設定與建構規劃（Set Up the Project and Plan the Build）
+核心摘要： 本節介紹如何利用 PRD（產品需求文件） 配合 Claude Code 進行項目初期設置（Scaffolding），講解 PRD 撰寫要領、Vercel AI SDK 框架、測試驅動開發（TDD）概念，以及由底至頂（Bottom-Up）嘅開發順序。
+
+
+1. 成功 Vibe Coding 嘅關鍵：PRD（產品需求文件）
+環境與預載檔案： 喺 GitHub Codespaces 中，項目預先載入咗兩個核心檔案：claude.md 及 prd.md。
+PRD 嘅重要性： PRD 係建構項目嘅詳細規格說明。規格越具體，Agent 能自行作出的盲目假設（Assumptions）就越少，呢個係成功進行 Vibe Coding 最重要嘅一環。
+如何撰寫 PRD： 唔需要手動撰寫，可以喺 Claude 嘅 Plan Mode 中進行，讓 Claude 透過訪談（Interview）形式提問，一同 shape 出每一小節。
+預先定義檔案結構（File Structure）： 喺 PRD 中預先命名好每個資料夾同檔案路徑，確保項目結構按人類預期組織，而唔係由 LLM 隨機決定。
+
+
+2. 權限模式與安全設定（Permissions）
+Bypass Mode vs. Default Permissions：
+
+Bypass Mode： 跳過 Claude 嘅命令確認請求，速度快，但適合喺 Codespaces 等 Sandbox（沙盒）環境使用，喺個人 Laptop 上極度危險。
+
+Default Permissions（推薦）： 每個命令執行前均需確認，防止 Claude 誤刪檔案或過度消耗 API credits。
+
+環境變數與 API Keys 安全（.env.example）：
+
+切勿將真實嘅 API Keys 直接寫入專案檔案。
+
+應將 Keys 儲存喺 GitHub Settings →\rightarrow→ Codespaces secrets 中，避免金鑰外洩被他人盜用。
+
+
+
+3. 技術棧與架構解析（Architecture &amp; Framework）Vercel AI SDK（Agent 框架）
+框架比喻： 將 Vercel AI SDK 比喻為一個「預先建好嘅工作坊（Pre-built workshop）」，工作檯同電線已經鋪好。
+功能： 自動處理調用模型（Calling the model）、運行循環（Running the loop）、傳遞工具結果（Passing tool results）等重複性基礎工作，讓開發者專注喺 Agent 本身嘅獨特邏輯。
+
+架構圖比較：Agent（帶 Loop）vs. Workflow（無 Loop）┌─────────────────────────────────────────┐      ┌─────────────────────────────────────────┐│              Agent (帶 Loop)             │      │            Workflow (無 Loop)          ││                                         │      │                                         ││  [ Brain ] ──► 網頁搜尋 ──► 判斷缺漏    │ ───► │  讀取分析 ──► 格式重塑 ──► 儲存至 Airtable││     ▲                │                  │      │                                         ││     └────────────────┘                  │      │  (固定步驟，次序不變，無自主 Loop)       ││  (自主推理，直至獲取足夠數據評分)       │      │                                         │└─────────────────────────────────────────┘      └─────────────────────────────────────────┘
+
+
+第一部分（Agent）： 包含 Loop。Brain 自行決定步驟：搜尋網頁 →\rightarrow→ 閱讀返回結果 →\rightarrow→ 判斷缺少甚麼資料 →\rightarrow→ 繼續搜尋，直到數據足夠為 Lead 評分。產出為自由格式文本（Free-form text）。
+第二部分（Workflow）： 冇 Loop，屬固定工作流。讀取 Agent 嘅分析結果，重塑為指定欄位格式並存入 Airtable，步驟同順序每次均相同。
+
+
+4. 測試策略：測試驅動開發（TDD）
+TDD 的朱古力模具比喻：
+模具（Mold） ＝ 測試（Tests）
+朱古力（Chocolate） ＝ 程式碼（Code）
+模具決定形狀，朱古力必須符合模具嘅形狀。TDD 中由測試定義功能，Agent 撰寫程式碼並不斷迭代，直到通過所有測試。
+
+
+5. 模組開發順序（Bottom-Up 開發策略）為了確保每個組件喺完成嘅那一刻都可以獨立進行測試，開發順序遵循由底至頂（Bottom-Up），絕不優先開發依賴未完成組件嘅部分：
+
+工具（Tools）： 最先開發。因工具不依賴其他組件，可獨立構建與測試。
+大腦（Brain）： 單純嘅 LLM 調用，讓其具備思考與回應能力，此時尚未連接工具。
+循環（Loop）： 將 Brain 與 Tools 連接，形成 Loop。Brain 現在可以用 LLM 推理並透過 Tools 採取行動。
+記憶（Memory）： 喺 Loop 至少運行過一次後，先有內容需要記憶，故排喺後面。
+對外推廣（Outreach）： 最後開發。只有喺 Agent 搵到潛在客戶並完成評分後，先能撰寫推廣電郵。
+
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Linkin</tag>
+        <tag>Self-learning</tag>
+        <tag>Vibe coding</tag>
       </tags>
   </entry>
   <entry>
@@ -865,597 +865,9 @@ git restore main.py]]></content>
         <category>Programming</category>
       </categories>
       <tags>
+        <tag>Python</tag>
         <tag>Linkin</tag>
         <tag>Self-learning</tag>
-        <tag>Python</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Introduction to Computer Programming:A Beginner&#39;s Guide</title>
-    <url>/posts/6778c1a2.html</url>
-    <content><![CDATA[🧠 Overview | 概覽This post summarizes key concepts from the CS1302: Introduction to Computer Programming lecture notes from City University of Hong Kong.本文總結了香港城市大學《CS1302：電腦編程入門》課程筆記的重點內容。
-It covers computer fundamentals, programming concepts, and an introduction to Python. Designed for beginners, it explains everything from hardware basics to why Python is a great starting language.內容涵蓋電腦基本原理、編程概念，以及 Python 語言入門。這是一份為初學者設計的指南，從硬件基礎到為什麼 Python 是理想的入門語言都有詳細說明。
-💻 What is a Computer? | 什麼是電腦？
-A computer is more than an advanced calculator—it’s an electronic device that manipulates data and performs arithmetic operations.電腦不僅僅是高級計算機，它是一種能夠處理資料並執行算術操作的電子設備。
-Unlike ancient tools like the abacus, modern computers are programmable and versatile.與古老的工具如算盤不同，現代電腦具有可編程性和多功能性。
-🧩 Von Neumann Architecture | 馮·諾依曼架構Most computers follow the Von Neumann architecture, which includes:大多數電腦遵循「馮·諾依曼架構」，包括：
-
-Input&#x2F;Output Devices: Read&#x2F;write data to&#x2F;from memory on CPU command.輸入&#x2F;輸出設備：根據 CPU 指令讀取或寫入記憶體資料。
-Examples: Keyboard (input), Monitor (output), Touchscreen (both).例子：鍵盤（輸入）、顯示器（輸出）、觸控螢幕（輸入與輸出）。
-
-
-Central Processing Unit (CPU): The “brain” of the computer.中央處理器（CPU）：電腦的「大腦」。
-Arithmetic and Logic Unit (ALU): Performs binary math operations.算術邏輯單元（ALU）：執行二進位數學運算。
-Control Unit (CU): Directs program execution.控制單元（CU）：指導程式執行流程。
-
-
-Main Memory: Stores data and instructions.主記憶體：儲存資料與指令。
-
-
-🧪 A CPU simulator in the original notes visualizes the fetch-decode-execute cycle.🧪 原教材中的 CPU 模擬器展示了「提取-解碼-執行」循環。
-
-🧠 What’s in a Computer? | 電腦的組成A CPU consists of several main components:一個 CPU 包含以下主要組件：
-
-
-Arithmetic Logic Unit (ALU): Performs arithmetic and logical operations.算術邏輯單元（ALU）：執行算術和邏輯運算。
-Control Unit (CU): Directs processor operations.控制單元（CU）：指導處理器的操作。
-Registers: Small, fast storage locations for temporary data and instructions.暫存器：用於暫時儲存資料和指令的小型高速儲存區。
-
-🗂️ Memory Types | 記憶體類型
-RAM (Random Access Memory): Volatile; holds data during execution.RAM（隨機存取記憶體）：揮發性；執行期間儲存資料。
-Subtypes: SRAM (fast), DRAM (cheap).子類型：SRAM（快速）、DRAM（便宜）。
-
-
-ROM (Read-Only Memory): Non-volatile; stores boot essentials.ROM（唯讀記憶體）：非揮發性；儲存開機所需資料。
-Subtypes: PROM, EPROM, EEPROM.子類型：PROM、EPROM、EEPROM。
-
-
-
-🧑‍💻 What is Programming? | 什麼是編程？Programming is the process of writing instructions for computers to perform tasks.編程是撰寫指令讓電腦執行特定任務的過程。
-It’s like giving step-by-step directions in a language the computer understands.就像用電腦能理解的語言提供逐步指示。
-🔣 Programming Languages | 編程語言Computers use binary (0s and 1s) for data and instructions.電腦使用 二進位（0 和 1） 來表示資料與指令。
-
-Example: Intel CPU addition → 00000011 00000100例子：Intel CPU 加法 → 00000011 00000100
-Why Binary? Reliable for electronic circuits (on&#x2F;off states).為什麼使用二進位？因為電子電路的開&#x2F;關狀態非常可靠。
-
-🕰️ Historical Note | 歷史小知識
-ENIAC (1940s): First electronic computer.ENIAC（1940年代）：第一台電子電腦。
-Used switches and inefficient decimal representation (10 bits &#x3D; 1024 values).使用開關並以低效方式表示十進位數字（10 位元 &#x3D; 1024 種可能）。
-
-
-
-📏 Standards for Representation | 資料表示標準
-ASCII: 8-bit codes for English characters (A &#x3D; 01000001)ASCII：8 位元英文字元編碼（如 ‘A’ &#x3D; 01000001）
-Unicode: Supports global languages (e.g., Chinese, Japanese)Unicode：支援全球語言（如中文、日文）
-Numbers:  
-2’s complement for negatives負數使用二的補數  
-IEEE floating-point for decimals小數使用 IEEE 浮點格式
-
-
-
-🧬 Generations of Programming Languages | 編程語言世代
-
-
-Generation
-Description
-Example
-
-
-
-1st
-Machine Language (binary)
-10101010
-
-
-第一代
-機器語言（二進位）
-10101010
-
-
-2nd
-Assembly Language (mnemonics)
-ADD, SUB
-
-
-第二代
-組合語言（助記符）
-ADD, SUB
-
-
-3rd
-High-Level Languages
-Python, Java, C++
-
-
-第三代
-高階語言（人類可讀）
-Python, Java, C++
-
-
-
-🧠 Assembly is still useful for microprocessors. A simulator demo compares assembly vs. high-level code.🧠 組合語言仍適用於微處理器等高效率場景。教材中有模擬器展示組合語言與高階語言的比較。
-
-🐍 Introduction to Python | Python 語言簡介Python is chosen for its:選擇 Python 的原因：
-
-Expressiveness: Write less, do more.表達力強：少量程式碼即可完成任務。
-Popularity: Rich libraries (math, AI, graphics).廣泛使用：擁有大量函式庫（數學、AI、圖形等）。
-Free &amp; Open-Source: No restrictions.免費且開源：無使用限制。
-Portability: Runs on multiple platforms.可移植性高：跨平台執行無需修改。
-
-🧪 Sample Python Program | Python 範例程式碼import datetime  # library to obtain current yearcohort = input(&quot;In which year did you join CityU? [e.g., 2020]&quot;)year = datetime.datetime.now().year - int(cohort) + 1print(&quot;So you are a year&quot;, year, &quot;student.&quot;)
-
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>常用Python程式碼片段集合</title>
-    <url>/posts/a4367020.html</url>
-    <content><![CDATA[Switch to English Version 🇬🇧
-常用Python程式碼片段集合本文提供了一份精心挑選的常用Python程式碼片段列表，涵蓋基本操作、資料結構、檔案處理等內容。每個片段都附有簡要說明及執行結果，可直接使用或根據您的專案需求進行調整。無論您是初學者還是經驗豐富的開發者，這些範例都將是一個方便的參考。
-1. 你好，世界！經典的“你好，世界！”程式，幫助您開始使用Python。
-print(&quot;你好，世界！&quot;)
-說明：print() 函數將文字輸出到控制台。這通常是測試Python環境設置的第一個程式。
-執行結果：
-你好，世界！
-
-2. 列表操作列表是Python中最通用的資料結構之一。以下是如何創建、添加和遍歷列表的範例。
-# 創建列表fruits = [&quot;蘋果&quot;, &quot;香蕉&quot;, &quot;橙子&quot;]# 添加項fruits.append(&quot;葡萄&quot;)# 遍歷列表for fruit in fruits:    print(f&quot;水果：&#123;fruit&#125;&quot;)
-說明：列表是有序、可變的集合。append() 方法將項添加到列表末尾，for 迴圈用於遍歷每個元素。
-執行結果：
-水果：蘋果水果：香蕉水果：橙子水果：葡萄
-
-
-3. 字典操作字典用於儲存鍵值對。此片段展示如何創建、訪問和更新字典。
-# 創建字典person = &#123;&quot;姓名&quot;: &quot;Alice&quot;, &quot;年齡&quot;: 25, &quot;城市&quot;: &quot;紐約&quot;&#125;# 訪問值print(person[&quot;姓名&quot;])  #輸出：Alice# 更新值person[&quot;年齡&quot;] = 26# 添加新的鍵值對person[&quot;職業&quot;] = &quot;工程師&quot;# 遍歷鍵和值for key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
-
-說明：字典是可變的，支持基於鍵的快速訪問。使用 items() 方法遍歷鍵值對。
-
-4. 檔案讀寫在Python中，讀寫檔案是常見任務。
-# 寫入檔案with open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;你好，這是一個測試檔案！\n&quot;)    file.write(&quot;第二行。&quot;)# 读取文件with open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
-
-說明：with 語句確保檔案使用後正確關閉。&quot;w&quot; 模式用於寫入，&quot;r&quot; 模式用於讀取。
-執行結果：&#96;&#96;&#96;text你好，這是一個測試檔案！第二行。
----## 5. 列表推導式列表推導式提供了一種簡潔的方式，基於現有可迭代物件創建列表。```python# 創建1到5的平方列表squares = [x**2 for x in range(1, 6)]print(squares)  # 輸出：[1, 4, 9, 16, 25]# 篩選偶數evens = [x for x in range(10) if x % 2 == 0]print(evens)  # 輸出：[0, 2, 4, 6, 8]
-
-說明：列表推導式將迴圈和條件語句合併成一行，提高可讀性和效率。
-執行結果：&#96;&#96;&#96;text[1, 4, 9, 16, 25][0, 2, 4, 6, 8]
----## 6. 函數定義函數幫助將程式碼組織成可重用的塊。```pythondef calculate_area(length, width):    &quot;&quot;&quot;計算矩形面積。&quot;&quot;&quot;    return length * width# 調用函數area = calculate_area(5, 3)print(f&quot;面積&#123;area&#125;&quot;)  # 輸出：面積：15
-
-說明：def 關鍵字定義函數。文件字串（&quot;&quot;&quot;...&quot;&quot;&quot;）描述函數用途，return 輸出結果。
-執行結果：&#96;&#96;&#96;text
-面積：15---## 7. 異常處理使用 try-except 塊優雅地處理錯誤。```pythontry:    num = int(input(&quot;請輸入一個數字：&quot;))    result = 10 / num    print(f&quot;結果：&#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;錯誤：不能除以零！&quot;)except ValueError:    print(&quot;錯誤：請輸入有效數字！&quot;)
-
-說明：try 塊運行可能引發錯誤的程式碼。except 塊處理特定異常，防止程式崩潰。
-執行結果（假設輸入為 2）：執行結果：&#96;&#96;&#96;text請輸入一個數字：2結果：5.0
----## 8. 集合操作集合用於儲存唯一項並執行集合操作。```python# 創建集合numbers = &#123;1, 2, 2, 3, 4&#125;  # 自動移除重複項print(numbers)  #輸出：&#123;1, 2, 3, 4&#125;# 集合操作other_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;並集：&#123;union&#125;&quot;)  #輸出：並集：&#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;交集：&#123;intersection&#125;&quot;)  #輸出：交集：&#123;3, 4&#125;
-
-說明：集合自動移除重複項。運算符如 |（並集）和 &amp;（交集）執行集合操作。
-執行結果：
-&#123;1, 2, 3, 4&#125;並集：&#123;1, 2, 3, 4, 5, 6&#125;交集：&#123;3, 4&#125;
-
-
-9. 字串操作Python 提供強大的字串處理工具。
-text = &quot;  你好，Python！  &quot;# 去除空格cleaned = text.strip()print(cleaned)  #輸出：你好，Python！# 分割成單詞words = cleaned.split()print(words)  #輸出：[&#x27;你好，&#x27;, &#x27;Python！&#x27;]# 連接單詞joined = &quot;-&quot;.join(words)print(joined)  #輸出：你好，-Python！
-
-說明：strip()、split() 和 join() 方法使字串處理變得簡單。
-
-10. Lambda 函數Lambda 函數是匿名的單表達式函數，適合快速操作。
-# 定義 lambda 函數square = lambda x: x**2print(square(5))  #輸出：25# 配合 sorted() 使用points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  #輸出：[(3, 1), (1, 2), (2, 3)]
-
-說明：Lambda 函數是常規函數的簡潔替代，常用于 sorted() 或 map() 等函數。
-
-11. 日期處理datetime 模組幫助處理日期和時間。
-from datetime import datetime, timedelta# 當前日期和時間now = datetime.now()print(f&quot;當前時間：&#123;now&#125;&quot;)# 添加3天future = now + timedelta(days=3)print(f&quot;三天後：&#123;future&#125;&quot;)
-
-說明：datetime 模組提供日期和時間操作的類。timedelta 用於日期算術運算。
-執行結果（假設當前時間為 2025-08-30 17:31:05）：
-當前時間：2025-08-30 17:31:05.123456三天後：2025-09-02 17:31:05.123456
-
-
-12. 列表切片切片允許您提取列表（或其他序列）的部分內容。
-numbers = [0, 1, 2, 3, 4, 5]# 獲取前三個元素first_three = numbers[:3]print(first_three)  #輸出：[0, 1, 2]# 獲取每隔一個元素every_second = numbers[::2]print(every_second)  #輸出：[0, 2, 4]
-
-說明：[start:end:step] 語法提取列表的一部分。省略 start 或 end 使用列表的邊界。
-執行結果：
-[0, 1, 2][0, 2, 4]
-
-
-結論這些Python程式碼片段涵蓋了常見任務，展示了Python的簡單性和強大功能。它們可以作為您專案的起點或編碼時的快速參考。Python的可讀性和靈活性使其成為初學者和高級開發者的理想選擇。快樂編碼！
-
-發布於 
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-        <tag>AI generate</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Python Basic</title>
-    <url>/posts/98acdb98.html</url>
-    <content><![CDATA[
-  切换到中文版本 🇨🇳
-
-
-A Collection of Common Python Code SnippetsThis blog post provides a curated list of commonly used Python code snippets, covering basic operations, data structures, file handling, and more. Each snippet includes a brief explanation and is ready to use or adapt for your projects. Whether you’re a beginner or an experienced developer, these examples will serve as a handy reference.
-1. Hello WorldThe classic “Hello, World!” program to get started with Python.
-print(&quot;Hello, World!&quot;)
-
-Explanation: The print() function outputs text to the console. This is often the first program written to test Python’s setup.
-
-2. Working with ListsLists are one of Python’s most versatile data structures. Here’s how to create, append, and iterate over a list.
-# Create a listfruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]# Append an itemfruits.append(&quot;grape&quot;)# Iterate over the listfor fruit in fruits:    print(f&quot;Fruit: &#123;fruit&#125;&quot;)
-
-Explanation: Lists are ordered, mutable collections. The append() method adds an item to the end, and a for loop iterates over each element.
-
-3. Dictionary OperationsDictionaries store key-value pairs. This snippet shows how to create, access, and update a dictionary.
-# Create a dictionaryperson = &#123;&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;city&quot;: &quot;New York&quot;&#125;# Access a valueprint(person[&quot;name&quot;])  # Output: Alice# Update a valueperson[&quot;age&quot;] = 26# Add a new key-value pairperson[&quot;job&quot;] = &quot;Engineer&quot;# Iterate over keys and valuesfor key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
-
-Explanation: Dictionaries are mutable and allow fast key-based access. Use items() to iterate over key-value pairs.
-
-4. File Reading and WritingReading from and writing to files is a common task in Python.
-# Write to a filewith open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;Hello, this is a test file!\n&quot;)    file.write(&quot;Second line.&quot;)# Read from a filewith open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
-
-Explanation: The with statement ensures the file is properly closed after use. Mode &quot;w&quot; is for writing, and &quot;r&quot; is for reading.
-
-5. List ComprehensionList comprehensions provide a concise way to create lists based on existing iterables.
-# Create a list of squares for numbers 1 to 5squares = [x**2 for x in range(1, 6)]print(squares)  # Output: [1, 4, 9, 16, 25]# Filter even numbersevens = [x for x in range(10) if x % 2 == 0]print(evens)  # Output: [0, 2, 4, 6, 8]
-
-Explanation: List comprehensions combine loops and conditionals into a single line, improving readability and efficiency.
-
-6. Function DefinitionFunctions help organize code into reusable blocks.
-def calculate_area(length, width):    &quot;&quot;&quot;Calculate the area of a rectangle.&quot;&quot;&quot;    return length * width# Call the functionarea = calculate_area(5, 3)print(f&quot;Area: &#123;area&#125;&quot;)  # Output: Area: 15
-
-Explanation: The def keyword defines a function. The docstring (&quot;&quot;&quot;...&quot;&quot;&quot;) describes its purpose, and return outputs the result.
-
-7. Exception HandlingHandle errors gracefully with try-except blocks.
-try:    num = int(input(&quot;Enter a number: &quot;))    result = 10 / num    print(f&quot;Result: &#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;Error: Cannot divide by zero!&quot;)except ValueError:    print(&quot;Error: Please enter a valid number!&quot;)
-
-Explanation: The try block runs code that might raise an error. except blocks handle specific exceptions, preventing the program from crashing.
-
-8. Working with SetsSets are useful for storing unique items and performing set operations.
-# Create a setnumbers = &#123;1, 2, 2, 3, 4&#125;  # Duplicates are removedprint(numbers)  # Output: &#123;1, 2, 3, 4&#125;# Set operationsother_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;Union: &#123;union&#125;&quot;)  # Output: Union: &#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;Intersection: &#123;intersection&#125;&quot;)  # Output: Intersection: &#123;3, 4&#125;
-
-Explanation: Sets automatically remove duplicates. Operators like | (union) and &amp; (intersection) perform set operations.
-
-9. String ManipulationPython offers powerful string manipulation tools.
-text = &quot;  Hello, Python!  &quot;# Strip whitespacecleaned = text.strip()print(cleaned)  # Output: Hello, Python!# Split into wordswords = cleaned.split()print(words)  # Output: [&#x27;Hello,&#x27;, &#x27;Python!&#x27;]# Join wordsjoined = &quot;-&quot;.join(words)print(joined)  # Output: Hello,-Python!
-
-Explanation: Methods like strip(), split(), and join() make string processing straightforward.
-
-10. Lambda FunctionsLambda functions are anonymous, single-expression functions for quick operations.
-# Define a lambda functionsquare = lambda x: x**2print(square(5))  # Output: 25# Use with sorted()points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  # Output: [(3, 1), (1, 2), (2, 3)]
-
-Explanation: Lambda functions are concise alternatives to regular functions, often used with functions like sorted() or map().
-
-11. Working with DatesThe datetime module helps handle dates and times.
-from datetime import datetime, timedelta# Current date and timenow = datetime.now()print(f&quot;Current time: &#123;now&#125;&quot;)# Add 3 daysfuture = now + timedelta(days=3)print(f&quot;Three days later: &#123;future&#125;&quot;)
-
-Explanation: The datetime module provides classes for date and time manipulation. timedelta is used for arithmetic with dates.
-
-12. List SlicingSlicing allows you to extract parts of a list (or other sequences).
-numbers = [0, 1, 2, 3, 4, 5]# Get first three elementsfirst_three = numbers[:3]print(first_three)  # Output: [0, 1, 2]# Get every second elementevery_second = numbers[::2]print(every_second)  # Output: [0, 2, 4]
-
-Explanation: The syntax [start:end:step] extracts a portion of a list. Omitting start or end uses the list’s boundaries.
-
-ConclusionThese Python snippets cover common tasks and demonstrate Python’s simplicity and power. Use them as a starting point for your projects or as a quick reference when coding. Python’s readability and flexibility make it ideal for both beginners and advanced developers. Happy coding!
-]]></content>
-      <categories>
-        <category>Programming</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>CS1302</tag>
-        <tag>CityU</tag>
-        <tag>Beginner</tag>
-        <tag>AI generate</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Test 01</title>
-    <url>/posts/fe3551ce.html</url>
-    <content><![CDATA[Welcome to my blog!This is my first post using Hexo and the Butterfly theme.
-Why I started this blog
-To share my journey of self-improvement
-To document what I learn about technology
-To connect with like-minded people
-
-def hello():    print(&quot;Hello, Hexo + Butterfly !&quot;)
-
-Output:
-Hello, Hexo + Butterfly + Python!
-Stay tuned for more updates!
-test 123
-]]></content>
-      <categories>
-        <category>Test</category>
-      </categories>
-      <tags>
-        <tag>introduction</tag>
-        <tag>first</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Test 02</title>
-    <url>/posts/fe3551ce.html</url>
-    <content><![CDATA[change?
-表格带有对齐格式的表格
-
-
-标题1
-标题2
-标题2
-
-
-
-文本好短
-文本不短也不长
-文本好长文本好长文本好长
-
-
-文本好长文本好长文本好长
-文本好短
-文本不短也不长
-
-
-居左对齐，居中对齐，居右对齐，Markdown 代码:
-
-
-
-
-| 标题1 | 标题2 | 标题2 || :------ | :------: | ------: || 文本好短 | 文本不短也不长 | 文本好长文本好长文本好长 || 文本好长文本好长文本好长 | 文本好短 | 文本不短也不长 |
-
-html写法
-  
-    标题1
-    标题2
-    标题3
-  
-  
-    文本好短
-    文本不短也不长
-    文本好长文本好长文本好长
-  
-  
-    文本好长文本好长文本好长
-    文本好短
-    文本不短也不长
-  
-
-&lt;table&gt;  &lt;tr&gt;    &lt;th&gt;标题1&lt;/th&gt;    &lt;th&gt;标题2&lt;/th&gt;    &lt;th&gt;标题3&lt;/th&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
-
-这种方式，表格上方会留出大量空白
-解决表格上方留出空白的办法1.压缩表格
-&lt;table&gt;&lt;tr&gt;&lt;th&gt;标题1&lt;/th&gt;&lt;th&gt;标题2&lt;/th&gt;&lt;th&gt;标题3&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-2.表格首部和尾部用如下字符串包裹&#123;% raw %&#125; table &#123;% endraw %&#125;
-
-mermaid 文檔https://mermaid.nodejs.cn/syntax/flowchart.html
-
-    flowchart LR
-    c1--&gt;a2
-    subgraph one
-    a1--&gt;a2
-    end
-    subgraph two
-    b1--&gt;b2
-    end
-    subgraph three
-    c1--&gt;c2
-    end
-    one --&gt; two
-    three --&gt; two
-    two --&gt; c2
-  
-
-
-
-    pie
-title Key elements in Product X
-&quot;Calcium&quot; : 42.96
-&quot;Potassium&quot; : 50.05
-&quot;Magnesium&quot; : 10.01
-&quot;Iron&quot; : 5
-  
-&#123;% mermaid %&#125;pietitle Key elements in Product X&quot;Calcium&quot; : 42.96&quot;Potassium&quot; : 50.05&quot;Magnesium&quot; : 10.01&quot;Iron&quot; : 5&#123;% endmermaid %&#125;
-
-
-]]></content>
-      <categories>
-        <category>Test</category>
-      </categories>
-      <tags>
-        <tag>introduction</tag>
-        <tag>first</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>BME4101 Biomedical Instrumentation </title>
-    <url>/posts/259d8d41.html</url>
-    <content><![CDATA[🎯 課程目標與學習成果 (Aims &amp; Outcomes)理解生物醫學儀器嘅原理、應用同設計。
-
-掌握生理訊號特性： 了解 ECG, EEG 等訊號有幾細、幾多雜訊。
-儀器運作原理： 識得點樣設計設備去攞到生理資訊。
-系統評估： 識分精度 (Precision) 同準確度 (Accuracy)。
-
-
-🧰 背景技能與工具 (Skills &amp; Tools)
-軟件： MATLAB 同 Tinkercad。
-MATLAB 用途： 分析時域&#x2F;頻域訊號、畫 Bode plots (波德圖)、用 Simulink 模擬電路。
-
-
-⚙️ 生物醫學儀器基礎 (Fundamentals)定義： 用侵入性 (Invasive) 或非侵入性 (Noninvasive) 嘅方法，去量度人體、器官、細胞甚至分子嘅系統。關鍵要求： 可靠性 (Reliability) 同 安全性 (Safety)。
-
-
-歷史創新亮點
-1950s 前： X-Ray, ECG, 人工腎臟, 心臟起搏器。
-1970s： CT, 人工髖&#x2F;膝關節, 人工耳蝸。
-1980s： MRI, 激光手術, 血氧儀, 機械人輔助手術。
-
-
-🏗️ 基本儀器系統 (Basic System)系統組件表
-
-
-組件
-功能描述
-
-
-
-Measurand (待測量)
-想度嘅物理量 (e.g. 血壓、位移)
-
-
-Sensor (傳感器)
-將待測量轉做電訊號
-
-
-Signal Conditioning
-放大同濾波 (Amplification &amp; Filtering)
-
-
-Actuator &amp; Feedback
-提供控制同重新校準
-
-
-
-🔍 訊號調理與挑戰 (Conditioning &amp; Challenges)例子
-紅外線溫度計： 用 Thermopile 將熱能轉電壓，電壓好細，要放大。
-PPG (光電容積圖)： 度心跳，雜訊極大，一定要濾波。
-
-運作模式 (Modes)
-直接模式 (Direct)： 直接度（通常係侵入性，風險高）。
-間接模式 (Indirect)： 度相關嘅量（例如由呼吸度心輸出量）。
-
-
-📊 儀器特性與評估 (Characteristics)靜態特性 (Static)
-Accuracy (準確度)： 測量值同真值嘅接近程度。
-Precision (精密度)： 重複測量嘅一致性。
-Linearity (線性度)： Input 同 Output 係咪成直線比例。
-
-
-🛠️ 電阻式位移傳感器與電橋 (Wheatstone Bridge)Strain Gauge (應變計)利用電阻改變嚟度位移：R=ρLAR = \frac{\rho L}{A}R=AρL​。
-Wheatstone Bridge 配置對比
-
-
-配置
-靈敏度 (Sensitivity)
-溫度補償
-
-
-
-1 active gauge
-14GVin\frac{1}{4} G V_{in}41​GVin​
-無
-
-
-2 active gauges
-12GVin\frac{1}{2} G V_{in}21​GVin​
-有
-
-
-4 active gauges
-GVinG V_{in}GVin​
-有 (最強)
-
-
-
-⚡ 運算放大器 (Op-Amps)理想 (Ideal) vs 實際 (Practical)
-Open-loop Gain (A)： 理想係 ∞\infty∞，實際約 10510^5105。
-Input Impedance (ZinZ_{in}Zin​)： 理想係 ∞\infty∞，實際 &gt;1MΩ&gt; 1 M\Omega&gt;1MΩ。
-CMRR (共模抑制比)： 反映剔除雜訊（如電網 50Hz）嘅能力。  CMRR (dB)=20log⁡10(AdAcm)\text{CMRR (dB)} = 20 \log_{10} \left( \frac{A_d}{A_{cm}} \right)CMRR (dB)=20log10​(Acm​Ad​​)
-
-
-🔄 訊號濾波 (Filtering)目的： 最大化 SNR (信噪比)。
-
-
-
-Low-pass (LP)： 攞低頻，剔除高頻 Noise。
-Notch Filter： 專門剔除 50&#x2F;60 Hz 嘅電源線干擾。
-
-
-⚡ 生物電位記錄 (ECG&#x2F;EEG&#x2F;EMG)ECG 心電圖訊號
-P wave： 心房去極化。
-QRS complex： 心室去極化（訊號最強）。
-T wave： 心室復極化。
-
-
-🛡️ 生物電位放大器系統 (Amplifier Systems)關鍵要求： 高增益、低雜訊、高輸入阻抗、高 CMRR。
-
-
-
-Instrumentation Amplifier (儀表放大器)： 高 ZinZ_{in}Zin​，Gain 淨係靠一粒 RgainR_{gain}Rgain​ 嚟教。
-Driven Right Leg (DRL) 電路： 主動接地技術，將 Common-mode 雜訊反相打返入右腳，大大提升 SNR。
-
-
-⏱️ 採樣與數碼轉換 (Sampling &amp; ADC)
-Nyquist Theorem： 採樣頻率 fsf_sfs​ 必須 &gt;2×fm&gt; 2 \times f_m&gt;2×fm​，否則會出現 Aliasing (摺疊雜訊)。
-Quantization (量化)： 將連續電壓轉做數碼位元。
-
-
-💉 血壓量度 (Blood Pressure)
-Systolic (SP)： 收縮壓（高壓）。
-Diastolic (DP)： 舒張壓（低壓）。
-MAP (平均動脈壓)： MAP≈DP+13(SP−DP)MAP \approx DP + \frac{1}{3}(SP - DP)MAP≈DP+31​(SP−DP)。
-
-
-💉 血流量度技術 (Blood Flow)超聲波流量計 (Ultrasonic)
-Transit-Time： 度聲波來回時間差。
-Doppler Flowmeter： 利用多普勒效應度血流速度。Δf/f0=2ucos⁡θc\Delta f / f_0 = \frac{2 u \cos \theta}{c}Δf/f0​=c2ucosθ​
-
-
-💡 核心重點總結表
-
-
-主題
-廣東話重點
-
-
-
-Instrumentation
-讀熟個流程：感覺 -&gt; 放大 -&gt; 濾波 -&gt; 顯示。
-
-
-Op-Amps
-考試必計 Inverting 同 Non-inverting Gain。
-
-
-CMRR
-數值愈高，代表部機剔除 50Hz 雜訊愈勁。
-
-
-DRL Circuit
-用嚟減低 Common-mode Noise 嘅神技。
-
-
-Nyquist
-唔好採樣得太慢，唔係會 Aliasing。
-
-
-
-Gemini’s Note: 幫你執返好咗 Front-matter。YAML 最怕喺鍵值對（key: value）入面見到奇怪嘅括號或者冇空格。依家應該可以正常 hexo g 喇！
-]]></content>
-      <categories>
-        <category>Education</category>
-        <category>Biomedical Engineering</category>
-        <category>Biomedical Instrumentation</category>
-      </categories>
-      <tags>
-        <tag>CityU</tag>
-        <tag>Biomedical Engineering</tag>
-        <tag>Study Notes</tag>
-        <tag>BME</tag>
       </tags>
   </entry>
   <entry>
@@ -2848,6 +2260,594 @@ Option C: Traditions contradict each other inherently; we must accept and live w
       </tags>
   </entry>
   <entry>
+    <title>Introduction to Computer Programming:A Beginner&#39;s Guide</title>
+    <url>/posts/6778c1a2.html</url>
+    <content><![CDATA[🧠 Overview | 概覽This post summarizes key concepts from the CS1302: Introduction to Computer Programming lecture notes from City University of Hong Kong.本文總結了香港城市大學《CS1302：電腦編程入門》課程筆記的重點內容。
+It covers computer fundamentals, programming concepts, and an introduction to Python. Designed for beginners, it explains everything from hardware basics to why Python is a great starting language.內容涵蓋電腦基本原理、編程概念，以及 Python 語言入門。這是一份為初學者設計的指南，從硬件基礎到為什麼 Python 是理想的入門語言都有詳細說明。
+💻 What is a Computer? | 什麼是電腦？
+A computer is more than an advanced calculator—it’s an electronic device that manipulates data and performs arithmetic operations.電腦不僅僅是高級計算機，它是一種能夠處理資料並執行算術操作的電子設備。
+Unlike ancient tools like the abacus, modern computers are programmable and versatile.與古老的工具如算盤不同，現代電腦具有可編程性和多功能性。
+🧩 Von Neumann Architecture | 馮·諾依曼架構Most computers follow the Von Neumann architecture, which includes:大多數電腦遵循「馮·諾依曼架構」，包括：
+
+Input&#x2F;Output Devices: Read&#x2F;write data to&#x2F;from memory on CPU command.輸入&#x2F;輸出設備：根據 CPU 指令讀取或寫入記憶體資料。
+Examples: Keyboard (input), Monitor (output), Touchscreen (both).例子：鍵盤（輸入）、顯示器（輸出）、觸控螢幕（輸入與輸出）。
+
+
+Central Processing Unit (CPU): The “brain” of the computer.中央處理器（CPU）：電腦的「大腦」。
+Arithmetic and Logic Unit (ALU): Performs binary math operations.算術邏輯單元（ALU）：執行二進位數學運算。
+Control Unit (CU): Directs program execution.控制單元（CU）：指導程式執行流程。
+
+
+Main Memory: Stores data and instructions.主記憶體：儲存資料與指令。
+
+
+🧪 A CPU simulator in the original notes visualizes the fetch-decode-execute cycle.🧪 原教材中的 CPU 模擬器展示了「提取-解碼-執行」循環。
+
+🧠 What’s in a Computer? | 電腦的組成A CPU consists of several main components:一個 CPU 包含以下主要組件：
+
+
+Arithmetic Logic Unit (ALU): Performs arithmetic and logical operations.算術邏輯單元（ALU）：執行算術和邏輯運算。
+Control Unit (CU): Directs processor operations.控制單元（CU）：指導處理器的操作。
+Registers: Small, fast storage locations for temporary data and instructions.暫存器：用於暫時儲存資料和指令的小型高速儲存區。
+
+🗂️ Memory Types | 記憶體類型
+RAM (Random Access Memory): Volatile; holds data during execution.RAM（隨機存取記憶體）：揮發性；執行期間儲存資料。
+Subtypes: SRAM (fast), DRAM (cheap).子類型：SRAM（快速）、DRAM（便宜）。
+
+
+ROM (Read-Only Memory): Non-volatile; stores boot essentials.ROM（唯讀記憶體）：非揮發性；儲存開機所需資料。
+Subtypes: PROM, EPROM, EEPROM.子類型：PROM、EPROM、EEPROM。
+
+
+
+🧑‍💻 What is Programming? | 什麼是編程？Programming is the process of writing instructions for computers to perform tasks.編程是撰寫指令讓電腦執行特定任務的過程。
+It’s like giving step-by-step directions in a language the computer understands.就像用電腦能理解的語言提供逐步指示。
+🔣 Programming Languages | 編程語言Computers use binary (0s and 1s) for data and instructions.電腦使用 二進位（0 和 1） 來表示資料與指令。
+
+Example: Intel CPU addition → 00000011 00000100例子：Intel CPU 加法 → 00000011 00000100
+Why Binary? Reliable for electronic circuits (on&#x2F;off states).為什麼使用二進位？因為電子電路的開&#x2F;關狀態非常可靠。
+
+🕰️ Historical Note | 歷史小知識
+ENIAC (1940s): First electronic computer.ENIAC（1940年代）：第一台電子電腦。
+Used switches and inefficient decimal representation (10 bits &#x3D; 1024 values).使用開關並以低效方式表示十進位數字（10 位元 &#x3D; 1024 種可能）。
+
+
+
+📏 Standards for Representation | 資料表示標準
+ASCII: 8-bit codes for English characters (A &#x3D; 01000001)ASCII：8 位元英文字元編碼（如 ‘A’ &#x3D; 01000001）
+Unicode: Supports global languages (e.g., Chinese, Japanese)Unicode：支援全球語言（如中文、日文）
+Numbers:  
+2’s complement for negatives負數使用二的補數  
+IEEE floating-point for decimals小數使用 IEEE 浮點格式
+
+
+
+🧬 Generations of Programming Languages | 編程語言世代
+
+
+Generation
+Description
+Example
+
+
+
+1st
+Machine Language (binary)
+10101010
+
+
+第一代
+機器語言（二進位）
+10101010
+
+
+2nd
+Assembly Language (mnemonics)
+ADD, SUB
+
+
+第二代
+組合語言（助記符）
+ADD, SUB
+
+
+3rd
+High-Level Languages
+Python, Java, C++
+
+
+第三代
+高階語言（人類可讀）
+Python, Java, C++
+
+
+
+🧠 Assembly is still useful for microprocessors. A simulator demo compares assembly vs. high-level code.🧠 組合語言仍適用於微處理器等高效率場景。教材中有模擬器展示組合語言與高階語言的比較。
+
+🐍 Introduction to Python | Python 語言簡介Python is chosen for its:選擇 Python 的原因：
+
+Expressiveness: Write less, do more.表達力強：少量程式碼即可完成任務。
+Popularity: Rich libraries (math, AI, graphics).廣泛使用：擁有大量函式庫（數學、AI、圖形等）。
+Free &amp; Open-Source: No restrictions.免費且開源：無使用限制。
+Portability: Runs on multiple platforms.可移植性高：跨平台執行無需修改。
+
+🧪 Sample Python Program | Python 範例程式碼import datetime  # library to obtain current yearcohort = input(&quot;In which year did you join CityU? [e.g., 2020]&quot;)year = datetime.datetime.now().year - int(cohort) + 1print(&quot;So you are a year&quot;, year, &quot;student.&quot;)
+
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>常用Python程式碼片段集合</title>
+    <url>/posts/a4367020.html</url>
+    <content><![CDATA[Switch to English Version 🇬🇧
+常用Python程式碼片段集合本文提供了一份精心挑選的常用Python程式碼片段列表，涵蓋基本操作、資料結構、檔案處理等內容。每個片段都附有簡要說明及執行結果，可直接使用或根據您的專案需求進行調整。無論您是初學者還是經驗豐富的開發者，這些範例都將是一個方便的參考。
+1. 你好，世界！經典的“你好，世界！”程式，幫助您開始使用Python。
+print(&quot;你好，世界！&quot;)
+說明：print() 函數將文字輸出到控制台。這通常是測試Python環境設置的第一個程式。
+執行結果：
+你好，世界！
+
+2. 列表操作列表是Python中最通用的資料結構之一。以下是如何創建、添加和遍歷列表的範例。
+# 創建列表fruits = [&quot;蘋果&quot;, &quot;香蕉&quot;, &quot;橙子&quot;]# 添加項fruits.append(&quot;葡萄&quot;)# 遍歷列表for fruit in fruits:    print(f&quot;水果：&#123;fruit&#125;&quot;)
+說明：列表是有序、可變的集合。append() 方法將項添加到列表末尾，for 迴圈用於遍歷每個元素。
+執行結果：
+水果：蘋果水果：香蕉水果：橙子水果：葡萄
+
+
+3. 字典操作字典用於儲存鍵值對。此片段展示如何創建、訪問和更新字典。
+# 創建字典person = &#123;&quot;姓名&quot;: &quot;Alice&quot;, &quot;年齡&quot;: 25, &quot;城市&quot;: &quot;紐約&quot;&#125;# 訪問值print(person[&quot;姓名&quot;])  #輸出：Alice# 更新值person[&quot;年齡&quot;] = 26# 添加新的鍵值對person[&quot;職業&quot;] = &quot;工程師&quot;# 遍歷鍵和值for key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
+
+說明：字典是可變的，支持基於鍵的快速訪問。使用 items() 方法遍歷鍵值對。
+
+4. 檔案讀寫在Python中，讀寫檔案是常見任務。
+# 寫入檔案with open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;你好，這是一個測試檔案！\n&quot;)    file.write(&quot;第二行。&quot;)# 读取文件with open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
+
+說明：with 語句確保檔案使用後正確關閉。&quot;w&quot; 模式用於寫入，&quot;r&quot; 模式用於讀取。
+執行結果：&#96;&#96;&#96;text你好，這是一個測試檔案！第二行。
+---## 5. 列表推導式列表推導式提供了一種簡潔的方式，基於現有可迭代物件創建列表。```python# 創建1到5的平方列表squares = [x**2 for x in range(1, 6)]print(squares)  # 輸出：[1, 4, 9, 16, 25]# 篩選偶數evens = [x for x in range(10) if x % 2 == 0]print(evens)  # 輸出：[0, 2, 4, 6, 8]
+
+說明：列表推導式將迴圈和條件語句合併成一行，提高可讀性和效率。
+執行結果：&#96;&#96;&#96;text[1, 4, 9, 16, 25][0, 2, 4, 6, 8]
+---## 6. 函數定義函數幫助將程式碼組織成可重用的塊。```pythondef calculate_area(length, width):    &quot;&quot;&quot;計算矩形面積。&quot;&quot;&quot;    return length * width# 調用函數area = calculate_area(5, 3)print(f&quot;面積&#123;area&#125;&quot;)  # 輸出：面積：15
+
+說明：def 關鍵字定義函數。文件字串（&quot;&quot;&quot;...&quot;&quot;&quot;）描述函數用途，return 輸出結果。
+執行結果：&#96;&#96;&#96;text
+面積：15---## 7. 異常處理使用 try-except 塊優雅地處理錯誤。```pythontry:    num = int(input(&quot;請輸入一個數字：&quot;))    result = 10 / num    print(f&quot;結果：&#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;錯誤：不能除以零！&quot;)except ValueError:    print(&quot;錯誤：請輸入有效數字！&quot;)
+
+說明：try 塊運行可能引發錯誤的程式碼。except 塊處理特定異常，防止程式崩潰。
+執行結果（假設輸入為 2）：執行結果：&#96;&#96;&#96;text請輸入一個數字：2結果：5.0
+---## 8. 集合操作集合用於儲存唯一項並執行集合操作。```python# 創建集合numbers = &#123;1, 2, 2, 3, 4&#125;  # 自動移除重複項print(numbers)  #輸出：&#123;1, 2, 3, 4&#125;# 集合操作other_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;並集：&#123;union&#125;&quot;)  #輸出：並集：&#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;交集：&#123;intersection&#125;&quot;)  #輸出：交集：&#123;3, 4&#125;
+
+說明：集合自動移除重複項。運算符如 |（並集）和 &amp;（交集）執行集合操作。
+執行結果：
+&#123;1, 2, 3, 4&#125;並集：&#123;1, 2, 3, 4, 5, 6&#125;交集：&#123;3, 4&#125;
+
+
+9. 字串操作Python 提供強大的字串處理工具。
+text = &quot;  你好，Python！  &quot;# 去除空格cleaned = text.strip()print(cleaned)  #輸出：你好，Python！# 分割成單詞words = cleaned.split()print(words)  #輸出：[&#x27;你好，&#x27;, &#x27;Python！&#x27;]# 連接單詞joined = &quot;-&quot;.join(words)print(joined)  #輸出：你好，-Python！
+
+說明：strip()、split() 和 join() 方法使字串處理變得簡單。
+
+10. Lambda 函數Lambda 函數是匿名的單表達式函數，適合快速操作。
+# 定義 lambda 函數square = lambda x: x**2print(square(5))  #輸出：25# 配合 sorted() 使用points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  #輸出：[(3, 1), (1, 2), (2, 3)]
+
+說明：Lambda 函數是常規函數的簡潔替代，常用于 sorted() 或 map() 等函數。
+
+11. 日期處理datetime 模組幫助處理日期和時間。
+from datetime import datetime, timedelta# 當前日期和時間now = datetime.now()print(f&quot;當前時間：&#123;now&#125;&quot;)# 添加3天future = now + timedelta(days=3)print(f&quot;三天後：&#123;future&#125;&quot;)
+
+說明：datetime 模組提供日期和時間操作的類。timedelta 用於日期算術運算。
+執行結果（假設當前時間為 2025-08-30 17:31:05）：
+當前時間：2025-08-30 17:31:05.123456三天後：2025-09-02 17:31:05.123456
+
+
+12. 列表切片切片允許您提取列表（或其他序列）的部分內容。
+numbers = [0, 1, 2, 3, 4, 5]# 獲取前三個元素first_three = numbers[:3]print(first_three)  #輸出：[0, 1, 2]# 獲取每隔一個元素every_second = numbers[::2]print(every_second)  #輸出：[0, 2, 4]
+
+說明：[start:end:step] 語法提取列表的一部分。省略 start 或 end 使用列表的邊界。
+執行結果：
+[0, 1, 2][0, 2, 4]
+
+
+結論這些Python程式碼片段涵蓋了常見任務，展示了Python的簡單性和強大功能。它們可以作為您專案的起點或編碼時的快速參考。Python的可讀性和靈活性使其成為初學者和高級開發者的理想選擇。快樂編碼！
+
+發布於 
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+        <tag>AI generate</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Python Basic</title>
+    <url>/posts/98acdb98.html</url>
+    <content><![CDATA[
+  切换到中文版本 🇨🇳
+
+
+A Collection of Common Python Code SnippetsThis blog post provides a curated list of commonly used Python code snippets, covering basic operations, data structures, file handling, and more. Each snippet includes a brief explanation and is ready to use or adapt for your projects. Whether you’re a beginner or an experienced developer, these examples will serve as a handy reference.
+1. Hello WorldThe classic “Hello, World!” program to get started with Python.
+print(&quot;Hello, World!&quot;)
+
+Explanation: The print() function outputs text to the console. This is often the first program written to test Python’s setup.
+
+2. Working with ListsLists are one of Python’s most versatile data structures. Here’s how to create, append, and iterate over a list.
+# Create a listfruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]# Append an itemfruits.append(&quot;grape&quot;)# Iterate over the listfor fruit in fruits:    print(f&quot;Fruit: &#123;fruit&#125;&quot;)
+
+Explanation: Lists are ordered, mutable collections. The append() method adds an item to the end, and a for loop iterates over each element.
+
+3. Dictionary OperationsDictionaries store key-value pairs. This snippet shows how to create, access, and update a dictionary.
+# Create a dictionaryperson = &#123;&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;city&quot;: &quot;New York&quot;&#125;# Access a valueprint(person[&quot;name&quot;])  # Output: Alice# Update a valueperson[&quot;age&quot;] = 26# Add a new key-value pairperson[&quot;job&quot;] = &quot;Engineer&quot;# Iterate over keys and valuesfor key, value in person.items():    print(f&quot;&#123;key&#125;: &#123;value&#125;&quot;)
+
+Explanation: Dictionaries are mutable and allow fast key-based access. Use items() to iterate over key-value pairs.
+
+4. File Reading and WritingReading from and writing to files is a common task in Python.
+# Write to a filewith open(&quot;example.txt&quot;, &quot;w&quot;) as file:    file.write(&quot;Hello, this is a test file!\n&quot;)    file.write(&quot;Second line.&quot;)# Read from a filewith open(&quot;example.txt&quot;, &quot;r&quot;) as file:    content = file.read()    print(content)
+
+Explanation: The with statement ensures the file is properly closed after use. Mode &quot;w&quot; is for writing, and &quot;r&quot; is for reading.
+
+5. List ComprehensionList comprehensions provide a concise way to create lists based on existing iterables.
+# Create a list of squares for numbers 1 to 5squares = [x**2 for x in range(1, 6)]print(squares)  # Output: [1, 4, 9, 16, 25]# Filter even numbersevens = [x for x in range(10) if x % 2 == 0]print(evens)  # Output: [0, 2, 4, 6, 8]
+
+Explanation: List comprehensions combine loops and conditionals into a single line, improving readability and efficiency.
+
+6. Function DefinitionFunctions help organize code into reusable blocks.
+def calculate_area(length, width):    &quot;&quot;&quot;Calculate the area of a rectangle.&quot;&quot;&quot;    return length * width# Call the functionarea = calculate_area(5, 3)print(f&quot;Area: &#123;area&#125;&quot;)  # Output: Area: 15
+
+Explanation: The def keyword defines a function. The docstring (&quot;&quot;&quot;...&quot;&quot;&quot;) describes its purpose, and return outputs the result.
+
+7. Exception HandlingHandle errors gracefully with try-except blocks.
+try:    num = int(input(&quot;Enter a number: &quot;))    result = 10 / num    print(f&quot;Result: &#123;result&#125;&quot;)except ZeroDivisionError:    print(&quot;Error: Cannot divide by zero!&quot;)except ValueError:    print(&quot;Error: Please enter a valid number!&quot;)
+
+Explanation: The try block runs code that might raise an error. except blocks handle specific exceptions, preventing the program from crashing.
+
+8. Working with SetsSets are useful for storing unique items and performing set operations.
+# Create a setnumbers = &#123;1, 2, 2, 3, 4&#125;  # Duplicates are removedprint(numbers)  # Output: &#123;1, 2, 3, 4&#125;# Set operationsother_numbers = &#123;3, 4, 5, 6&#125;union = numbers | other_numbersintersection = numbers &amp; other_numbersprint(f&quot;Union: &#123;union&#125;&quot;)  # Output: Union: &#123;1, 2, 3, 4, 5, 6&#125;print(f&quot;Intersection: &#123;intersection&#125;&quot;)  # Output: Intersection: &#123;3, 4&#125;
+
+Explanation: Sets automatically remove duplicates. Operators like | (union) and &amp; (intersection) perform set operations.
+
+9. String ManipulationPython offers powerful string manipulation tools.
+text = &quot;  Hello, Python!  &quot;# Strip whitespacecleaned = text.strip()print(cleaned)  # Output: Hello, Python!# Split into wordswords = cleaned.split()print(words)  # Output: [&#x27;Hello,&#x27;, &#x27;Python!&#x27;]# Join wordsjoined = &quot;-&quot;.join(words)print(joined)  # Output: Hello,-Python!
+
+Explanation: Methods like strip(), split(), and join() make string processing straightforward.
+
+10. Lambda FunctionsLambda functions are anonymous, single-expression functions for quick operations.
+# Define a lambda functionsquare = lambda x: x**2print(square(5))  # Output: 25# Use with sorted()points = [(1, 2), (3, 1), (2, 3)]sorted_points = sorted(points, key=lambda x: x[1])print(sorted_points)  # Output: [(3, 1), (1, 2), (2, 3)]
+
+Explanation: Lambda functions are concise alternatives to regular functions, often used with functions like sorted() or map().
+
+11. Working with DatesThe datetime module helps handle dates and times.
+from datetime import datetime, timedelta# Current date and timenow = datetime.now()print(f&quot;Current time: &#123;now&#125;&quot;)# Add 3 daysfuture = now + timedelta(days=3)print(f&quot;Three days later: &#123;future&#125;&quot;)
+
+Explanation: The datetime module provides classes for date and time manipulation. timedelta is used for arithmetic with dates.
+
+12. List SlicingSlicing allows you to extract parts of a list (or other sequences).
+numbers = [0, 1, 2, 3, 4, 5]# Get first three elementsfirst_three = numbers[:3]print(first_three)  # Output: [0, 1, 2]# Get every second elementevery_second = numbers[::2]print(every_second)  # Output: [0, 2, 4]
+
+Explanation: The syntax [start:end:step] extracts a portion of a list. Omitting start or end uses the list’s boundaries.
+
+ConclusionThese Python snippets cover common tasks and demonstrate Python’s simplicity and power. Use them as a starting point for your projects or as a quick reference when coding. Python’s readability and flexibility make it ideal for both beginners and advanced developers. Happy coding!
+]]></content>
+      <categories>
+        <category>Programming</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>CS1302</tag>
+        <tag>CityU</tag>
+        <tag>Beginner</tag>
+        <tag>AI generate</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Test 01</title>
+    <url>/posts/fe3551ce.html</url>
+    <content><![CDATA[Welcome to my blog!This is my first post using Hexo and the Butterfly theme.
+Why I started this blog
+To share my journey of self-improvement
+To document what I learn about technology
+To connect with like-minded people
+
+def hello():    print(&quot;Hello, Hexo + Butterfly !&quot;)
+
+Output:
+Hello, Hexo + Butterfly + Python!
+Stay tuned for more updates!
+test 123
+]]></content>
+      <categories>
+        <category>Test</category>
+      </categories>
+      <tags>
+        <tag>introduction</tag>
+        <tag>first</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Test 02</title>
+    <url>/posts/fe3551ce.html</url>
+    <content><![CDATA[change?
+表格带有对齐格式的表格
+
+
+标题1
+标题2
+标题2
+
+
+
+文本好短
+文本不短也不长
+文本好长文本好长文本好长
+
+
+文本好长文本好长文本好长
+文本好短
+文本不短也不长
+
+
+居左对齐，居中对齐，居右对齐，Markdown 代码:
+
+
+
+
+| 标题1 | 标题2 | 标题2 || :------ | :------: | ------: || 文本好短 | 文本不短也不长 | 文本好长文本好长文本好长 || 文本好长文本好长文本好长 | 文本好短 | 文本不短也不长 |
+
+html写法
+  
+    标题1
+    标题2
+    标题3
+  
+  
+    文本好短
+    文本不短也不长
+    文本好长文本好长文本好长
+  
+  
+    文本好长文本好长文本好长
+    文本好短
+    文本不短也不长
+  
+
+&lt;table&gt;  &lt;tr&gt;    &lt;th&gt;标题1&lt;/th&gt;    &lt;th&gt;标题2&lt;/th&gt;    &lt;th&gt;标题3&lt;/th&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;  &lt;/tr&gt;  &lt;tr&gt;    &lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;    &lt;td&gt;文本好短&lt;/td&gt;    &lt;td&gt;文本不短也不长&lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
+
+这种方式，表格上方会留出大量空白
+解决表格上方留出空白的办法1.压缩表格
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;标题1&lt;/th&gt;&lt;th&gt;标题2&lt;/th&gt;&lt;th&gt;标题3&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;文本好长文本好长文本好长&lt;/td&gt;&lt;td&gt;文本好短&lt;/td&gt;&lt;td&gt;文本不短也不长&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+2.表格首部和尾部用如下字符串包裹&#123;% raw %&#125; table &#123;% endraw %&#125;
+
+mermaid 文檔https://mermaid.nodejs.cn/syntax/flowchart.html
+
+    flowchart LR
+    c1--&gt;a2
+    subgraph one
+    a1--&gt;a2
+    end
+    subgraph two
+    b1--&gt;b2
+    end
+    subgraph three
+    c1--&gt;c2
+    end
+    one --&gt; two
+    three --&gt; two
+    two --&gt; c2
+  
+
+
+
+    pie
+title Key elements in Product X
+&quot;Calcium&quot; : 42.96
+&quot;Potassium&quot; : 50.05
+&quot;Magnesium&quot; : 10.01
+&quot;Iron&quot; : 5
+  
+&#123;% mermaid %&#125;pietitle Key elements in Product X&quot;Calcium&quot; : 42.96&quot;Potassium&quot; : 50.05&quot;Magnesium&quot; : 10.01&quot;Iron&quot; : 5&#123;% endmermaid %&#125;
+
+
+]]></content>
+      <categories>
+        <category>Test</category>
+      </categories>
+      <tags>
+        <tag>introduction</tag>
+        <tag>first</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>BME4101 Biomedical Instrumentation </title>
+    <url>/posts/259d8d41.html</url>
+    <content><![CDATA[🎯 課程目標與學習成果 (Aims &amp; Outcomes)理解生物醫學儀器嘅原理、應用同設計。
+
+掌握生理訊號特性： 了解 ECG, EEG 等訊號有幾細、幾多雜訊。
+儀器運作原理： 識得點樣設計設備去攞到生理資訊。
+系統評估： 識分精度 (Precision) 同準確度 (Accuracy)。
+
+
+🧰 背景技能與工具 (Skills &amp; Tools)
+軟件： MATLAB 同 Tinkercad。
+MATLAB 用途： 分析時域&#x2F;頻域訊號、畫 Bode plots (波德圖)、用 Simulink 模擬電路。
+
+
+⚙️ 生物醫學儀器基礎 (Fundamentals)定義： 用侵入性 (Invasive) 或非侵入性 (Noninvasive) 嘅方法，去量度人體、器官、細胞甚至分子嘅系統。關鍵要求： 可靠性 (Reliability) 同 安全性 (Safety)。
+
+
+歷史創新亮點
+1950s 前： X-Ray, ECG, 人工腎臟, 心臟起搏器。
+1970s： CT, 人工髖&#x2F;膝關節, 人工耳蝸。
+1980s： MRI, 激光手術, 血氧儀, 機械人輔助手術。
+
+
+🏗️ 基本儀器系統 (Basic System)系統組件表
+
+
+組件
+功能描述
+
+
+
+Measurand (待測量)
+想度嘅物理量 (e.g. 血壓、位移)
+
+
+Sensor (傳感器)
+將待測量轉做電訊號
+
+
+Signal Conditioning
+放大同濾波 (Amplification &amp; Filtering)
+
+
+Actuator &amp; Feedback
+提供控制同重新校準
+
+
+
+🔍 訊號調理與挑戰 (Conditioning &amp; Challenges)例子
+紅外線溫度計： 用 Thermopile 將熱能轉電壓，電壓好細，要放大。
+PPG (光電容積圖)： 度心跳，雜訊極大，一定要濾波。
+
+運作模式 (Modes)
+直接模式 (Direct)： 直接度（通常係侵入性，風險高）。
+間接模式 (Indirect)： 度相關嘅量（例如由呼吸度心輸出量）。
+
+
+📊 儀器特性與評估 (Characteristics)靜態特性 (Static)
+Accuracy (準確度)： 測量值同真值嘅接近程度。
+Precision (精密度)： 重複測量嘅一致性。
+Linearity (線性度)： Input 同 Output 係咪成直線比例。
+
+
+🛠️ 電阻式位移傳感器與電橋 (Wheatstone Bridge)Strain Gauge (應變計)利用電阻改變嚟度位移：R=ρLAR = \frac{\rho L}{A}R=AρL​。
+Wheatstone Bridge 配置對比
+
+
+配置
+靈敏度 (Sensitivity)
+溫度補償
+
+
+
+1 active gauge
+14GVin\frac{1}{4} G V_{in}41​GVin​
+無
+
+
+2 active gauges
+12GVin\frac{1}{2} G V_{in}21​GVin​
+有
+
+
+4 active gauges
+GVinG V_{in}GVin​
+有 (最強)
+
+
+
+⚡ 運算放大器 (Op-Amps)理想 (Ideal) vs 實際 (Practical)
+Open-loop Gain (A)： 理想係 ∞\infty∞，實際約 10510^5105。
+Input Impedance (ZinZ_{in}Zin​)： 理想係 ∞\infty∞，實際 &gt;1MΩ&gt; 1 M\Omega&gt;1MΩ。
+CMRR (共模抑制比)： 反映剔除雜訊（如電網 50Hz）嘅能力。  CMRR (dB)=20log⁡10(AdAcm)\text{CMRR (dB)} = 20 \log_{10} \left( \frac{A_d}{A_{cm}} \right)CMRR (dB)=20log10​(Acm​Ad​​)
+
+
+🔄 訊號濾波 (Filtering)目的： 最大化 SNR (信噪比)。
+
+
+
+Low-pass (LP)： 攞低頻，剔除高頻 Noise。
+Notch Filter： 專門剔除 50&#x2F;60 Hz 嘅電源線干擾。
+
+
+⚡ 生物電位記錄 (ECG&#x2F;EEG&#x2F;EMG)ECG 心電圖訊號
+P wave： 心房去極化。
+QRS complex： 心室去極化（訊號最強）。
+T wave： 心室復極化。
+
+
+🛡️ 生物電位放大器系統 (Amplifier Systems)關鍵要求： 高增益、低雜訊、高輸入阻抗、高 CMRR。
+
+
+
+Instrumentation Amplifier (儀表放大器)： 高 ZinZ_{in}Zin​，Gain 淨係靠一粒 RgainR_{gain}Rgain​ 嚟教。
+Driven Right Leg (DRL) 電路： 主動接地技術，將 Common-mode 雜訊反相打返入右腳，大大提升 SNR。
+
+
+⏱️ 採樣與數碼轉換 (Sampling &amp; ADC)
+Nyquist Theorem： 採樣頻率 fsf_sfs​ 必須 &gt;2×fm&gt; 2 \times f_m&gt;2×fm​，否則會出現 Aliasing (摺疊雜訊)。
+Quantization (量化)： 將連續電壓轉做數碼位元。
+
+
+💉 血壓量度 (Blood Pressure)
+Systolic (SP)： 收縮壓（高壓）。
+Diastolic (DP)： 舒張壓（低壓）。
+MAP (平均動脈壓)： MAP≈DP+13(SP−DP)MAP \approx DP + \frac{1}{3}(SP - DP)MAP≈DP+31​(SP−DP)。
+
+
+💉 血流量度技術 (Blood Flow)超聲波流量計 (Ultrasonic)
+Transit-Time： 度聲波來回時間差。
+Doppler Flowmeter： 利用多普勒效應度血流速度。Δf/f0=2ucos⁡θc\Delta f / f_0 = \frac{2 u \cos \theta}{c}Δf/f0​=c2ucosθ​
+
+
+💡 核心重點總結表
+
+
+主題
+廣東話重點
+
+
+
+Instrumentation
+讀熟個流程：感覺 -&gt; 放大 -&gt; 濾波 -&gt; 顯示。
+
+
+Op-Amps
+考試必計 Inverting 同 Non-inverting Gain。
+
+
+CMRR
+數值愈高，代表部機剔除 50Hz 雜訊愈勁。
+
+
+DRL Circuit
+用嚟減低 Common-mode Noise 嘅神技。
+
+
+Nyquist
+唔好採樣得太慢，唔係會 Aliasing。
+
+
+
+Gemini’s Note: 幫你執返好咗 Front-matter。YAML 最怕喺鍵值對（key: value）入面見到奇怪嘅括號或者冇空格。依家應該可以正常 hexo g 喇！
+]]></content>
+      <categories>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Biomedical Instrumentation</category>
+      </categories>
+      <tags>
+        <tag>CityU</tag>
+        <tag>Biomedical Engineering</tag>
+        <tag>Study Notes</tag>
+        <tag>BME</tag>
+      </tags>
+  </entry>
+  <entry>
     <title> CS4465 Computational Biology and Bioinformatics</title>
     <url>/posts/10235619.html</url>
     <content><![CDATA[🧬 1. Introduction to Molecular Biology | 分子生物學入門Body Structure Hierarchy | 身體結構層次Body → Organs → Tissues → Cells(身體 → 器官 → 組織 → 細胞)
@@ -2984,6 +2984,75 @@ Deep Learning (最強 AI)
         <tag>Algorithms</tag>
         <tag>CS4465</tag>
         <tag>Study_Notes</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>CS4426 - DNA Motif Analysis &amp; Prediction Pipeline</title>
+    <url>/posts/399f1187.html</url>
+    <content><![CDATA[DNA Motif Analysis &amp; Prediction PipelineDeveloped with Gemini AI for Bioinformatics Research
+This project provides a multi-stage pipeline for processing genomic data, training a classification model to distinguish between positive promoters and negative sequences (viral&#x2F;junk), and predicting motifs in unknown DNA sequences.
+🛠️ Environment SetupBefore running the scripts, ensure you are using VS Code and have a Python virtual environment activated.
+1. Create and Activate Virtual Environment# Create the environmentpython -m venv venv# Activate it (Windows).\venv\Scripts\activate# Activate it (Mac/Linux)source venv/bin/activate
+
+2. Install DependenciesRun the following command to install the necessary bioinformatics and machine learning libraries:
+pip install biopython pandas numpy matplotlib scikit-learn requests
+
+
+📂 Project Structure &amp; WorkflowThe pipeline must be executed in numerical order. Ensure your directory contains the following folders: positive_library, negative_library, negative, DNA_file_holder, and analysis_results.
+Phase 1: Data Preparation00_neg_junk_prep.py
+
+Purpose: Generates a “noise” or junk DNA library.
+Path Requirement: Uses positive_library\hg38_e4bBD_01.fasta as a reference to generate matching negative control data.
+Output: negative_library\true_junk.fasta
+
+00_neg_viral_prep.py
+
+Purpose: Processes raw viral sequences.
+Path Requirement: Place your 3 HERVK FASTA files into the negative/ folder.
+Output: negative_library\viral_HERVK_01.fasta
+
+Phase 2: Model Training01_ai_train.py
+
+Purpose: Trains the AI model using the libraries prepared in Phase 1.
+Input Files: * positive_library/hg38_e4bBD_01.fasta
+negative_library/viral_HERVK_01.fasta
+negative_library/true_junk.fasta
+
+
+
+Phase 3: Data Acquisition (Optional)02_fetch_data.py
+
+Purpose: Fetches non-coding regions of human genes directly from NCBI.
+Configuration: You must edit the script to include your email for NCBI Entrez:  Entrez.email = &quot;your-email@gmail.com&quot;
+Usage: Can be triggered via the terminal to download specific genomic regions.
+
+Phase 4: Prediction &amp; Analysis03_predict_dna.py
+
+Purpose: Predicts potential motifs in a target FASTA file.
+Input: You will be prompted for a path (e.g., DNA_file_holder\upstream_ACE2.fasta).
+Output: Generates analysis_results\top_spam_candidates.fasta.
+
+04_structural_check.py
+
+Purpose: Performs structural validation on the candidates found by the prediction script.
+Note: This reads analysis_results\top_spam_candidates.fasta. If you run a new prediction in step 03, this file is overwritten and refreshed for analysis.
+
+
+🚀 How to Run
+Prepare your raw FASTA files in the positive_library and negative folders.
+Run the 00 scripts to build your training set.
+Run 01_ai_train.py to generate your model.
+Use 03_predict_dna.py followed by 04_structural_check.py to analyze new sequences.
+
+]]></content>
+      <categories>
+        <category>Education</category>
+        <category>Biomedical Engineering</category>
+        <category>Bioinformatics</category>
+      </categories>
+      <tags>
+        <tag>Biomedical Engineering</tag>
+        <tag>Bioinfometics</tag>
       </tags>
   </entry>
   <entry>
@@ -4290,75 +4359,6 @@ References[1] Boron, W. F., &amp; Boulpaep, E. L. (2016). Medical Physiology (3r
         <tag>Study_Notes</tag>
         <tag>Quantitative Human Physiology</tag>
         <tag>BME3102</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>CS4426 - DNA Motif Analysis &amp; Prediction Pipeline</title>
-    <url>/posts/399f1187.html</url>
-    <content><![CDATA[DNA Motif Analysis &amp; Prediction PipelineDeveloped with Gemini AI for Bioinformatics Research
-This project provides a multi-stage pipeline for processing genomic data, training a classification model to distinguish between positive promoters and negative sequences (viral&#x2F;junk), and predicting motifs in unknown DNA sequences.
-🛠️ Environment SetupBefore running the scripts, ensure you are using VS Code and have a Python virtual environment activated.
-1. Create and Activate Virtual Environment# Create the environmentpython -m venv venv# Activate it (Windows).\venv\Scripts\activate# Activate it (Mac/Linux)source venv/bin/activate
-
-2. Install DependenciesRun the following command to install the necessary bioinformatics and machine learning libraries:
-pip install biopython pandas numpy matplotlib scikit-learn requests
-
-
-📂 Project Structure &amp; WorkflowThe pipeline must be executed in numerical order. Ensure your directory contains the following folders: positive_library, negative_library, negative, DNA_file_holder, and analysis_results.
-Phase 1: Data Preparation00_neg_junk_prep.py
-
-Purpose: Generates a “noise” or junk DNA library.
-Path Requirement: Uses positive_library\hg38_e4bBD_01.fasta as a reference to generate matching negative control data.
-Output: negative_library\true_junk.fasta
-
-00_neg_viral_prep.py
-
-Purpose: Processes raw viral sequences.
-Path Requirement: Place your 3 HERVK FASTA files into the negative/ folder.
-Output: negative_library\viral_HERVK_01.fasta
-
-Phase 2: Model Training01_ai_train.py
-
-Purpose: Trains the AI model using the libraries prepared in Phase 1.
-Input Files: * positive_library/hg38_e4bBD_01.fasta
-negative_library/viral_HERVK_01.fasta
-negative_library/true_junk.fasta
-
-
-
-Phase 3: Data Acquisition (Optional)02_fetch_data.py
-
-Purpose: Fetches non-coding regions of human genes directly from NCBI.
-Configuration: You must edit the script to include your email for NCBI Entrez:  Entrez.email = &quot;your-email@gmail.com&quot;
-Usage: Can be triggered via the terminal to download specific genomic regions.
-
-Phase 4: Prediction &amp; Analysis03_predict_dna.py
-
-Purpose: Predicts potential motifs in a target FASTA file.
-Input: You will be prompted for a path (e.g., DNA_file_holder\upstream_ACE2.fasta).
-Output: Generates analysis_results\top_spam_candidates.fasta.
-
-04_structural_check.py
-
-Purpose: Performs structural validation on the candidates found by the prediction script.
-Note: This reads analysis_results\top_spam_candidates.fasta. If you run a new prediction in step 03, this file is overwritten and refreshed for analysis.
-
-
-🚀 How to Run
-Prepare your raw FASTA files in the positive_library and negative folders.
-Run the 00 scripts to build your training set.
-Run 01_ai_train.py to generate your model.
-Use 03_predict_dna.py followed by 04_structural_check.py to analyze new sequences.
-
-]]></content>
-      <categories>
-        <category>Education</category>
-        <category>Biomedical Engineering</category>
-        <category>Bioinformatics</category>
-      </categories>
-      <tags>
-        <tag>Biomedical Engineering</tag>
-        <tag>Bioinfometics</tag>
       </tags>
   </entry>
   <entry>
